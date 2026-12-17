@@ -1,0 +1,38 @@
+%==============================================================================
+\chapter{Two-Layer $p$-Adic Jets and the Local Gain Integral}
+%==============================================================================
+
+How does the local $p$-adic saving $C(t) - W_{v,\kappa}(t)$ in Theorem~\ref{thm:window-pf} turn into the explicit integral
+\[
+  \psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)\frac{du}{u}
+\]
+that drove our FLT contradiction in Chapter~3?
+
+\section{Why One Layer Goes Blind to $n$-th Powers}
+
+Suppose at a finite place $v \mid p$, our point $x = (x_0, x_1)$ approaches a rational flag $F$ (with $\operatorname{pivot}_F(x) \ne 0$) whose slope $s = \operatorname{slope}_F(x) \in K$ is $v$-integral and satisfies $|s|_v \le e^{-c}$.
+
+If we only use this \emph{first layer} (the ordinary $p$-adic valuation $c$), then in the flag basis, $s$ is divisible by $e^{-c}$ relative to the pivot. At frequency $u$, a linear test of weight $w$ saves at most
+\[
+  I_1(u) = \min\left(\frac{w}{2},\; \frac{c}{u} - \frac{w}{2}\right).
+\]
+This single-layer bound is the exact counterpart of Roth's theorem and Schmidt's Subspace Theorem. Notice its fatal blind spot for Fermat's Last Theorem: it depends only on $c$, never on whether $c$ came from a simple prime $p$ or a high power $p^n$.
+
+\section{Adding the Second Layer: Fontaine's \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)} and Jets}
+
+To see prime multiplicities, we lift from $\OO_{\Cp}$ to Fontaine's infinitesimal period ring $A_{\mathrm{inf}}/(\xi^2)$, built from full Witt vectors $W(\OO_{\Cp}^\flat)$ modulo the square of the kernel generator $\xi = p - \langle p \rangle$. Choosing a multiplicative lift (which depends on compatible $p$-power roots, so it is \emph{not} canonical) produces a first-order difference quotient $D(s) \in \Cp$ obeying precisely the approximate derivation axioms~\eqref{eq:jet-add}--\eqref{eq:jet-mul} of Definition~\ref{def:jet}. Because the lift is non-canonical, our jet bound $J(s; c/\log p, d/\log p)$ quantifies over \emph{all} approximate derivations $D$.
+
+When $s$ satisfies \emph{both} $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$, both layers of the $A_{\mathrm{inf}}/(\xi^2)$ lift stay small simultaneously. Measuring this two-layer lift at frequency $u$ with total reading weight $w$ yields a local gain per unit of $du/u$ equal to
+\begin{equation}\label{eq:layer2-integrand}
+  I_2(u) = \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right).
+\end{equation}
+
+\begin{eyeon}[Where each of the three pieces in $\min(w,\, 2c/u - w,\, d/u)$ comes from]
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $w$ is the total reading budget supplied at weight $w$ (both layers combined).
+  \item $d / u$ is the \emph{second-layer cap} from $|D(s)|_v \le e^{-d}$. If $s$ is divisible only by a simple prime $p^1$, then $d = 0$ caps the integrand at $\le 0$ (making $\psi_F(I) \le 0$). If $s$ is divisible by $p^n$, then $d = (1 - 1/n)c$ and the cap stays wide open!
+  \item $2c / u - w$ is the \emph{first-layer cap} (twice the valuation $c$, minus the weight $w$ already spent).
+\end{itemize}
+\end{eyeon}
+
+Integrating~\eqref{eq:layer2-integrand} over our frequency band $I = [\mathrm{lo}, \mathrm{hi})$ with Haar measure $du/u$ gives $\psi_F(I)$ verbatim.

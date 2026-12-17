@@ -1,0 +1,20 @@
+%==============================================================================
+\chapter{A Different Road to Fermat's Last Theorem}
+%==============================================================================
+
+Wiles's proof of Fermat's Last Theorem is one of the great monuments of twentieth-century mathematics, but it asks the reader to climb a formidable tower of modern arithmetic geometry: elliptic curves, Frey--Hellegouarch curves, Galois representations, Ribet's level-lowering, Mazur's Eisenstein ideal, modularity lifting ($R = \mathbb{T}$), and Langlands--Tunnell.
+
+In December 2026, a completely different Diophantine engine emerged in OpenAI's \emph{Arithmetic Tensor Geometry} (ATG) program. Rather than attaching an elliptic curve to a hypothetical solution $a^n + b^n = c^n$, ATG works directly with linear algebra, planar convex geometry, and $p$-adic approximations:
+\begin{itemize}[leftmargin=1.5em]
+  \item Numbers and linear relations are encoded into \emph{placed tensors} whose indices sit at points of the Euclidean plane $\R^2$.
+  \item A Strassen-type geometric tensor functional (governed by convex-hull perimeters in $\R^2$) is compared simultaneously against local $p$-adic tensor functionals across all primes and all continuous frequency scales.
+  \item Integrating over a short frequency interval $[1, q)$ turns that comparison into an explicit \emph{spectral height inequality} on the projective line $\PP^1$ that sees not only ordinary $p$-adic valuations, but also a \emph{second layer}—a $p$-adic approximate derivative (Witt / Fontaine-$A_{\mathrm{inf}}$ jet) that distinguishes high prime powers $p^n$ from simple primes $p$.
+\end{itemize}
+
+This book aims to give a completely self-contained, readable, modularity-free proof of Fermat's Last Theorem using this pure-ATG mechanism—without passing through Beal's conjecture, without generic \emph{abc} exponential towers, and without any computer search.
+
+We start with the punchline. In this first part, we state the single balanced $\PP^1$ spectral height inequality produced by ATG (Theorem~\ref{thm:spectral}), and we show in just a few pages of elementary algebra that applying it to \emph{one imaginary quadratic number}
+\[
+  z = \frac{\sqrt{-a^n / b^n} - 1}{\sqrt{-a^n / b^n} + 1}
+\]
+immediately eliminates every exponent $n \ge 7$—leaving only the classical nineteenth-century cases $n = 3, 4, 5$. Parts~II and~III will then unpack and prove Theorem~\ref{thm:spectral} from scratch.

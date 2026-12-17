@@ -1,0 +1,69 @@
+%==============================================================================
+\chapter{Strassen's Spectrum and Simultaneous Adelic Comparison}
+%==============================================================================
+
+Proposition~\ref{prop:workhorse} shows how clean tensor functionals are—provided they actually \emph{exist} and obey a global inequality generalizing~\eqref{eq:smith}. That is the role of Strassen's asymptotic spectrum and OpenAI's simultaneous adelic comparison theorem.
+
+\section{What Is Strassen's Asymptotic Spectrum?}
+
+In the 1980s, Volker Strassen studied how fast two $N \times N$ matrices can be multiplied—which is equivalent to asking when a large tensor power $U^{\otimes n}$ can be obtained as a restriction of a small direct sum of copies of $T^{\otimes n}$.
+
+Fix a field $k$ and a finite set $S \subset \R^2$ of at least two points. A \emph{spectral point} on $S$ is a nonnegative real invariant $F$ of placed tensors on $S$ such that:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $F(0) = 0$ and $F(1) = 1$;
+  \item $F(T_1 \oplus T_2) = F(T_1) + F(T_2)$ on $S$, and $F(T_1 \otimes T_2) = F(T_1)\,F(T_2)$;
+  \item $F$ cannot increase under restrictions.
+\end{itemize}
+Compare this with Definition~\ref{def:tensor-functional}: if $\Pi$ is a tensor functional with the trivial valuation ($\mathrm{val} = 0$), then
+\[
+  F(T) = \exp\!\left(\frac{\Pi(T)}{W(S)}\right)
+\]
+turns $\operatorname{soft}_{W(S)}$ into ordinary addition $F(T_1) + F(T_2)$ and turns additivity into multiplicativity $F(T_1)F(T_2)$! So a geometric tensor functional is simply a compatible family of logarithms of Strassen spectral points across the entire plane $\R^2$.
+
+Strassen's fundamental duality theorem says that $F(U) \le F(T)$ holds for every spectral point $F$ if and only if $U^{\otimes n}$ is a restriction of $m_n$ copies of $T^{\otimes n}$ for some subexponential multiplicity $m_n = e^{o(n)}$. In particular, to prove a geometric tensor functional exists, one proves a lower bound on asymptotic wire lengths and invokes Strassen's theorem (a Hahn--Banach separation argument on the semiring of tensors).
+
+\section{Simultaneous Adelic Comparison}
+
+Call a tensor functional over $\Qbar$ \emph{geometric} if it uses the trivial valuation and is homogeneous of degree $1$ under positive dilation of the leg positions ($\Pi(T; t\mathbf{x}) = t\,\Pi(T; \mathbf{x})$ for $t > 0$). Call a tensor functional at a finite place $v \mid p$ \emph{local of scale $\lambda > 0$} if it uses the valuation $-\lambda\log|\cdot|_v$ (normalized by $|p|_v = p^{-1}$).
+
+For any nonzero placed tensor $T$ over a number field $K$, define its archimedean height by
+\[
+  h_\infty(T) = \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \log \|\sigma T\|_F,
+\]
+where $\|\sigma T\|_F$ is the Euclidean norm of the array of complex entries.
+
+\begin{theorem}[Simultaneous adelic comparison]\label{thm:simultaneous}
+There exist a geometric tensor functional $H$ over $\Qbar$ and, for each prime $p$, a Borel probability law on pairs $(v, P_1)$ consisting of a place $v \mid p$ of $\Qbar$ and a local tensor functional $P_1$ at $v$ of scale $1$ (whose marginal on places $w \mid p$ of any number field $K$ has weights $n_w = [K_w : \Qp]/[K:\Q]$), such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item For every $(v, P_1)$ in the support and every $\lambda > 0$, the rescaled functional
+  \[
+    P_\lambda(T; \mathbf{x}) = \lambda\, P_1(T; \mathbf{x} / \lambda)
+  \]
+  is a local tensor functional at $v$ of scale $\lambda$, continuous in $\lambda$ for pointwise convergence.
+  \item For every nonzero algebraic-integer placed tensor $T$ and every $\lambda > 0$,
+  \begin{equation}\label{eq:adelic-comparison}
+    \begin{aligned}
+    P_\lambda(T) &\le H(T), \\
+    \sum_p \mathbb{E}_{\lambda, p}\bigl[H(T) - P_\lambda(T)\bigr] &\le \lambda\, h_\infty(T),
+    \end{aligned}
+  \end{equation}
+  where $\mathbb{E}_{\lambda, p}$ denotes expectation under the induced law of $(v, P_\lambda)$ at prime $p$, and the first inequality holds on the entire support of the law at every prime.
+\end{enumerate}
+\end{theorem}
+
+\begin{eyeon}[Why "simultaneous" is the game-changer]
+Because one random draw $(v, P_1)$ works for \emph{all} tensors $T, T'$ and \emph{all} scales $\lambda > 0$ at once, we can compare two nonzero algebraic-integer tensors \emph{before} taking expectations! Specifically, for recording a function $T \mapsto T'$ (Proposition~\ref{prop:workhorse}(4)) with $T, T'$ integral and nonzero, let $c_H = H(T') - H(T)$ and $c_{P_\lambda} = P_\lambda(T') - P_\lambda(T)$. Since $c_{P_\lambda} - c_H = (H(T) - P_\lambda(T)) - (H(T') - P_\lambda(T'))$ and both terms are nonnegative by~\eqref{eq:adelic-comparison}, the triangle inequality gives immediately:
+\[
+  \sum_p \mathbb{E}_{\lambda,p}\bigl|c_{P_\lambda} - c_H\bigr|
+  \;\le\;
+  \lambda\bigl(h_\infty(T) + h_\infty(T')\bigr).
+\]
+If $T$ already distinguishes all assignments $x$, then adding the record $[f(x)]_a$ just rearranges the entries without changing their Euclidean norm—so $h_\infty(T') = h_\infty(T)$! We get to measure the cost of a computation across all primes without blowing up its archimedean height.
+\end{eyeon}
+
+\paragraph{How Theorem~\ref{thm:simultaneous} is built (three-stage blueprint).}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Existence of planar geometric functionals:} Construct compatible spectral points on $\R^2$ satisfying $H(D_S(q)) = W(S)\log q$ via Strassen's asymptotic spectrum and Euclidean convex-hull geometry (using the stability of wire lengths under simultaneous archimedean and $2$-adic errors).
+  \item \emph{Fixed-field adelic comparison:} Over a fixed totally complex number field $K$ and fixed scale $\lambda$, pack a finite list of target tensors into one large algebraic-integer tensor, apply Minkowski / Siegel-lemma lattice-point counting at infinity (yielding $\lambda h_\infty(T)$), and extract local $p$-adic functionals via a convex-duality minimax step.
+  \item \emph{Upgrading to a single universal law over $\Qbar$:} Compactness of the space of tensor functionals (in the product topology of pointwise convergence) and Kolmogorov extension across finite towers of number fields assemble the finite-list laws into a single Borel probability law at each prime $p$. The scaling law $P_\lambda(T; \mathbf{x}) = \lambda P_1(T; \mathbf{x}/\lambda)$ follows directly from the degree-$1$ homogeneity of $W(S)$.
+\end{enumerate}

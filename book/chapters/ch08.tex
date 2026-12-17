@@ -1,0 +1,57 @@
+%==============================================================================
+\chapter{Frequency Windows and the Window Product Formula}
+%==============================================================================
+
+In Part~II we turned placed tensors in $\R^2$ into an information-theoretic cost calculus on finite sets $X$, where planar convex hulls measure the Shannon-entropy cost of copying functions upward in an angular sector. Now we make the leap that separates Generation~2 ATG from every earlier exponential-tower approach: we let $X$ run through larger and larger finite rings $\OO_v / \mathfrak{p}_v^N$ and take the \emph{continuous frequency limit}.
+
+\begin{bigpicture}[Why the continuous limit kills all exponential towers]
+Earlier discrete Witt-vector arguments had to fix an enormous finite Witt length $s \ge 10^{10}$ and encode integers into $k \ge \exp(s^{300})$ digits so that discrete interpolation errors stayed small. By passing to the limit $N \to \infty$ of finite rings \emph{first}, discrete precision indices smooth out into a continuous frequency variable $u \in (0, \infty)$. All towers vanish, and a single fixed band $[1, 3)$ suffices for Fermat's Last Theorem!
+\end{bigpicture}
+
+\section{From Finite Rings to the Radial Bose Measure}
+
+Fix a finite place $v \mid p$ of our number field $K$, with local valuation ring $\OO_v = \{x \in K_v : |x|_v \le 1\}$ and maximal ideal $\mathfrak{p}_v$. For a large integer $N$, consider the finite quotient ring $R_N = \OO_v / \mathfrak{p}_v^N$.
+
+Imagine querying a uniformly random element $x \in R_N$ with a nonnegative \emph{score} (or slack) parameter $s \ge 0$ at a planar height $c$ above a base point $a$ in our angular sector $I$—where a \emph{larger} score $s$ means a \emph{weaker} query (less precision demanded). As $N \to \infty$, the normalized cone cost of this query converges to a convex, continuously differentiable potential function $F(h)$ of the height parameter $h$.
+
+Because $F$ is convex and $C^1$, its derivative $F'(h)$ is nondecreasing, so it defines a positive Stieltjes measure $dF'(h)$ on $\R$. Changing variables to the reciprocal (zoomed) frequency $u = b / x$ produces the \emph{radial Bose measure} $\mu$ on $(0, \infty)$.
+
+Three clean laws govern this continuous limit:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Multiplication by a $p$-adic scalar:} Multiplying a freely varying input $x$ by an integral scalar $c \in \OO_v$ with $|c|_v = e^{-k}$ raises the score from $s$ to $s + k$—making the query weaker and saving $k / u$ in measurement depth at frequency $u$.
+  \item \emph{Momentum profiles:} Any measurable profile of depth demands across frequencies $u \in (0, \infty)$ has a well-defined reading cost given by integrating against the limiting Bose measure—which converges to the sector mass $\omega(I)$ times Haar measure $du/u$ on $(0, \infty)$.
+  \item \emph{Gaussian sensors and the constant $\theta(q)$:} To turn a continuous frequency window $I = [\mathrm{lo}, \mathrm{hi})$ back into a genuine algebraic-integer tensor (so we can feed it into Theorem~\ref{thm:simultaneous}), we evaluate polynomial linear forms on Gaussian-weighted inputs. Computing the archimedean norm of this multiplexed sensor yields the first half of~\eqref{eq:theta},
+  \[
+    \frac{1}{2}\left(1 - \gamma + \frac{q}{q-1}\log q - \log(q - 1)\right),
+  \]
+  while the $-\frac{1}{2}\log(2\pi e)$ term enters later from Euclidean sphere-volume lattice counting in the width calibration bound; combining the two gives the universal constant $\theta(q)$ of~\eqref{eq:theta}.
+\end{enumerate}
+
+\section{The Window Product Formula}
+
+Feeding these frequency windows into Theorem~\ref{thm:simultaneous} (Simultaneous Adelic Comparison) produces the central analytic engine of Part~III: a \emph{pricing system} on frequency-window tests. Call a test \emph{pure} if all its windows have trivial denominator ($d = 1$) and zero discount parameter ($\tau = 0$).
+
+\begin{theorem}[Window product formula]\label{thm:window-pf}
+For every number field $K$, there exists a pricing system assigning to each frequency-window test $t$ a \emph{cold price} $C(t) \in \R$ (geometric, scale $0$) and, for every finite place $v$ of $K$ and temperature $\kappa > 0$, a \emph{warm price} $W_{v,\kappa}(t) \in \R$ (local $p$-adic, scale $\kappa$), obeying three laws (together with affine transfer from local models):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Positive homogeneity:} Scaling a test by $g > 0$ multiplies its cold price by $g$: $C(\mathrm{scale}_g(t)) = g\, C(t)$.
+  \item \emph{Domination on pure tests:} For every pure test $t$, $W_{v,\kappa}(t) \le C(t)$ at every finite place $v$.
+  \item \emph{Product formula:} For every finite set $S$ of finite places covering all denominators of $t$,
+  \begin{equation}\label{eq:window-pf}
+    \begin{aligned}
+    \sum_{v \in S} n_v \bigl(C(t) - W_{v,\kappa}(t)\bigr)
+    &\le C\bigl(\mathrm{discount}_\kappa(t)\bigr) - C(t) \\
+    &\quad + \kappa\,\mathrm{fee}(t),
+    \end{aligned}
+  \end{equation}
+  where $\mathrm{fee}(t)$ is the archimedean height fee of the test's linear forms and $\mathrm{discount}_\kappa(t)$ lowers each window's height parameter $h$ to $h - \kappa\tau/\mathrm{hi}$ (keeping the frequency band fixed).
+\end{enumerate}
+\end{theorem}
+
+\begin{intuition}[Reading the Window Product Formula]
+Compare~\eqref{eq:window-pf} side by side with our opening matrix inequality~\eqref{eq:smith}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item For a \emph{pure} test, $\mathrm{discount}_\kappa(t) = t$ and $C(t) - W_{v,\kappa}(t) \ge 0$ at every place $v$, so the left-hand side sums nonnegative local $p$-adic discounts bounded by $\kappa\,\mathrm{fee}(t)$.
+  \item For a general covered test (with nontrivial denominators and $\tau > 0$), individual terms $C(t) - W_{v,\kappa}(t)$ can be negative at auxiliary primes outside the target set, and the height-discount shift $C(\mathrm{discount}_\kappa(t)) - C(t)$ tracks the global cost of absorbing those denominators.
+\end{itemize}
+\end{intuition}

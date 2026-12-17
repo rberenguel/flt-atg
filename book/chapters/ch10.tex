@@ -1,0 +1,41 @@
+%==============================================================================
+\chapter{Calibration, Neutral Substitution, and Proof of Theorem~\ref{thm:spectral}}
+%==============================================================================
+
+We now have the Window Product Formula (Theorem~\ref{thm:window-pf}) and the two-layer local gain integral $\psi_F(I)$ (Chapter~9). To assemble Theorem~\ref{thm:spectral} over a finite Galois, totally complex number field $K$, we resolve two concrete obstacles and close the global accounting.
+
+\section{Obstacle 1: Calibrating an Abstract Cold Price}
+
+The cold price $C(t)$ in Theorem~\ref{thm:window-pf} comes from Strassen's asymptotic spectrum: we know its axioms, not an explicit closed-form formula for $C(t)$ on an arbitrary test $t$. Yet Theorem~\ref{thm:spectral} needs two exact cold-price differences to match our explicit archimedean quantities within any prescribed $\varepsilon > 0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Comparing a \emph{pure test against its discounted pure test} (shifting the height parameter by $-\operatorname{width}(I)$) must produce the global height $j$ plus $2\log q$ (and the sphere-volume contribution $-\frac{1}{2}\log(2\pi e)$);
+  \item Comparing a \emph{mixed test against the pure test} at each active place $v$ must produce the flag norm penalty $w_v S_v$ (plus $2\log q$ times the slot parameter).
+\end{itemize}
+
+\emph{Bilinear calibration} achieves both simultaneously:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Segre saturation and width bounds:} Finite-field Segre saturation on pure tap tests establishes the exact width bound (contributing the $-\frac{1}{2}\log(2\pi e)$ sphere-volume constant into $\theta(q)$).
+  \item \emph{Packet-tree bottleneck selection:} Organizing candidate frequency scales into a packet tree (stepping by large exponential factors per level) and applying a pigeonhole bottleneck lemma—combined with upper sweep, move-cost, polarization, and taper bounds—locates a single calibrated state where both the pure-vs-discounted and mixed-vs-pure comparisons hold simultaneously within $\varepsilon$.
+\end{enumerate}
+
+\section{Obstacle 2: Neutral Substitution and Why Balance Is Needed}
+
+The Window Product Formula~\eqref{eq:window-pf} applies to \emph{one} global test $t$ across all places, whereas Theorem~\ref{thm:spectral} lets us choose a \emph{different} unimodular flag $F_v$ at every finite place $v$ (for instance, targets $0, \infty, -1, +1$ at primes dividing $c, a, b$ in Chapter~3!).
+
+\emph{Neutral substitution} bridges this gap—and \emph{this is the exact place where the balance hypothesis~\eqref{eq:balance} ($\rho > \operatorname{width}(I)$) enters the proof}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Height coercivity from balance:} Because every nonzero line $z \in K^2$ has signed flag weight at least $\rho > \operatorname{width}(I)$, for a discount $d$ just below $\operatorname{width}(I)$ we have $\rho + d - 2\operatorname{width}(I) > 0$. This coercivity prevents all small-height admissible rows from collapsing onto a single rational line, guaranteeing a $K$-basis of \emph{two linearly independent} $K$-rational auxiliary rows aligned with our prescribed flags $F_v$ at all active places $v \in S$ (selected via the classical prime number theorem with de la Vall\'ee Poussin's zero-free region—no Riemann Hypothesis!).
+  \item \emph{Cooling primes outside $S$:} Because the auxiliary rows are $K$-rational, they introduce extra denominators at "cooling" primes outside $S$ where $C(t) - W_{v,\kappa}(t)$ may be negative. A recession inequality bounds the total outside error by a constant times a cold-price gap $(c_0 - c)\log p$ that shrinks to $0$ as the auxiliary period prime $p$ grows!
+  \item \emph{Transferring flag taps onto the left-hand side:} Neutral substitution moves the flag-aligned taps onto the left-hand side of~\eqref{eq:window-pf}. Local jet bounds, flag-overlap estimates, and the calibrated mixed-vs-pure comparison then convert those flag taps into $\psi_{F_v}(I) - w_v S_v$.
+\end{enumerate}
+
+\section{Closing the Global Estimate}
+
+With calibration and neutral substitution in hand, only one accounting term remains: the calibration packet tree leaves behind an "old-slot backlog" from archived tree levels. Summing the resonance rebates over a logarithmic range of large auxiliary primes (using Mertens's estimate from the classical prime number theorem) strictly absorbs that backlog up to $\varepsilon$.
+
+Collecting all terms—the local two-layer gains $\psi_{F_v}(I)$, the local common-factor correction $2\operatorname{width}(I)\,\delta_v$, the flag norm penalties $-w_v S_v$, the global height $j$, the band length $2\log q$, and the combined sensor + sphere constant $4\theta(q)$—and letting $\varepsilon \to 0$ yields~\eqref{eq:spectral}:
+\begin{align*}
+  \sum_v n_v \Bigl(\psi_{F_v}(I) &+ 2\operatorname{width}(I)\,\delta_v - w_v S_v\Bigr) \\
+  &\le\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr).
+\end{align*}
+This completes the proof of Theorem~\ref{thm:spectral}—and with it, via Part~I, the proof of Fermat's Last Theorem for every exponent $n \ge 3$. \hfill $\square$

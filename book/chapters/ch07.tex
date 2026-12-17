@@ -1,0 +1,40 @@
+%==============================================================================
+\chapter{Angular Sectors, Cone Costs, and Shannon Entropy}
+%==============================================================================
+
+Working directly with raw placed tensors feels like writing assembly code. To turn Theorem~\ref{thm:simultaneous} into a clean analytic engine for Diophantine approximation, we pass from \emph{tensors} to \emph{reading costs} of functions on a finite set $X$.
+
+\section{Making Downward Copying Free: Angular Sectors}
+
+There is one geometric quirk with full-plane wires: a wire from $x$ to $y$ costs the same in both directions ($\|x - y\|_2 \log q$). In our applications we want a hierarchy of reading precisions where copying \emph{downward} (from a high-precision reading to a lower-precision reading) is completely \emph{free}, while copying \emph{upward} has a clean linear cost.
+
+Fix a vertical unit vector $e = (0, 1)$ and an \emph{angular sector} $I$—a closed arc of positive length inside the open upper semicircle $\{u \in S^1 : u \cdot e > 0\}$. Place a large "backing" copy of our sample space $X$ far away in the directions of $I$, and take the asymptotic increment in $\Pi$ as the backing strength $r \to \infty$. This restricts the mean-width integral~\eqref{eq:mean-width} to directions in $I$, giving the sector-restricted width $W_I(S) = \frac{1}{2}\int_I h_S(\cos\theta, \sin\theta)\,d\theta$.
+
+Look what happens to a point at height $h e$ above the origin:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item If $h \le 0$ (downward), then $u \cdot (h e) \le 0$ for every $u \in I$, so adding $h e$ does not increase $\max(0, u \cdot h e)$—copying downward costs \emph{zero}!
+  \item If $h > 0$ (upward), then copying a $q$-valued label from the origin to $h e$ costs $h\,\omega(I)\log q$, where $\omega(I) = \frac{1}{2}\int_I (u \cdot e)\,d\theta$.
+\end{itemize}
+
+\section{The Cone-Cost Rules and Shannon Entropy}
+
+More generally, a \emph{body} $b$ on a finite nonempty set $X$ attaches a finite family of linear observables of $x \in X$ to points of $\R^2$, and sums the resulting rank-$1$ tensors over $x \in X$. Subtracting the backing baseline as $r \to \infty$ gives the \emph{cone cost} $\operatorname{cost}_A(b)$ (evaluated with either the cold functional $H$ or a warm local functional $P_\lambda$).
+
+In our formalization, this cone cost obeys four clean information-theoretic laws (for separating bodies $b, b_1, b_2$ and finite nonempty sets $S \subset \R^2$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Additivity on independent products:} Pulling $b_1$ and $b_2$ back along the two projections of $A \times B$ gives $\operatorname{cost}_{A \times B}(b_1 + b_2) = \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$.
+  \item \emph{Atomic tap cost:} In the atomic environment $A = \mathrm{atom}(I, X)$ backed in sector $I$, reading the identity on $X$ at $S$ costs
+  \[
+    \operatorname{cost}_{\mathrm{atom}(I, X)}\bigl(\mathrm{tap}_S(\mathrm{id})\bigr) = W_I(S)\,\log|X|.
+  \]
+  \item \emph{Cross-entropy rule for copying:} Suppose $f \colon X \to Y$ depends only on variables backed within subsectors of $I$, and $f$ is already tapped at $S$ inside $b$. Then adding extra taps of $f$ at $T$ costs at most
+  \[
+    \bigl(W_I(S \cup T) - W_I(S)\bigr)\,\frac{1}{|X|}\sum_{x \in X} c\bigl(f(x)\bigr)
+  \]
+  for any code-length function $c \colon Y \to \R$ obeying Kraft's inequality $\sum_{y \in \operatorname{im} f} e^{-c(y)} \le 1$. Choosing the optimal Kraft code $c(y) = -\log \Pr[f(x) = y]$ replaces $\log|Y|$ by the \emph{Shannon entropy} of $f$!
+  \item \emph{Free copies inside the sector hull:} Under the same typing and tapping hypotheses on $f$ and $S$, if $T$ does not enlarge $h_S(u)$ for any $u \in I$, then tapping $f$ at $T$ costs \emph{zero}.
+\end{enumerate}
+
+\begin{bigpicture}[Geometry becomes information theory]
+Pause and appreciate the bridge we just crossed. In Chapter~5, we started with matrices and convex hulls in $\R^2$. By Chapter~7, planar convex hulls measure the \emph{Shannon entropy cost} of copying functions of a random input $x$ to different heights, with downward copies free—and Theorem~\ref{thm:simultaneous} guarantees that the total $p$-adic discount across all primes is bounded by the archimedean height. In Part~III, we take $X$ to be larger and larger finite rings $\OO_v / \mathfrak{p}_v^N$ and pass to the continuous frequency limit!
+\end{bigpicture}

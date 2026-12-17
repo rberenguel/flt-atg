@@ -1,0 +1,141 @@
+%==============================================================================
+\chapter{The Balanced Spectral Height Inequality}
+%==============================================================================
+
+Before we state our main ATG theorem, we need two local tools: \emph{$p$-adic approximate derivations} (jets) and \emph{unimodular flags}. Everything in this chapter builds on undergraduate linear algebra and calculus, plus a handful of ideas from $p$-adic numbers and number fields. Because $p$-adic completions are not part of a standard undergraduate toolkit—and easy to forget even if you once saw them—we begin with a brief, self-contained refresher.
+
+\section{A Quick Refresher: $p$-Adic Numbers and Number Fields}
+
+\begin{intuition}[The $p$-adic parallel to $\Q \to \R \to \C$]
+Fix a prime $p$ (say $p = 5$). Every nonzero rational number $x \in \Q \setminus \{0\}$ can be written uniquely as $x = p^k (a/b)$ with $k \in \Z$ and $p \nmid ab$. We call $v_p(x) = k$ its \emph{$p$-adic valuation}, and define its \emph{$p$-adic absolute value} by
+\[
+  |x|_p = p^{-v_p(x)}, \qquad |0|_p = 0.
+\]
+Under $|\cdot|_p$, a number is \emph{small} when it is divisible by a high power of $p$: for example, $|5^{10}|_5 = 5^{-10}$ is tiny. Better yet, $|\cdot|_p$ obeys the \emph{strong (ultrametric) triangle inequality}:
+\[
+  |x + y|_p \le \max\bigl(|x|_p,\, |y|_p\bigr),
+\]
+with equality whenever $|x|_p \ne |y|_p$.
+
+Just as completing $\Q$ in the ordinary absolute value gives $\R$ and taking its algebraic closure gives $\C$, we do the exact same thing for $|\cdot|_p$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Completing $\Q$ with respect to $|\cdot|_p$ produces the \emph{$p$-adic numbers} $\Qp$ (and the \emph{$p$-adic integers} $\Z_p = \{x \in \Qp : |x|_p \le 1\}$).
+  \item Taking an algebraic closure gives $\Qpbar$, the field of all roots of polynomials over $\Qp$; the absolute value $|\cdot|_p$ extends uniquely to $\Qpbar$.
+  \item Unlike $\C$, the field $\Qpbar$ is not quite complete, so we complete it one last time to get $\Cp$—the $p$-adic counterpart of the complex numbers.
+\end{enumerate}
+\end{intuition}
+
+We also work over a finite extension $K/\Q$ (a \emph{number field}), though in our proof of Fermat's Last Theorem we will \emph{only} ever need an imaginary quadratic field $K = \Q(\sqrt{-D})$ of degree $[K:\Q] = 2$. Here are the four pieces of notation we use:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ring of integers $\OO_K$:} the elements of $K$ that are roots of monic polynomials with integer coefficients (for $K = \Q(\sqrt{-D})$, every $u + v\sqrt{-D}$ with $u, v \in \Z$ lies in $\OO_K$).
+  \item \textbf{Galois and totally complex:} $K/\Q$ is \emph{Galois} if it contains all conjugates of its elements, with symmetry group $\Gal(K/\Q)$, and \emph{totally complex} if every field embedding $\sigma \colon K \hookrightarrow \C$ has non-real image. For $K = \Q(\sqrt{-D})$ ($D > 0$), both hold automatically: $\Gal(K/\Q)$ just swaps $\sqrt{-D} \leftrightarrow -\sqrt{-D}$.
+  \item \textbf{Finite places $v \mid p$:} a finite place $v$ of $K$ lying over a rational prime $p$ is simply a way of extending the $p$-adic absolute value $|\cdot|_p$ from $\Q$ to $K$ (equivalently, choosing an embedding $\iota_v \colon K \hookrightarrow \Qpbar$ up to symmetry, and setting $|x|_v = |\iota_v(x)|_p$). Notice we keep $|p|_v = p^{-1}$ unnormalized.
+  \item \textbf{Local weights $n_v$:} completing $K$ at $v$ gives a local field $K_v \supset \Qp$ of degree $[K_v:\Qp]$, and we weight each place by
+  \[
+    n_v = \frac{[K_v : \Qp]}{[K : \Q]}.
+  \]
+  These weights always sum to $1$ above each prime: $\sum_{v \mid p} n_v = 1$. In our quadratic case $[K:\Q] = 2$, either $p$ \emph{splits} into two places $v_1, v_2$ with $n_{v_1} = n_{v_2} = \frac{1}{2}$, or there is a single place $v$ with $n_v = 1$.
+\end{itemize}
+
+With that dictionary in hand, everything that follows is completely concrete.
+
+\section{Approximate Derivations and Two-Layer Proximity}
+
+Fix a rational prime $p$, and work in $\Qpbar \subset \Cp$ with $|p|_p = p^{-1}$.
+
+\begin{definition}[Approximate derivation / jet]\label{def:jet}
+A \emph{$p$-adic jet} is a map $D \colon \Qpbar \to \Cp$ satisfying, for all $x, y \in \Qpbar$,
+\begin{align}
+  |D(x + y) - D(x) - D(y)|_p &\le \max\bigl(|x|_p,\, |y|_p\bigr), \label{eq:jet-add}\\
+  |D(xy) - x\,D(y) - y\,D(x)|_p &\le |x|_p\,|y|_p. \label{eq:jet-mul}
+\end{align}
+For $x \in \Qpbar$ and real numbers $c, d$, we say that $x$ satisfies the \emph{jet bound} $J(x; c, d)$ (in valuation units of $p$) if
+\[
+  |x|_p \le p^{-c}
+  \qquad\text{and}\qquad
+  |D(x)|_p \le p^{-d}
+\]
+for every $p$-adic jet $D$.
+\end{definition}
+
+\begin{bigpicture}[Why a second $p$-adic layer changes everything]
+An ordinary integer $m$ divisible by $p^k$ satisfies not just $|m|_p \le p^{-k}$, but also $J(m; k, k-1)$: taking an approximate derivative drops its valuation by at most $1$. For a simple prime ($k = 1$), the second layer $d = k - 1 = 0$ vanishes completely. For an $n$-th power ($k \ge n$), the second layer keeps at least $(1 - 1/n)$ of the full valuation! That single gap between $0$ and $1 - 1/n$ is what lets ATG see $n$-th powers where classical Diophantine approximation (Roth, Schmidt) goes blind.
+\end{bigpicture}
+
+\section{Unimodular Flags and Local Gain Integrals}
+
+Let $K/\Q$ be a finite Galois, totally complex number field, with ring of integers $\OO_K$. For each finite place $v$ of $K$ lying over a rational prime $p = p_v$, let $n_v = [K_v : \Qp] / [K : \Q]$ be its normalized local weight, let $|\cdot|_v$ be the absolute value extending $|\cdot|_p$ (so $|p|_v = p^{-1}$), and fix an embedding $\iota_v \colon K \hookrightarrow \Qpbar$ inducing $|\cdot|_v$.
+
+\begin{definition}[Flag]\label{def:flag}
+A \emph{flag} $F$ consists of a unimodular integer matrix
+\[
+  M = \begin{pmatrix} \alpha_0 & \alpha_1 \\ \beta_0 & \beta_1 \end{pmatrix} \in \SL_2(\Z)
+\]
+together with real parameters $w \ge 0$, $c \ge 0$, and $d \le c$. Given a vector $x = (x_0, x_1) \in K^2$, we define its \emph{cross}, \emph{pivot}, and \emph{slope} relative to $F$ by
+\begin{align*}
+  \operatorname{cross}_F(x) &= \alpha_0 x_1 - \alpha_1 x_0, \\
+  \operatorname{pivot}_F(x) &= x_0 \beta_1 - x_1 \beta_0,
+  \qquad
+  \operatorname{slope}_F(x) = \frac{\operatorname{cross}_F(x)}{\operatorname{pivot}_F(x)}.
+\end{align*}
+The flag $F$ \emph{fits} $x$ at a finite place $v \mid p$ if $\operatorname{pivot}_F(x) \ne 0$ and the embedded slope $\iota_v(\operatorname{slope}_F(x))$ satisfies the jet bound $J\bigl(\iota_v(\operatorname{slope}_F(x));\, c / \log p,\, d / \log p\bigr)$. (Notice that $c$ and $d$ are measured in natural logarithm units: $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$.) A flag is \emph{null} if $w = c = d = 0$.
+\end{definition}
+
+Intuitively, $\alpha = (\alpha_0, \alpha_1)$ specifies a rational target line on $\PP^1$ (the kernel of $\operatorname{cross}_F$), while $c$ and $d$ measure how closely $x$ approaches that target at place $v$ in the first and second layers.
+
+Now fix a \emph{frequency band} $I = [\mathrm{lo}, \mathrm{hi})$ with $0 < \mathrm{lo} < \mathrm{hi}$, and write $q = \mathrm{hi}/\mathrm{lo} > 1$. Its logarithmic length and reciprocal width are
+\[
+  \operatorname{len}(I) = \log q,
+  \qquad
+  \operatorname{width}(I) = \frac{1}{\mathrm{lo}} - \frac{1}{\mathrm{hi}}.
+\]
+To each flag $F$ we attach the local gain integral over $I$ with Haar measure $du/u$:
+\begin{equation}\label{eq:psi}
+  \psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right) \frac{du}{u}.
+\end{equation}
+To measure the archimedean cost of the target line $\alpha$ relative to a Hermitian positive-definite $2 \times 2$ matrix $\Xi$, we define the \emph{flag fee}
+\begin{equation}\label{eq:fee}
+  \operatorname{fee}_F(\Xi) = \frac{1}{4}\log|\det \Xi| + \frac{1}{2}\log\bigl(\alpha \Xi^{-1} \alpha^T\bigr).
+\end{equation}
+Finally, the universal Gaussian sensor constant for a band of ratio $q > 1$ is
+\begin{equation}\label{eq:theta}
+  \theta(q) = \frac{1}{2}\left(1 - \gamma + \frac{q}{q-1}\log q - \log(q - 1)\right) - \frac{1}{2}\log(2\pi e),
+\end{equation}
+where $\gamma = 0.57721566\ldots$ is the Euler--Mascheroni constant.
+
+\section{The Global Statement}
+
+\begin{theorem}[Balanced spectral height inequality on $\PP^1$]\label{thm:spectral}
+Let $K/\Q$ be a finite Galois, totally complex number field, and let $I = [\mathrm{lo}, \mathrm{hi})$ be a frequency band of ratio $q = \mathrm{hi}/\mathrm{lo} > 1$. Suppose we are given:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item a nonzero integral vector $x = (x_0, x_1) \in \OO_K^2$;
+  \item a choice of flag $F_v$ at every finite place $v$ of $K$, null at all but finitely many places, such that $F_v$ fits $x$ at every $v$;
+  \item \emph{(Balance / semistability)} a real number $\rho > \operatorname{width}(I)$ such that for every nonzero $z \in K^2$,
+  \begin{equation}\label{eq:balance}
+    \sum_v n_v \cdot
+    \begin{cases}
+      -w_v / 2 & \text{if } \operatorname{cross}_{F_v}(z) = 0,\\
+      +w_v / 2 & \text{if } \operatorname{cross}_{F_v}(z) \ne 0
+    \end{cases}
+    \;\ge\; \rho;
+  \end{equation}
+  \item an integral matrix $L \in \Mat_{(m+2)\times 2}(\OO_K)$ whose rows include all Galois conjugates $(\tau x_0, \tau x_1)$ for $\tau \in \Gal(K/\Q)$, together with two zero rows (the remaining rows may be arbitrary integral padding).
+\end{enumerate}
+For each complex embedding $\sigma \colon K \hookrightarrow \C$, form the Hermitian matrix $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$. Define the global height $j$, mean flag fee $S_v$, and local common-factor correction $\delta_v$ by
+\begin{align*}
+  j &= \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \frac{1}{2}\log\det \Xi_\sigma, \\
+  S_v &= \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \operatorname{fee}_{F_v}(\Xi_\sigma), \\
+  \delta_v &= -\log\max\bigl(|x_0|_v, |x_1|_v\bigr).
+\end{align*}
+Then
+\begin{equation}\label{eq:spectral}
+  \begin{aligned}
+  \sum_v n_v \Bigl(\psi_{F_v}(I) &+ 2\operatorname{width}(I)\,\delta_v - w_v S_v\Bigr) \\
+  &\le\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr).
+  \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Verification status]
+Theorem~\ref{thm:spectral} is Lean-verified under standard axioms in OpenAI's repository (\texttt{OAI.NumberTheory.Beal.Spectral.inequality}); its proof uses only Arithmetic Tensor Geometry (simultaneous adelic comparison, frequency-window probe calculus, two-layer Witt jets, calibration, and neutral substitution) and is completely independent of Beal's conjecture. Parts~II and~III of this book are devoted to proving Theorem~\ref{thm:spectral} in readable prose.
+\end{remark}

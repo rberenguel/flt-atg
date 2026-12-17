@@ -1,0 +1,109 @@
+%==============================================================================
+\chapter{Closing the Small Exponents $n = 5, 4, 3$}
+%==============================================================================
+
+Every integer $n \ge 3$ is divisible by $4$ or by an odd prime $p$. Chapter~3 eliminated every odd prime $p \ge 7$ (and every multiple thereof) in one shot. Only three exponents remain: $n = 5$, $n = 4$, and $n = 3$.
+
+Amazingly, we do \emph{not} even need Dirichlet and Legendre's 1825 descent in $\Z[\sqrt{5}]$ for $n = 5$: our exact same quadratic ATG bound from Chapter~3 already forces $c \le 7414$, and a short high-school-algebra factorization eliminates every triple below $7414$ down to a single candidate! For $n = 4$ and $n = 3$, we give clean, self-contained versions of Fermat's and Euler's classic descents.
+
+\section{The Exponent $n = 5$ via Quadratic ATG and Abel's Factorization}
+
+\begin{theorem}[FLT for $n = 5$]\label{thm:flt-5}
+There are no positive integers $a, b, c$ with $a^5 + b^5 = c^5$.
+\end{theorem}
+
+\begin{proof}
+Suppose $a^5 + b^5 = c^5$ with pairwise coprime positive integers $1 \le a < b < c$. By Lemma~\ref{lem:height-lock}, $b > 5$ (so $b \ge 6$ and $b^5 \ge 7776$).
+
+\paragraph{Step 1: Quadratic ATG forces $c \le 7414$.}
+Run the exact same imaginary quadratic construction of Chapter~3 ($K = \Q(\sqrt{-a^5 b^5})$, $x = (\sqrt{-a^5 b^5} - b^5, \sqrt{-a^5 b^5} + b^5)$, scalar-padded Gram matrix $\Xi$), choosing the band $I = [1, q)$ with $q = 2.45$ ($\operatorname{width}(I) = 1 - 1/q \approx 0.5918$). Since $b \ge 6$ ($b^5 \ge 7776$), the padding error satisfies $\varepsilon \le \frac{\sqrt{2}}{7776} + \frac{1}{2\cdot 7776^2} < 0.000182$, giving $S_c^* = 0.000046$, $S_a^* = \frac{1}{2}\log 2 + 0.000046$, $S_b^* = \frac{1}{2}\log 2$, and $j$-error $< 0.000091$.
+
+At $p \mid c$ ($d/c \ge 4/5$), the 3-piece interior formula applies and yields $r_c > 0.73598$ (with the $p = 2$ net bonus still strictly positive when $2 \mid c$). At $p \mid a, b$ ($d/c \ge 3/5$), we use the simpler \emph{2-piece} weight $w = d e^{-S}$, where $u_1 = d/w = e^S \in [1, q]$ and $(2c - d)/w > q$: integrating $w$ on $[1, e^S]$ and $d/u$ on $[e^S, q)$ gives
+\[
+  \frac{\psi_F([1, q)) - wS}{1 - 1/q}
+  \;=\; \frac{q}{q - 1}\,d\left(e^{-S} - \frac{1}{q}\right),
+\]
+which yields $r_a, r_b > 0.30303$ (and balance~\eqref{eq:balance} holds with signed sum $\ge 1.14 > 0.592 = \operatorname{width}(I)$). Meanwhile, the RHS constant satisfies $2\log 2 + 0.000091 + 2\log(2.45) + 4\theta(2.45) < 0.63341$.
+
+For fixed $c$, the function $g(b) = r_c\log(c^5) + \frac{r_a}{2}\log(c^5 - b^5) + (\frac{r_b}{2} - 1)\log(b^5)$ has $g'(b) < 0$, so it is minimized at the largest possible $b$, namely $b = c - 1$. Substituting $b = c - 1$ gives
+\begin{align*}
+  0.73598\,\log(c^5) &+ 0.151515\,\log\bigl(c^5 - (c-1)^5\bigr) \\
+  &+ 0.151515\,\log\bigl((c-1)^5\bigr) \\
+  &\le\; \log\bigl((c-1)^5\bigr) + 0.63341,
+\end{align*}
+which fails for every integer $c \ge 7415$. Hence $c \le 7414$.
+
+\paragraph{Step 2: Abel's factorization leaves one single candidate.}
+Rewrite $a^5 + b^5 = c^5$ in three factored forms:
+\begin{align*}
+  a^5 &= (c - b)\,\Phi(c, b), \\
+  b^5 &= (c - a)\,\Phi(c, a), \\
+  c^5 &= (a + b)\,\Phi(a, -b),
+\end{align*}
+where $\Phi(x, y) = x^4 + x^3 y + x^2 y^2 + x y^3 + y^4$. For any coprime integers $x, y$, notice that $\Phi(x, y) \equiv 5y^4 \pmod{x - y}$, so $\gcd(x - y, \Phi(x, y))$ divides $5$. Moreover, if $5 \mid (x - y)$, writing $x = y + 5m$ gives $\Phi(x, y) \equiv 5y^4 \pmod{25}$, so $v_5(\Phi(x, y)) = 1$.
+
+Applying this to our three factorizations with $A = c - b$, $B = c - a$, and $C = a + b$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item If $5 \nmid a$, then $A = u^5$ for some positive integer $u$ not divisible by $5$; if $5 \mid a$, then $A = 5^4 u^5 = 625 u^5$ for some $u \ge 1$.
+  \item The exact same dichotomy holds for $B$ (relative to $5 \mid b$) and $C$ (relative to $5 \mid c$). Since $a, b, c$ are pairwise coprime, \emph{at most one} of $A, B, C$ is divisible by $5$.
+\end{itemize}
+Now bound the sizes of $A, B, C$ using $c \le 7414$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Since $a^5 = c^5 - b^5 > 5b^4(c - b) > 5a^4 A$, we have $A < a/5 < c/5 < 1483$. As $625 \cdot 2^5 = 20{,}000 > 1483$ and $5^5$ is excluded, the only possible values are $A \in \{1, 32, 243, 625, 1024\}$.
+  \item Since $B = c - a < c \le 7414$ and $6^5 = 7776 > 7414$ (and $5^5 = 3125$ is excluded because $5 \mid B$ forces $B = 625 v^5$), we also have $B \in \{1, 32, 243, 625, 1024\}$.
+  \item Since $C = a + b < 2c \le 14{,}828$ and $7^5 = 16{,}807 > 14{,}828$, we have $C \in \{1, 32, 243, 625, 1024, 7776\}$.
+\end{itemize}
+Recovering $(a, b, c)$ from $(A, B, C)$ gives
+\[
+  a = \frac{C + A - B}{2}, \qquad
+  b = \frac{C + B - A}{2}, \qquad
+  c = \frac{C + A + B}{2},
+\]
+with $A < B < C$ and $C - A - B = 2(a + b - c) > 0$. By Fermat's Little Theorem, $a + b \equiv a^5 + b^5 = c^5 \equiv c \pmod 5$, so $5 \mid (a + b - c)$, and hence $10 \mid (C - A - B)$! In addition, because $\Phi(x, y)$ is always odd for coprime $x, y$, the integers $a, b, c$ have the same parities as $A, B, C$ respectively, and $\gcd(a, b) = 1$.
+
+Checking the last digits of $\{1, 32, 243, 625, 1024, 7776\}$ for $C \equiv A + B \pmod{10}$ with $A < B < C$, $A + B < C$, at most one equal to $625$, matching parities, and $\gcd(a, b) = 1$ leaves \emph{exactly one} triple:
+\[
+  (A, B, C) = (1, 243, 1024) \quad\Longrightarrow\quad (a, b, c) = (391, 633, 634).
+\]
+This sole survivor fails immediately by size: $391^5 > 9 \times 10^{12}$, whereas $634^5 - 633^5 < 5 \cdot 634^4 < 10^{12}$.
+\end{proof}
+
+\section{The Exponent $n = 4$ (Fermat's Infinite Descent)}
+
+\begin{theorem}[Fermat, 1640]\label{thm:flt-4}
+There are no positive integers $x, y, z$ with $x^4 + y^4 = z^2$. In particular, $a^4 + b^4 = c^4$ has no positive integer solutions.
+\end{theorem}
+
+\begin{proof}
+Suppose a solution exists, and pick one with $z > 0$ as small as possible. Then $\gcd(x, y) = 1$ (otherwise dividing out $d^4$ shrinks $z$ by $d^2$). Since squares are $0$ or $1 \pmod 4$, $x$ and $y$ cannot both be odd; swap them if needed so $x$ is odd and $y$ is even.
+
+Now $(x^2, y^2, z)$ is a primitive Pythagorean triple with $y^2$ even, so there exist coprime positive integers $u > v$ of opposite parity such that
+\[
+  x^2 = u^2 - v^2, \qquad y^2 = 2uv, \qquad z = u^2 + v^2.
+\]
+Since $x^2 + v^2 = u^2$ with $x$ odd, $v$ must be even and $u$ odd. Applying the primitive Pythagorean parametrization a second time to $(x, v, u)$ gives coprime positive integers $r > s$ with
+\[
+  v = 2rs, \qquad u = r^2 + s^2.
+\]
+Substitute into $y^2 = 2uv = 4rs(r^2 + s^2)$, so $(y/2)^2 = r \cdot s \cdot (r^2 + s^2)$. Because $r$, $s$, and $r^2 + s^2$ are pairwise coprime, each must itself be a square: $r = X^2$, $s = Y^2$, and $r^2 + s^2 = Z^2$ for positive integers $X, Y, Z$. Thus $X^4 + Y^4 = Z^2$, with $Z \le Z^2 = u < u^2 + v^2 = z$—contradicting the minimality of $z$!
+\end{proof}
+
+\section{The Exponent $n = 3$ (Euler--Gauss Descent)}
+
+\begin{theorem}[Euler, 1770]\label{thm:flt-3}
+There are no positive integers $a, b, c$ with $a^3 + b^3 = c^3$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Work in the ring of Eisenstein integers $\mathcal{E} = \Z[\zeta]$, where $\zeta = e^{2\pi i/3}$ satisfies $\zeta^2 + \zeta + 1 = 0$. The squared Euclidean norm $N(u + v\zeta) = u^2 - uv + v^2$ makes $\mathcal{E}$ a Euclidean domain (rounding coordinates of a quotient leaves remainder norm at most $3/4 < 1$), so $\mathcal{E}$ has unique factorization with six units $\{\pm 1, \pm \zeta, \pm \zeta^2\}$, and $3 = -\zeta^2 \pi^2$ where $\pi = 1 - \zeta$ is prime of norm $3$.
+
+One proves the slightly stronger statement that $\alpha^3 + \beta^3 = \varepsilon \pi^{3k} \gamma^3$ has no solutions in nonzero pairwise coprime $\alpha, \beta, \gamma \in \mathcal{E}$ with $\pi \nmid \alpha\beta\gamma$, $k \ge 1$, and $\varepsilon \in \mathcal{E}$ a unit. (Any integer solution $a^3 + b^3 = c^3$ gives such an equation because every cube not divisible by $3$ is $\pm 1 \pmod 9$, forcing $3 \mid abc$; in fact, for $\pi \nmid \alpha$ one has $\alpha^3 \equiv \pm 1 \pmod{\pi^4}$, which forces $3k \ge 4$ and hence $k \ge 2$ automatically!)
+
+Choosing a solution with minimal $k \ge 2$, factor the left-hand side as
+\[
+  (\alpha + \beta)(\alpha + \zeta\beta)(\alpha + \zeta^2\beta) = \varepsilon \pi^{3k} \gamma^3.
+\]
+Every pair of factors differs by a multiple of $\pi$, and since $\pi^3 \mid (\alpha + \beta)(\alpha + \zeta\beta)(\alpha + \zeta^2\beta)$, all three factors are divisible by $\pi$, with exactly one divisible by $\pi^{3k-2}$ and the other two by $\pi$ alone. Dividing out $\pi$ gives three pairwise coprime Eisenstein integers that are units times cubes: $\alpha + \beta = \varepsilon_1 \pi^{3k-2}\lambda^3$, $\alpha + \zeta\beta = \varepsilon_2 \pi \mu^3$, and $\alpha + \zeta^2\beta = \varepsilon_3 \pi \nu^3$. Substituting into the identity $(\alpha + \beta) + \zeta(\alpha + \zeta\beta) + \zeta^2(\alpha + \zeta^2\beta) = 0$ and checking congruences modulo $\pi^2$ forces $\mu^3 \pm \nu^3 = \varepsilon' \pi^{3(k-1)}\lambda^3$—contradicting the minimality of $k$!
+\end{proof}
+
+Combining Theorems~\ref{thm:flt-ge7}, \ref{thm:flt-5}, \ref{thm:flt-4}, and~\ref{thm:flt-3} completes the proof of Fermat's Last Theorem for every integer $n \ge 3$, modulo Theorem~\ref{thm:spectral}, whose ATG proof we build across Parts~II and~III.
