@@ -2,68 +2,431 @@
 \chapter{Strassen's Spectrum and Simultaneous Adelic Comparison}
 %==============================================================================
 
-Proposition~\ref{prop:workhorse} shows how clean tensor functionals are—provided they actually \emph{exist} and obey a global inequality generalizing~\eqref{eq:smith}. That is the role of Strassen's asymptotic spectrum and OpenAI's simultaneous adelic comparison theorem.
+Chapter~5 left us with a clean grammar—tensor functionals~$\Pi$ and their four workhorse rules (Proposition~\ref{prop:workhorse})—and two honest debts. Once a tensor has three or more legs, Smith normal form disappears, so we do not yet know that tensor functionals even \emph{exist}. And to power Part~III's proof of Fermat's Last Theorem, we must upgrade Proposition~\ref{prop:smith} from matrices to arbitrary placed tensors across all primes~$p$ and all scales $\lambda > 0$ \emph{simultaneously}.
 
-\section{What Is Strassen's Asymptotic Spectrum?}
+Why does simultaneity across scales matter? Revisit Anchor~1, $T = \operatorname{diag}(1, 125)$: at $\lambda = 0.1$, its $5$-adic saving sits in the linear regime ($\approx \frac{\lambda}{2}\log 125$), recording the exponent~$3$ in $125 = 5^3$; at $\lambda = 1$, it saturates near $\log 2$, measuring the rank drop from~$2$ to~$1$. In Part~III we integrate local savings across a continuous window of scales~$\lambda$ and compare two tensors $T'$ and~$T$ \emph{before} averaging over primes. A separate construction for each tensor or scale would snap both links. We need one geometric functional~$H$ and one random local draw $(v, P_1)$ per prime governing every tensor and every scale~$\lambda > 0$ at once.
 
-In the 1980s, Volker Strassen studied how fast two $N \times N$ matrices can be multiplied—which is equivalent to asking when a large tensor power $U^{\otimes n}$ can be obtained as a restriction of a small direct sum of copies of $T^{\otimes n}$.
+We pay both debts in four steps: tensor powers via Fekete's lemma, Strassen's asymptotic spectrum, Simultaneous Adelic Comparison (Theorem~\ref{thm:simultaneous}), and the recording-a-function difference bound that launches Chapter~7.
 
-Fix a field $k$ and a finite set $S \subset \R^2$ of at least two points. A \emph{spectral point} on $S$ is a nonnegative real invariant $F$ of placed tensors on $S$ such that:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+%------------------------------------------------------------------------------
+\section{Tensor Powers and Fekete's Lemma}
+%------------------------------------------------------------------------------
+
+Why compare tensors through large powers $T^{\otimes N}$ instead of one copy at a time? Even on two points $S = \{x, y\}$, single-copy restriction is too rigid for continuous ratios: $D_{\{x,y\}}(3)$ cannot be restricted from $D_{\{x,y\}}(2)$ (rank~$3$ cannot come from rank~$2$), yet $D_{\{x,y\}}(2)^{\otimes 2} = D_{\{x,y\}}(4)$ easily restricts to $D_{\{x,y\}}(3)$, and $D_{\{x,y\}}(3)^{\otimes M}$ restricts from $D_{\{x,y\}}(2)^{\otimes N}$ whenever $N/M \ge \log_2 3$. Large powers convert discrete integer jumps into smooth real ratios—and wash out subexponential overhead! In $1969$, Strassen multiplied $2 \times 2$ matrices using $7$ scalar multiplications instead of~$8$, restricting $D_S(7)$ to the $2\times 2$ matrix-multiplication $3$-tensor; raising to the $N$-th power exposes the exponent $\log_2 7 \approx 2.807$, while any polynomial parallel overhead $m_N$ contributes only $\frac{1}{N}\log m_N \to 0$.
+
+Fix a field~$k$ with a nonarchimedean valuation $\mathrm{val}$ (zero or scaled $p$-adic) and a finite nonempty set $S \subset \R^2$. We consider placed tensors on~$S$ (padding missing points of~$S$ with $1$-dimensional legs).
+
+\begin{definition}[Restriction and asymptotic restriction]\label{def:asymp-restriction}
+For placed tensors $U, T$ on~$S$, write $U \le T$ if $U$ is an integral restriction of~$T$ on~$S$ (every local map is integral when $\mathrm{val} = 0$). For an integer $m \ge 0$, set $m \cdot T := \bigoplus_{j=1}^m T = D_S(m) \otimes T$ (with $0 \cdot T = 0$). We say $U$ is \emph{asymptotically restricted} by~$T$, written $U \lesssim T$, if there exist positive integers $(m_N)_{N \ge 1}$ with $\lim_{N \to \infty} m_N^{1/N} = 1$ (equivalently, $\frac{1}{N}\log m_N \to 0$) such that
+\begin{equation}\label{eq:asymp-def}
+  U^{\otimes N} \;\le\; m_N \cdot T^{\otimes N}
+  \qquad \text{for all } N \ge 1.
+\end{equation}
+\end{definition}
+
+Here $m \cdot T = D_S(m) \otimes T$ holds by distributing $\otimes$ over the $m$-fold direct sum $D_S(m) = \bigoplus_{j=1}^m 1$. Both $\le$ and $\lesssim$ are pre-orders (reflexive and transitive) compatible with~$\oplus$ and~$\otimes$: local maps act blockwise on direct sums and tensor on products, while composing $U \lesssim V$ and $V \lesssim T$ multiplies their subexponential factors $m_N r_N$.
+
+Whenever a size sequence improves upon combining blocks, its per-copy average converges to a crisp limit via Fekete's lemma.
+
+\begin{lemma}[Fekete's subadditive lemma]\label{lem:fekete}
+Let $(a_N)_{N \ge 1}$ be a sequence of real numbers satisfying $a_{M+N} \le a_M + a_N$ for all $M, N \ge 1$. Then $\lim_{N \to \infty} a_N / N$ exists in $\R \cup \{-\infty\}$ and equals $\inf_{N \ge 1} a_N / N$.
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Fix a benchmark block size~$M$ and divide any $N \ge M$ by~$M$ with remainder. Subadditivity bounds $a_N / N$ by $(q/N) a_M$ plus a vanishing remainder, pushing the $\limsup$ below $a_M / M$.
+
+Fix $M \ge 1$ and set $C_M = \max\{0, a_1, \ldots, a_{M-1}\}$. For any $N \ge M$, write $N = qM + r$ with $q \ge 1$ and $0 \le r < M$. Subadditivity inductively gives $a_{qM} \le q a_M$, and one more step when $r \ge 1$ yields $a_N \le q a_M + C_M$ in both cases, so $a_N / N \le (q/N) a_M + C_M / N$. Because $N - M < qM \le N$, we have $q / N \to 1/M$ (for any sign of $a_M$) and $C_M / N \to 0$ as $N \to \infty$, forcing $\limsup_{N \to \infty} a_N / N \le a_M / M$. Taking the infimum over~$M \ge 1$ gives $\limsup a_N / N \le \inf_M a_M / M \le \liminf a_N / N$.
+\end{proof}
+
+As an immediate payoff, under the zero valuation define the \emph{tensor rank} $R_S(T)$ of a nonzero placed tensor~$T$ on~$S$ as the smallest integer $r \ge 1$ with $T \le D_S(r)$ (equivalently, the fewest simple rank-$1$ tensors summing to~$T$). Since $D_S(r_1) \otimes D_S(r_2) = D_S(r_1 r_2)$, we have $R_S(T^{\otimes(M+N)}) \le R_S(T^{\otimes M}) R_S(T^{\otimes N})$, so $a_N = \log R_S(T^{\otimes N}) \ge 0$ is subadditive. By Lemma~\ref{lem:fekete}, the \emph{asymptotic rank}
+\begin{align*}
+  R_S^{\mathrm{as}}(T)
+  &\;:=\; \lim_{N \to \infty} R_S(T^{\otimes N})^{1/N} \\
+  &\;=\; \inf_{N \ge 1} R_S(T^{\otimes N})^{1/N} \;\ge\; 1
+\end{align*}
+always exists. On Anchor~3, $D_{\{x,y\}}(q)^{\otimes N} = D_{\{x,y\}}(q^N)$ has matrix rank~$q^N$, so $R_{\{x,y\}}^{\mathrm{as}}(D_{\{x,y\}}(q)) = q$.
+
+\begin{intuition}[Why subexponential overhead vanishes on Anchor~1]
+Raise Anchor~1, $T = \operatorname{diag}(1, 125)$ (at leg distance~$1$), to the $N$-th tensor power under the $5$-adic valuation at $\lambda = 1$. Expanding $(1 \oplus 125)^{\otimes N}$ yields $N + 1$ diagonal layers, with $125^k$ appearing $\binom{N}{k}$ times:
+\begin{align*}
+  \Pi_5(T^{\otimes N})
+  &\;=\; \log \sum_{k=0}^N \binom{N}{k} 125^{-k} \\
+  &\;=\; N \log\!\left(1 + \frac{1}{125}\right).
+\end{align*}
+The single largest layer $k^\star \approx N/126$ already carries at least $\frac{1}{N+1}$ of the total sum, differing from the full sum by at most $\log(N+1)$. Dividing by~$N$ sends $\frac{\log(N+1)}{N} \to 0$: polynomial overhead disappears completely in the asymptotic limit.
+\end{intuition}
+
+%------------------------------------------------------------------------------
+\section{Strassen's Asymptotic Spectrum}
+%------------------------------------------------------------------------------
+
+Asymptotic rank captures only one upper statistic. In the 1980s, Volker Strassen proved that the entire asymptotic pre-order~$\lesssim$ is governed by a compact space of real-valued homomorphisms called the \emph{asymptotic spectrum}.
+
+Fix a field~$k$ with the zero valuation and a finite set $S \subset \R^2$ with $|S| \ge 2$ (so $W(S) > 0$). Let $\mathcal{T}_S$ be the commutative semiring of isomorphism classes of placed tensors on~$S$ under~$\oplus$ (with~$0$) and~$\otimes$ (with~$1$), ordered by restriction~$\le$.
+
+\begin{definition}[Spectral point and asymptotic spectrum]\label{def:spectral-point}
+A \emph{spectral point} on~$S$ is a map $F \colon \mathcal{T}_S \to \R_{\ge 0}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
   \item $F(0) = 0$ and $F(1) = 1$;
-  \item $F(T_1 \oplus T_2) = F(T_1) + F(T_2)$ on $S$, and $F(T_1 \otimes T_2) = F(T_1)\,F(T_2)$;
-  \item $F$ cannot increase under restrictions.
+  \item $F(T_1 \oplus T_2) = F(T_1) + F(T_2)$ and $F(T_1 \otimes T_2) = F(T_1)\, F(T_2)$;
+  \item if $U \le T$, then $F(U) \le F(T)$.
+\end{enumerate}
+The set $\Delta(\mathcal{T}_S)$ of all spectral points on~$S$ is the \emph{asymptotic spectrum}.
+\end{definition}
+
+Every $F \in \Delta(\mathcal{T}_S)$ satisfies $F(D_S(q)) = F(q \cdot 1) = q$. Moreover, if $U \lesssim T$ via $U^{\otimes N} \le m_N \cdot T^{\otimes N}$, applying~$F$ gives $F(U)^N \le m_N F(T)^N$; taking $N$-th roots as $N \to \infty$ forces $F(U) \le F(T)$.
+
+Now compare Definition~\ref{def:spectral-point} with Definition~\ref{def:tensor-functional}: they are logarithmic mirror images!
+
+\begin{proposition}[The exponential dictionary]\label{prop:spectral-dict}
+Let $\Pi$ be a zero-valuation tensor functional on~$k$ and $S \subset \R^2$ a finite set with $W(S) > 0$. Then
+\begin{equation}\label{eq:exp-dict}
+  F_S(T) \;=\; \exp\!\left(\frac{\Pi(T)}{W(S)}\right)
+  \qquad (\text{with } e^{-\infty} = 0)
+\end{equation}
+is a spectral point on~$S$. Conversely, suppose a family $\{F_S \in \Delta(\mathcal{T}_S)\}_{|S| \ge 2}$ is \emph{compatible}: whenever $S_1 \subseteq S_2$ and $T$ lives on~$S_1$, $W(S_1)\log F_{S_1}(T) = W(S_2)\log F_{S_2}(T)$. Then $\Pi(T) = W(S)\log F_S(T)$ (and $\Pi(T) = 0$ for nonzero single-point vectors) defines a zero-valuation tensor functional.
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Apply $t \mapsto e^{t / W(S)}$ to turn the three axioms of Definition~\ref{def:tensor-functional} into Definition~\ref{def:spectral-point}, then invert via $W(S)\log(\cdot)$ for the converse.
+
+Given~$\Pi$, we get $F_S(0) = e^{-\infty} = 0$ and $F_S(1) = e^0 = 1$. Dividing the $\operatorname{soft}_{W(S)}$ direct-sum law by $W(S)$ and exponentiating converts it into $F_S(T_1 \oplus T_2) = F_S(T_1) + F_S(T_2)$, while $\Pi(T_1 \otimes T_2) = \Pi(T_1) + \Pi(T_2)$ becomes $F_S(T_1 \otimes T_2) = F_S(T_1) F_S(T_2)$. Monotonicity of~$F_S$ follows because $\exp(\cdot / W(S))$ is increasing.
+
+Conversely, compatibility makes $\Pi(T) = W(S)\log F_S(T)$ independent of~$S$ (and $1 \le T$ forces $F_S(T) \ge 1 > 0$, so $\Pi(T) \in \R$ for every nonzero~$T$). Any nonzero single-point tensor at $\{x\}$ is mutually equivalent to~$1$ under local linear maps, so $F_S(T) = 1$ and $\Pi(T) = 0$ for all $S \supset \{x\}$, matching $\operatorname{soft}_0(0, \ldots, 0) = 0$. Choosing a common enclosing set $S$ ($|S| \ge 2$) for $\otimes$ and~$\le$, and evaluating each direct sum on its exact support $S_0$ via $F_{S_0}$ when $|S_0| \ge 2$ (or the single-point check when $|S_0| = 1$), converts the three properties of~$F_S$ directly back into Definition~\ref{def:tensor-functional}.
+\end{proof}
+
+Why can we not just write down a compatible family $\{F_S\}$ by hand? Test the unit equilateral triangle $S = \{x, y, w\}$ ($W(S) = \frac{3}{2}$). Compatibility with Anchor~3 ($W(\{x, y\}) = 1$) demands $F_S(D_{\{x,y\}}(q)) = q^{2/3}$ and $F_S(D_{\{x,y,w\}}(q)) = q$. Grouping two legs together yields three \emph{flattening ranks}: $F_x(T) = \operatorname{rank}(V_x \to V_y \otimes V_w)$ and cyclically $F_y, F_w$. Each is a genuine spectral point, giving $(2, 2, 1)$ on $T_1 = D_{\{x,y\}}(2)$ and $(1, 2, 2)$ on $T_2 = D_{\{y,w\}}(2)$. Their geometric mean $G = (F_x F_y F_w)^{1/3}$ is multiplicative, monotone, and hits $G(D_{\{x,y\}}(q)) = q^{2/3}$—yet it \emph{fails} direct-sum additivity! On $T_1 \oplus T_2$, flattening ranks add to $(3, 4, 3)$, giving
+\begin{align*}
+  G(T_1 \oplus T_2)
+  &\;=\; 36^{1/3} \;\approx\; 3.302 \\
+  &\;>\; 3.175 \;\approx\; 2 \cdot 4^{1/3} \;=\; G(T_1) + G(T_2).
+\end{align*}
+Finding a point in $\Delta(\mathcal{T}_S)$ that is simultaneously additive, multiplicative, monotone, and calibrated to $q^{2/3}$ on every edge requires Strassen's theorem.
+
+\paragraph{Strassen's duality theorem and two toy heuristics.}
+Call a commutative semiring $(A, +, \cdot)$ with $0, 1$ and compatible pre-order~$\le$ a \emph{Strassen pre-ordered semiring} if $m \cdot 1 \le n \cdot 1 \iff m \le n$ for all integers $m, n \ge 0$, and every nonzero $a \in A$ satisfies $1 \le a \le r$ for some integer $r \ge 1$. Under the zero valuation, $\mathcal{T}_S$ with $|S| \ge 2$ qualifies: $0 \le T$ via the zero map; $D_S(m) \le D_S(n) \implies m \le n$ by matrix rank across any nontrivial bipartition of~$S$; any nonzero tensor~$T$ has a nonzero entry~$c$, so coordinate projection and scaling by $c^{-1}$ give $1 \le T$; and expanding~$T$ into its $r$ nonzero entries gives $T \le D_S(r) = r \cdot 1$.
+
+\begin{theorem}[Strassen's asymptotic spectrum—black box]\label{thm:strassen-duality}
+Let $(A, +, \cdot, \le)$ be a Strassen pre-ordered semiring with asymptotic pre-order~$\lesssim$ defined as in~\eqref{eq:asymp-def}, and give $\Delta(A)$ (monotone semiring homomorphisms $F \colon A \to \R_{\ge 0}$ with $F(1) = 1$) the topology of pointwise convergence. Then $\Delta(A)$ is a nonempty compact Hausdorff space, and for all $a, b \in A$,
+\[
+  a \lesssim b
+  \quad \Longleftrightarrow \quad
+  F(a) \le F(b) \text{ for all } F \in \Delta(A).
+\]
+\end{theorem}
+
+\begin{center}
+\setlength{\unitlength}{0.88pt}
+\begin{picture}(280,96)(0,-12)
+  \linethickness{0.8pt}
+  \put(2,20){\framebox(112,56){}}
+  \put(58,63){\makebox(0,0){\small \textbf{Algebraic world}}}
+  \put(58,48){\makebox(0,0){\footnotesize Semiring $(\mathcal{T}_S, \oplus, \otimes)$}}
+  \put(58,33){\makebox(0,0){\footnotesize $U^{\otimes N} \le m_N \cdot T^{\otimes N}$}}
+  \put(166,20){\framebox(112,56){}}
+  \put(222,63){\makebox(0,0){\small \textbf{Analytic world}}}
+  \put(222,48){\makebox(0,0){\footnotesize Compact $\Delta(\mathcal{T}_S)$}}
+  \put(222,33){\makebox(0,0){\footnotesize $F(U) \le F(T)\;\forall F$}}
+  \linethickness{0.9pt}
+  \put(118,52){\vector(1,0){44}}
+  \put(162,42){\vector(-1,0){44}}
+  \put(140,63){\makebox(0,0){\footnotesize Strassen}}
+  \put(140,30){\makebox(0,0){\footnotesize duality}}
+  \put(140,5){\makebox(0,0){\footnotesize Dictionary: $F(T) = \exp\!\bigl(\Pi(T) / W(S)\bigr)$}}
+  \put(140,-8){\makebox(0,0){\footnotesize $\oplus \leftrightarrow + \qquad \otimes \leftrightarrow \times \qquad \lesssim \leftrightarrow \le$}}
+\end{picture}
+\end{center}
+
+We take Theorem~\ref{thm:strassen-duality} as a black box (Strassen, $1988$), yet two pocket heuristics show immediately \emph{why} asymptotic inequalities are detected by real-valued homomorphisms:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Toy 1: positive polynomials.} Order $\R_{\ge 0}[t]$ coefficientwise ($p \le q \iff q - p \in \R_{\ge 0}[t]$) and compare $p(t) = 3t$ against $q(t) = 1 + t + t^2$. At $N = 1$, $p \not\le q$ (coefficient~$3 > 1$ at~$t$), yet $q(t_0) - p(t_0) = (1 - t_0)^2 \ge 0$ for every $t_0 \ge 0$. Raising to the $N$-th power, $(1 + t + t^2)^N$ has $2N + 1$ nonnegative coefficients summing to $3^N$, and by symmetry and unimodality its middle coefficient $T_N$ (on~$t^N$) is the largest, so $T_N \ge 3^N / (2N + 1)$. Hence
+  \[
+    (3t)^N \;=\; 3^N t^N \;\le\; (2N + 1)(1 + t + t^2)^N
+  \]
+  coefficientwise for \emph{every} $N \ge 1$—giving $3t \lesssim 1 + t + t^2$ with $m_N = 2N + 1$. Bump~$3$ to~$3.01$, and evaluating at the single spectral point $t_0 = 1$ gives $(3.01)^N > m_N \cdot 3^N$ for large~$N$, ruling out $3.01\, t \lesssim 1 + t + t^2$.
+
+  \item \textbf{Toy 2: Anchor~1 and Krein--Milman extremality.} Under a valuation assigning weight $t = 125^{-\lambda}$ to the second entry of $\operatorname{diag}(1, 125)$, $(1 \oplus t)^{\otimes N} = \bigoplus_{k=0}^N \binom{N}{k} t^k$ behaves identically to a polynomial! In Strassen's proof, monotone \emph{additive} functionals $F \colon A \to \R_{\ge 0}$ with $F(1) = 1$ form a nonempty compact \emph{convex} set (produced by Hahn--Banach separation), and Krein--Milman extracts an extreme point~$F$. At an extreme point, for any $a \in A$ bounded by $0 < a < r$, writing
+  \begin{align*}
+    F(x) &\;=\; \frac{F(a)}{r}\cdot\frac{F(ax)}{F(a)} \\
+         &\quad + \left(1 - \frac{F(a)}{r}\right)\frac{F\bigl((r - a)x\bigr)}{r - F(a)}
+  \end{align*}
+  splits~$F$ into a convex combination of two monotone additive functionals—forcing $F(ax)/F(a) = F(x)$. Extremality automatically forces multiplicativity!
 \end{itemize}
-Compare this with Definition~\ref{def:tensor-functional}: if $\Pi$ is a tensor functional with the trivial valuation ($\mathrm{val} = 0$), then
-\[
-  F(T) = \exp\!\left(\frac{\Pi(T)}{W(S)}\right)
-\]
-turns $\operatorname{soft}_{W(S)}$ into ordinary addition $F(T_1) + F(T_2)$ and turns additivity into multiplicativity $F(T_1)F(T_2)$! So a geometric tensor functional is simply a compatible family of logarithms of Strassen spectral points across the entire plane $\R^2$.
 
-Strassen's fundamental duality theorem says that $F(U) \le F(T)$ holds for every spectral point $F$ if and only if $U^{\otimes n}$ is a restriction of $m_n$ copies of $T^{\otimes n}$ for some subexponential multiplicity $m_n = e^{o(n)}$. In particular, to prove a geometric tensor functional exists, one proves a lower bound on asymptotic wire lengths and invokes Strassen's theorem (a Hahn--Banach separation argument on the semiring of tensors).
+\begin{bigpicture}[From Strassen's spectrum to tensor functionals]
+Proposition~\ref{prop:spectral-dict} and Theorem~\ref{thm:strassen-duality} turn existence of~$H$ into an algebraic question: instead of guessing a closed formula (which failed for $(F_x F_y F_w)^{1/3}$), we only have to prove that no asymptotic restriction compresses a wire $D_S(q)$ into strictly shorter wires—and Strassen's duality hands us a genuine spectral point automatically.
+\end{bigpicture}
 
+%------------------------------------------------------------------------------
 \section{Simultaneous Adelic Comparison}
+%------------------------------------------------------------------------------
 
-Call a tensor functional over $\Qbar$ \emph{geometric} if it uses the trivial valuation and is homogeneous of degree $1$ under positive dilation of the leg positions ($\Pi(T; t\mathbf{x}) = t\,\Pi(T; \mathbf{x})$ for $t > 0$). Call a tensor functional at a finite place $v \mid p$ \emph{local of scale $\lambda > 0$} if it uses the valuation $-\lambda\log|\cdot|_v$ (normalized by $|p|_v = p^{-1}$).
+Now we state Part~II's central theorem—the multidimensional, all-scales upgrade of Proposition~\ref{prop:smith}. First, a quick refresher on our three number-theoretic ingredients.
 
-For any nonzero placed tensor $T$ over a number field $K$, define its archimedean height by
-\[
-  h_\infty(T) = \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \log \|\sigma T\|_F,
-\]
-where $\|\sigma T\|_F$ is the Euclidean norm of the array of complex entries.
+A \emph{number field}~$K$ is a finite-degree extension of~$\Q$ (like $\Q(\sqrt{-a^n b^n})$ of degree~$2$), its \emph{ring of integers} $\mathcal{O}_K$ consists of roots in~$K$ of monic integer polynomials, and $\Qbar$ is the union of all number fields inside~$\C$. Each~$K$ carries $[K : \Q]$ archimedean embeddings $\sigma \colon K \hookrightarrow \C$, and for each prime~$p$, finitely many finite places $w \mid p$ extending $|p|_p = p^{-1}$ with local-degree probability weights $n_w = [K_w : \Qp]/[K : \Q]$ ($\sum_{w \mid p} n_w = 1$), where $K_w$ is the $w$-adic completion of~$K$ (over~$\Q$, $n_p = 1$; over a quadratic field, a split prime has two places of weight~$1/2$, while an inert or ramified prime has one place of weight~$1$). A \emph{place} $v \mid p$ of~$\Qbar$ is an absolute value $|\cdot|_v$ on~$\Qbar$ extending~$|\cdot|_p$.
+
+For any nonzero placed tensor~$T$ over~$K$, define its \emph{archimedean height}
+\begin{equation}\label{eq:arch-height}
+  h_\infty(T)
+  \;=\; \frac{1}{[K : \Q]} \sum_{\sigma : K \hookrightarrow \C}
+        \log \|\sigma T\|_F,
+\end{equation}
+where $\|\sigma T\|_F$ is the Euclidean (Frobenius) norm of the complex entries of~$\sigma T$. Replacing~$K$ by a degree-$d$ extension repeats each embedding~$d$ times and cancels~$d$ in the average, so $h_\infty(T)$ is well-defined over~$\Qbar$. Because $\|\sigma(T_1 \otimes T_2)\|_F = \|\sigma T_1\|_F \|\sigma T_2\|_F$, we also have $h_\infty(T_1 \otimes T_2) = h_\infty(T_1) + h_\infty(T_2)$, and moving legs leaves $h_\infty(T)$ unchanged.
+
+Call a tensor functional~$H$ over~$\Qbar$ \emph{geometric} if it uses the zero valuation and is homogeneous of degree~$1$ under dilating leg positions: $H(T; t\mathbf{x}) = t\, H(T; \mathbf{x})$ for $t > 0$. Call a tensor functional~$P$ at $v \mid p$ \emph{local of scale $\lambda > 0$} if it uses $\mathrm{val}(c) = -\lambda \log |c|_v$. Remarkably, a single scale-$1$ functional generates every scale $\lambda > 0$ via planar dilation!
+
+\begin{lemma}[Rescaling a local tensor functional]\label{lem:scaling-law}
+Let $P_1$ be a local tensor functional at $v \mid p$ of scale~$1$. For every $\lambda > 0$,
+\begin{equation}\label{eq:p-lambda-def}
+  P_\lambda(T; \mathbf{x})
+  \;:=\; \lambda\, P_1(T; \mathbf{x} / \lambda)
+\end{equation}
+is a local tensor functional at~$v$ of scale~$\lambda$, and $\lambda \mapsto P_\lambda(T; \mathbf{x})$ is continuous on $(0, \infty)$ for every nonzero placed tensor~$T$.
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Check Definition~\ref{def:tensor-functional} using the degree-$1$ homogeneity $W(S/\lambda) = W(S)/\lambda$ (Lemma~\ref{lem:mean-width-props}(c)), then obtain continuity in~$\lambda$ from the Lipschitz leg-moving bound (Proposition~\ref{prop:workhorse}(2)).
+
+Tensor additivity of~$P_1$ gives $P_\lambda(T_1 \otimes T_2) = P_\lambda(T_1) + P_\lambda(T_2)$, and on a nonzero scalar~$c$ (no legs), $P_\lambda(c) = \lambda P_1(c) = \lambda \log |c|_v$. An entry~$a$ satisfies $-\lambda \log |a|_v \ge 0 \iff |a|_v \le 1$, identical to scale~$1$, and rescaling leg positions by $1/\lambda$ preserves coincidences, so monotonicity carries over. For a direct sum on~$S \subset \R^2$, writing $a_j = P_1(T_j; \mathbf{x}/\lambda)$ and using $W(S/\lambda) = W(S)/\lambda$ gives (for $W(S) > 0$)
+\begin{align*}
+  &P_\lambda\Bigl(\bigoplus_{j=1}^m T_j; \mathbf{x}\Bigr) \\
+  &\quad = \lambda \cdot \frac{W(S)}{\lambda}
+           \log \sum_{j=1}^m \exp\!\left(\frac{\lambda a_j}{W(S)}\right) \\
+  &\quad = \operatorname{soft}_{W(S)}\bigl(P_\lambda(T_1), \ldots, P_\lambda(T_m)\bigr),
+\end{align*}
+and $\lambda \max_j a_j = \max_j (\lambda a_j)$ when $W(S) = 0$. Finally, by Proposition~\ref{prop:workhorse}(2), moving legs of dimensions~$q_e$ from $x_e / \lambda$ to $x_e / \mu$ shifts~$P_1$ by at most $|\lambda^{-1} - \mu^{-1}| \sum_e \|x_e\|_2 \log q_e$, so $\lambda \mapsto P_\lambda(T; \mathbf{x})$ is continuous.
+\end{proof}
+
+Why does the next theorem output a \emph{probability law} over pairs $(v, P_1)$ at each prime~$p$ instead of one deterministic functional? Even for a $1 \times 1$ scalar $c \in \mathcal{O}_K \setminus \{0\}$, a prime~$p$ splits into places $w \mid p$ weighted by~$n_w$; and for higher-order tensors, convex duality naturally outputs a mixture over local spectral points to cover every direction of $p$-adic collapse at once.
 
 \begin{theorem}[Simultaneous adelic comparison]\label{thm:simultaneous}
-There exist a geometric tensor functional $H$ over $\Qbar$ and, for each prime $p$, a Borel probability law on pairs $(v, P_1)$ consisting of a place $v \mid p$ of $\Qbar$ and a local tensor functional $P_1$ at $v$ of scale $1$ (whose marginal on places $w \mid p$ of any number field $K$ has weights $n_w = [K_w : \Qp]/[K:\Q]$), such that:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-  \item For every $(v, P_1)$ in the support and every $\lambda > 0$, the rescaled functional
-  \[
-    P_\lambda(T; \mathbf{x}) = \lambda\, P_1(T; \mathbf{x} / \lambda)
-  \]
-  is a local tensor functional at $v$ of scale $\lambda$, continuous in $\lambda$ for pointwise convergence.
-  \item For every nonzero algebraic-integer placed tensor $T$ and every $\lambda > 0$,
+There exist a geometric tensor functional~$H$ over~$\Qbar$ and, for each prime~$p$, a Borel probability law on pairs $(v, P_1)$ consisting of a place $v \mid p$ of~$\Qbar$ and a local tensor functional~$P_1$ at~$v$ of scale~$1$ (whose marginal on places $w \mid p$ of any number field~$K$ has weights $n_w = [K_w : \Qp]/[K : \Q]$), such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item For every $(v, P_1)$ in the support and every $\lambda > 0$, the rescaled functional $P_\lambda(T; \mathbf{x}) = \lambda\, P_1(T; \mathbf{x} / \lambda)$ is a local tensor functional at~$v$ of scale~$\lambda$, continuous in~$\lambda$ for pointwise convergence.
+  \item For every nonzero algebraic-integer placed tensor~$T$ and every $\lambda > 0$,
   \begin{equation}\label{eq:adelic-comparison}
     \begin{aligned}
-    P_\lambda(T) &\le H(T), \\
-    \sum_p \mathbb{E}_{\lambda, p}\bigl[H(T) - P_\lambda(T)\bigr] &\le \lambda\, h_\infty(T),
+      P_\lambda(T) &\;\le\; H(T), \\
+      \sum_p \mathbb{E}_{\lambda, p}\bigl[H(T) - P_\lambda(T)\bigr]
+      &\;\le\; \lambda\, h_\infty(T),
     \end{aligned}
   \end{equation}
-  where $\mathbb{E}_{\lambda, p}$ denotes expectation under the induced law of $(v, P_\lambda)$ at prime $p$, and the first inequality holds on the entire support of the law at every prime.
+  where $\mathbb{E}_{\lambda, p}$ denotes expectation under the induced law of $(v, P_\lambda)$ at prime~$p$, and the first inequality holds on the entire support of the law at every prime.
 \end{enumerate}
 \end{theorem}
 
+\begin{center}
+\setlength{\unitlength}{0.84pt}
+\begin{picture}(264,102)(0,-16)
+  \linethickness{0.8pt}
+  \put(12,56){\framebox(240,28){}}
+  \put(132,75){\makebox(0,0){\small \textbf{Infinite places} ($\sigma \colon K \hookrightarrow \C$)}}
+  \put(132,63){\makebox(0,0){\footnotesize Archimedean budget: $\lambda\, h_\infty(T)$}}
+  \put(132,48){\makebox(0,0){\small $\ge$}}
+  \put(18,12){\framebox(48,30){}}
+  \put(42,32){\makebox(0,0){\footnotesize $p = 2$}}
+  \put(42,20){\makebox(0,0){\footnotesize $\mathbb{E}_{\lambda,2}[\Delta]$}}
+  \put(74,27){\makebox(0,0){\footnotesize $+$}}
+  \put(82,12){\framebox(48,30){}}
+  \put(106,32){\makebox(0,0){\footnotesize $p = 3$}}
+  \put(106,20){\makebox(0,0){\footnotesize $\mathbb{E}_{\lambda,3}[\Delta]$}}
+  \put(138,27){\makebox(0,0){\footnotesize $+$}}
+  \put(146,12){\framebox(48,30){}}
+  \put(170,32){\makebox(0,0){\footnotesize $p = 5$}}
+  \put(170,20){\makebox(0,0){\footnotesize $\mathbb{E}_{\lambda,5}[\Delta]$}}
+  \put(202,27){\makebox(0,0){\footnotesize $+$}}
+  \put(222,27){\makebox(0,0){\footnotesize $\cdots$}}
+  \put(132,-2){\makebox(0,0){\footnotesize $\Delta = H(T) - P_\lambda(T) \ge 0$ pointwise}}
+  \put(132,-13){\makebox(0,0){\footnotesize one draw $(v, P_1)$ works for all $\lambda, T$}}
+\end{picture}
+\end{center}
+
+\paragraph{Checking Theorem~\ref{thm:simultaneous} on our anchors.}
+Watch~\eqref{eq:adelic-comparison} snap into focus on three concrete cases:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Scalars ($c \in \mathcal{O}_K \setminus \{0\}$).} Here $H(c) = 0$ and $P_\lambda(c) = \lambda \log |c|_v \le 0$ (since $|c|_v \le 1$), so~\eqref{eq:adelic-comparison} becomes
+  \begin{align*}
+    \lambda \sum_p \sum_{w \mid p} n_w \log |c|_w^{-1}
+    &= \frac{\lambda}{[K : \Q]} \sum_{\sigma : K \hookrightarrow \C}
+       \log |\sigma c| \\
+    &= \lambda\, h_\infty(c),
+  \end{align*}
+  recovering the number-field product formula with exact equality!
+  \item \emph{Anchor~1 at arbitrary distance~$d$.} Place $T = \operatorname{diag}(1, 125)$ on $\{x, y\}$ at distance $d = \|x - y\|_2 > 0$. Smith normal form uniquely fixes $H(T) = d \log 2$ and $P_\lambda(T) = d \log(1 + |125|_p^{\lambda / d})$, so only $p = 5$ contributes:
+  \[
+    d \log \frac{2}{1 + 125^{-\lambda / d}}
+    \;\le\; \lambda \log \sqrt{15{,}626}
+    \;=\; \lambda\, h_\infty(T).
+  \]
+  Dividing by~$d$ and setting $\mu = \lambda / d$ recovers Proposition~\ref{prop:smith} at scale~$\mu$ verbatim!
+  \item \emph{Anchor~3 and a twisted equilateral triangle.} Pure wires $D_{\{x,y\}}(q)$ and triangles $D_{\{x,y,w\}}(q)$ have $H = P_\lambda = W(S)\log q$ at every prime (gap $0 \le \frac{\lambda}{2}\log q$). Twisting the unit equilateral triangle ($W = \frac{3}{2}$) into $T' = 1 \oplus 125$ gives $H(T') = \frac{3}{2}\log 2 \approx 1.040$, while at $p = 5$ and $\lambda = 1$ we get $125^{-2/3} = 5^{-2} = \frac{1}{25}$—an exact fraction!—so $P_1(T') = \frac{3}{2}\log\frac{26}{25} \approx 0.0588$ and the gap $0.981$ sits well beneath $h_\infty(T') \approx 4.828$.
+\end{itemize}
+
 \begin{eyeon}[Why "simultaneous" is the game-changer]
-Because one random draw $(v, P_1)$ works for \emph{all} tensors $T, T'$ and \emph{all} scales $\lambda > 0$ at once, we can compare two nonzero algebraic-integer tensors \emph{before} taking expectations! Specifically, for recording a function $T \mapsto T'$ (Proposition~\ref{prop:workhorse}(4)) with $T, T'$ integral and nonzero, let $c_H = H(T') - H(T)$ and $c_{P_\lambda} = P_\lambda(T') - P_\lambda(T)$. Since $c_{P_\lambda} - c_H = (H(T) - P_\lambda(T)) - (H(T') - P_\lambda(T'))$ and both terms are nonnegative by~\eqref{eq:adelic-comparison}, the triangle inequality gives immediately:
-\[
-  \sum_p \mathbb{E}_{\lambda,p}\bigl|c_{P_\lambda} - c_H\bigr|
-  \;\le\;
-  \lambda\bigl(h_\infty(T) + h_\infty(T')\bigr).
-\]
-If $T$ already distinguishes all assignments $x$, then adding the record $[f(x)]_a$ just rearranges the entries without changing their Euclidean norm—so $h_\infty(T') = h_\infty(T)$! We get to measure the cost of a computation across all primes without blowing up its archimedean height.
+Look at the order of quantifiers in Theorem~\ref{thm:simultaneous}: first we fix one geometric functional~$H$ and one probability law per prime~$p$; \emph{afterward},~\eqref{eq:adelic-comparison} holds for every nonzero algebraic-integer tensor~$T$ and every scale $\lambda > 0$. Thus one draw $(H, P_\lambda)$ evaluates two tensors $T, T'$ at once—letting us subtract $P_\lambda(T') - P_\lambda(T)$ before taking expectations—and continuity in~$\lambda$ lets Part~III integrate across whole windows of scales.
 \end{eyeon}
 
-\paragraph{How Theorem~\ref{thm:simultaneous} is built (three-stage blueprint).}
-\begin{enumerate}[leftmargin=1.5em]
-  \item \emph{Existence of planar geometric functionals:} Construct compatible spectral points on $\R^2$ satisfying $H(D_S(q)) = W(S)\log q$ via Strassen's asymptotic spectrum and Euclidean convex-hull geometry (using the stability of wire lengths under simultaneous archimedean and $2$-adic errors).
-  \item \emph{Fixed-field adelic comparison:} Over a fixed totally complex number field $K$ and fixed scale $\lambda$, pack a finite list of target tensors into one large algebraic-integer tensor, apply Minkowski / Siegel-lemma lattice-point counting at infinity (yielding $\lambda h_\infty(T)$), and extract local $p$-adic functionals via a convex-duality minimax step.
-  \item \emph{Upgrading to a single universal law over $\Qbar$:} Compactness of the space of tensor functionals (in the product topology of pointwise convergence) and Kolmogorov extension across finite towers of number fields assemble the finite-list laws into a single Borel probability law at each prime $p$. The scaling law $P_\lambda(T; \mathbf{x}) = \lambda P_1(T; \mathbf{x}/\lambda)$ follows directly from the degree-$1$ homogeneity of $W(S)$.
+%------------------------------------------------------------------------------
+\section{The Three-Stage Construction Blueprint}
+%------------------------------------------------------------------------------
+
+A full proof of Theorem~\ref{thm:simultaneous} would fill a monograph, so we treat it as an established pillar and unpack its three construction stages—proving three short lemmas that expose the gears inside.
+
+\paragraph{Stage 1: Constructing $H$ and cut-rank rigidity of wires.}
+
+By Proposition~\ref{prop:spectral-dict} and Strassen's duality (Theorem~\ref{thm:strassen-duality}), building a geometric functional~$H$ with $H(D_S(q)) = W(S)\log q$ hinges on \emph{wire rigidity}: no asymptotic restriction can compress a product of shared labels into shared labels of smaller total mean-width capacity. We can prove wire rigidity from scratch by slicing the plane with lines—reusing Cauchy's perimeter formula (Lemma~\ref{lem:mean-width})!
+
+For a unit vector $u = (\cos\theta, \sin\theta)$ and offset $t \in \R$, the line $L(u, t) = \{x \in \R^2 : u \cdot x = t\}$ (when avoiding all leg positions of~$T$) splits~$\R^2$ into half-planes $L^-$ ($u \cdot x < t$) and $L^+$ ($u \cdot x > t$). Grouping legs in~$L^-$ as rows and legs in~$L^+$ as columns gives a matrix rank $\operatorname{rank}_{L(u,t)}(T) \ge 1$. Integrating its logarithm defines the \emph{cut-rank invariant}
+\begin{equation}\label{eq:cut-rank}
+  \Phi_{\mathrm{cut}}(T)
+  \;:=\; \frac{1}{4} \int_0^{2\pi} \int_{-\infty}^{\infty}
+         \log \operatorname{rank}_{L(u,t)}(T)\, dt\, d\theta.
+\end{equation}
+
+\begin{lemma}[Cut-rank rigidity of wires]\label{lem:cut-rank}
+For every nonzero placed tensor~$T$ over a field~$k$, $\Phi_{\mathrm{cut}}(T)$ is finite, and:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item $\Phi_{\mathrm{cut}}(T_1 \otimes T_2) = \Phi_{\mathrm{cut}}(T_1) + \Phi_{\mathrm{cut}}(T_2)$, and $U \le T \implies \Phi_{\mathrm{cut}}(U) \le \Phi_{\mathrm{cut}}(T)$;
+  \item $\Phi_{\mathrm{cut}}(D_S(q)) = W(S)\log q$ for every finite nonempty $S \subset \R^2$ and $q \ge 1$;
+  \item whenever $\bigotimes_{i=1}^r D_{S_i}(q_i) \lesssim \bigotimes_{j=1}^s D_{S'_j}(q'_j)$ on a common enclosing set,
+  \[
+    \sum_{i=1}^r W(S_i)\log q_i
+    \;\le\; \sum_{j=1}^s W(S'_j)\log q'_j.
+  \]
 \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Across any line avoiding the legs, flattening rank is multiplicative on Kronecker products and nonincreasing under local maps; on $D_S(q)$, the rank jumps from~$1$ to~$q$ precisely on the shadow interval $(-h_S(-u), h_S(u))$, whose integrated length recovers $W(S)$.
+
+If $L(u, t)$ leaves all legs on one side, the flattening is a single nonzero vector of rank~$1$ ($\log 1 = 0$), so the integrand has compact support in~$t$ and $\Phi_{\mathrm{cut}}(T)$ is finite.
+
+\textbf{(a)} For almost every $(u, t)$, the flattening of $T_1 \otimes T_2$ across $L(u, t)$ is the Kronecker product of the flattenings of~$T_1$ and~$T_2$, multiplying their ranks; taking logs and integrating gives additivity. A restriction $\bigotimes_x f_x$ factors as $(\bigotimes_{x \in L^-} f_x)$ on rows and $(\bigotimes_{x \in L^+} f_x)$ on columns, which cannot raise matrix rank, proving monotonicity.
+
+\textbf{(b)} On $D_S(q)$, $L(u, t)$ separates~$S$ iff $-h_S(-u) < t < h_S(u)$, where the flattening $\sum_{j=1}^q (\bigotimes_{S \cap L^-} e_j) \otimes (\bigotimes_{S \cap L^+} e_j)$ has rank~$q$ (and rank~$1$ elsewhere). Integrating gives
+\begin{align*}
+  \Phi_{\mathrm{cut}}\bigl(D_S(q)\bigr)
+  &\;=\; \frac{\log q}{4} \int_0^{2\pi}
+        \bigl(h_S(u) + h_S(-u)\bigr)\, d\theta \\
+  &\;=\; W(S)\log q,
+\end{align*}
+using $\int_0^{2\pi} h_S(-u)\, d\theta = \int_0^{2\pi} h_S(u)\, d\theta = 2W(S)$ from~\eqref{eq:mean-width}.
+
+\textbf{(c)} Write $U = \bigotimes_i D_{S_i}(q_i)$ and $V = \bigotimes_j D_{S'_j}(q'_j)$ on a common set $S_{\mathrm{tot}}$. From $U^{\otimes N} \le D_{S_{\mathrm{tot}}}(m_N) \otimes V^{\otimes N}$, parts~(a)--(b) yield
+\begin{align*}
+  N \sum_{i=1}^r W(S_i)\log q_i
+  &\;\le\; W(S_{\mathrm{tot}})\log m_N \\
+  &\qquad + N \sum_{j=1}^s W(S'_j)\log q'_j.
+\end{align*}
+Dividing by~$N$ and letting $N \to \infty$ kills $\frac{1}{N}\log m_N$.
+\end{proof}
+
+Notice how close $\Phi_{\mathrm{cut}}$ came to being~$H$ itself! It is additive on~$\otimes$, monotone on~$\le$, degree-$1$ homogeneous, and calibrated to $W(S)\log q$ on wires. On the equilateral triangle $S = \{x, y, w\}$, $\exp(\Phi_{\mathrm{cut}}(T)/(3/2))$ reduces to our earlier geometric mean $(F_x F_y F_w)^{1/3}$ (superadditive relative to~$+$), while on the log scale $\Phi_{\mathrm{cut}}$ is superadditive relative to $\operatorname{soft}_{W(S)}$ by Jensen's inequality on $(u, v) \mapsto \log(e^u + e^v)$ (strictly so on asymmetric pairs such as $T_1 \oplus T_2$ above). Stage~1 of Theorem~\ref{thm:simultaneous} invokes Strassen's spectrum (using wire stability under simultaneous archimedean and nonarchimedean errors) to promote this lower bound into an exact planar geometric functional~$H$.
+
+\paragraph{Stage 2: Fixed-field comparison via Minkowski and minimax.}
+
+Fix a totally complex number field~$K$, a finite list of nonzero algebraic-integer placed tensors $T_1, \ldots, T_r$ over~$\mathcal{O}_K$, and scale $\lambda = 1$. Two classical tools lock together:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Single-tensor comparison (Minkowski / Siegel).} For one tensor~$T$ over~$\mathcal{O}_K$, raise it to a large power~$T^{\otimes N}$. Replacing Chapter~5's Hadamard determinant bound, Minkowski's convex-body theorem (or Siegel's lemma on algebraic-integer lattices in $K \otimes_{\Q} \R \cong \C^{[K:\Q]/2}$) produces small-norm integral local maps compressing~$T^{\otimes N}$ at an archimedean cost controlled by $e^{N h_\infty(T) + o(N)}$. The global product formula over~$K$ transfers that cost into an asymptotic upper bound on $\sum_p \sum_{w \mid p} n_w \bigl(H(T) - P_{1,w}(T)\bigr)$.
+  \item \emph{Finite lists simultaneously (minimax).} Pack $T_1, \ldots, T_r$ into a weighted product $\bigotimes_{i=1}^r T_i^{\otimes N_i}$ with weights $\alpha_i = N_i / N$ ($\alpha_i \ge 0$, $\sum_i \alpha_i = 1$). By tensor additivity of $H$, $P_1$, and $h_\infty$, for every weight vector $\alpha$ there exists a family of local laws $\mu = (\mu_p)_p$ with
+  \begin{align*}
+    \sum_{i=1}^r \alpha_i \Bigl(
+      &\sum_p \mathbb{E}_{\mu_p}\bigl[H(T_i) - P_1(T_i)\bigr] \\
+      &\quad - h_\infty(T_i)
+    \Bigr) \;\le\; 0.
+  \end{align*}
+  Viewing the left-hand side as a bilinear zero-sum game between~$\alpha$ and the compact convex space of laws~$\mu$, Sion's / von Neumann's minimax theorem swaps $\sup_\alpha \inf_\mu \le 0$ into $\inf_\mu \sup_\alpha \le 0$—handing us \emph{one} law~$\mu$ that works for all $T_1, \ldots, T_r$ at once!
+\end{enumerate}
+
+\paragraph{Stage 3: Compactness, extension, and the scale upgrade.}
+
+Two crisp lemmas lift Stage~2 from finite lists over~$K$ at $\lambda = 1$ to all tensors over~$\Qbar$ and all $\lambda > 0$. First, Proposition~\ref{prop:workhorse}(3) traps every local functional inside a compact box.
+
+\begin{lemma}[Pointwise compactness of tensor functionals]\label{lem:compactness}
+Fix a number field~$K$ and a place $w \mid p$ of~$K$. The space $\mathcal{F}_w$ of local tensor functionals~$P_1$ at~$w$ of scale~$1$ on tensors over~$K$, equipped with the topology of pointwise convergence on nonzero placed tensors, is compact and Hausdorff.
+\end{lemma}
+
+\begin{proof}
+For each nonzero tensor~$T$ over~$K$ on~$S$ with $N \ge 1$ nonzero entries $c_1, \ldots, c_N$, set $a_T = \max_j \log |c_j|_w$ and $b_T = a_T + W(S)\log N$. By Proposition~\ref{prop:workhorse}(3), $a_T \le P_1(T) \le b_T$ for every $P_1 \in \mathcal{F}_w$, embedding $\mathcal{F}_w$ into the Tychonoff compact Hausdorff product $\prod_T [a_T, b_T]$. Each axiom of Definition~\ref{def:tensor-functional} (additivity, scalar normalization, monotonicity, and the $\operatorname{soft}_{W(S)}$ law) is a closed condition involving finitely many coordinates, so $\mathcal{F}_w$ is a closed—hence compact Hausdorff—subset.
+\end{proof}
+
+By weak-$*$ compactness of Borel probability measures on compact spaces, letting the finite list $\{T_1, \ldots, T_r\}$ exhaust all nonzero $\mathcal{O}_K$-tensors yields a cluster point working for \emph{all} $\mathcal{O}_K$-tensors at once. Climbing the tower of finite extensions $L / K$ inside~$\Qbar$, the local weights obey $\sum_{w' \mid w} n_{w'} = n_w$ (since $\sum_{w' \mid w} [L_{w'} : K_w] = [L : K]$), so Kolmogorov extension on the compact inverse limit assembles a single universal law on pairs $(v, P_1)$ over~$\Qbar$ at $\lambda = 1$.
+
+Finally, once scale $\lambda = 1$ holds for \emph{all} leg placements~$\mathbf{x}$, every scale $\lambda > 0$ follows in three lines!
+
+\begin{lemma}[From scale $1$ to all scales $\lambda > 0$]\label{lem:scale-upgrade}
+If a geometric functional~$H$ and scale-$1$ probability laws satisfy~\eqref{eq:adelic-comparison} at $\lambda = 1$ for every nonzero algebraic-integer placed tensor over~$\Qbar$, then the rescaled functionals $P_\lambda(T; \mathbf{x}) = \lambda P_1(T; \mathbf{x} / \lambda)$ satisfy~\eqref{eq:adelic-comparison} for every $\lambda > 0$.
+\end{lemma}
+
+\begin{proof}
+Given $(T; \mathbf{x})$ and $\lambda > 0$, set $T_{/\lambda} = (T; \mathbf{x}/\lambda)$. Then $P_1(T_{/\lambda}) = \lambda^{-1} P_\lambda(T; \mathbf{x})$ by~\eqref{eq:p-lambda-def}, $H(T_{/\lambda}) = \lambda^{-1} H(T; \mathbf{x})$ by degree-$1$ homogeneity of~$H$, and $h_\infty(T_{/\lambda}) = h_\infty(T)$. Applying~\eqref{eq:adelic-comparison} at scale~$1$ to~$T_{/\lambda}$ and multiplying both inequalities by $\lambda > 0$ yields~\eqref{eq:adelic-comparison} at scale~$\lambda$.
+\end{proof}
+
+Pinning tensor legs to~$\R^2$ was not decorative: it turned the $p$-adic scale parameter~$\lambda$ into a Euclidean dilation of leg positions!
+
+%------------------------------------------------------------------------------
+\section{The Recording-a-Function Difference Bound}
+%------------------------------------------------------------------------------
+
+Now we combine Proposition~\ref{prop:workhorse}(4) with Theorem~\ref{thm:simultaneous} to produce the exact comparison bound Chapter~7 needs. Given a nonzero tensor $T = \sum_i T_i$ and a function~$f$ on the index set, appending a new leg $[f(i)]_a$ at $a \in \R^2$ forms $T' = \sum_i T_i \otimes [f(i)]_a$, whose recording cost $c_\Pi = \Pi(T') - \Pi(T)$ is nonnegative under every tensor functional~$\Pi$.
+
+\begin{proposition}[Recording-a-function difference bound]\label{prop:recording-diff}
+Let $T, T'$ be nonzero algebraic-integer placed tensors over~$\Qbar$, and let $H$ and $(v, P_\lambda)$ be the simultaneous functionals of Theorem~\ref{thm:simultaneous}. Set $c_H = H(T') - H(T)$ and $c_{P_\lambda} = P_\lambda(T') - P_\lambda(T)$. Then for every $\lambda > 0$,
+\begin{equation}\label{eq:recording-diff}
+  \sum_p \mathbb{E}_{\lambda, p}\bigl|c_{P_\lambda} - c_H\bigr|
+  \;\le\;
+  \lambda\bigl(h_\infty(T) + h_\infty(T')\bigr).
+\end{equation}
+If moreover $T = \sum_i T_i$ has summands~$T_i$ with pairwise disjoint nonzero coordinate supports (so $T$ already distinguishes all assignments~$i$) and $T' = \sum_i T_i \otimes [f(i)]_a$, then $h_\infty(T') = h_\infty(T)$ and
+\begin{equation}\label{eq:recording-diff-equal}
+  \sum_p \mathbb{E}_{\lambda, p}\bigl|c_{P_\lambda} - c_H\bigr|
+  \;\le\;
+  2\lambda\, h_\infty(T).
+\end{equation}
+\end{proposition}
+
+\begin{center}
+\setlength{\unitlength}{0.82pt}
+\begin{picture}(256,104)(0,-18)
+  \linethickness{0.8pt}
+  \put(48,70){\makebox(0,0){\small $H(T)$}}
+  \put(208,70){\makebox(0,0){\small $H(T')$}}
+  \put(70,70){\vector(1,0){116}}
+  \put(128,80){\makebox(0,0){\footnotesize $+ c_H$ (geometric cost)}}
+  \put(48,22){\makebox(0,0){\small $P_\lambda(T)$}}
+  \put(208,22){\makebox(0,0){\small $P_\lambda(T')$}}
+  \put(72,22){\vector(1,0){112}}
+  \put(128,11){\makebox(0,0){\footnotesize $+ c_{P_\lambda}$ ($p$-adic cost at scale $\lambda$)}}
+  \put(48,32){\vector(0,1){28}}
+  \put(208,32){\vector(0,1){28}}
+  \put(42,46){\makebox(0,0)[r]{\footnotesize $+\Delta(T)$}}
+  \put(214,46){\makebox(0,0)[l]{\footnotesize $+\Delta(T')$}}
+  \put(128,46){\makebox(0,0){\footnotesize $|c_{P_\lambda} - c_H| \le \Delta(T) + \Delta(T')$}}
+  \put(128,-2){\makebox(0,0){\footnotesize $\Delta(\cdot) = H - P_\lambda \ge 0$ pointwise}}
+  \put(128,-14){\makebox(0,0){\footnotesize Disjoint supports: $\|\sigma T'\|_F = \|\sigma T\|_F \implies h_\infty(T') = h_\infty(T)$}}
+\end{picture}
+\end{center}
+
+\begin{proof}
+\emph{Game plan.} Rewrite $c_{P_\lambda} - c_H$ as the difference of the two nonnegative gaps $H - P_\lambda$ on $T$ and $T'$, apply the triangle inequality and~\eqref{eq:adelic-comparison}, and note that disjoint supports preserve the Frobenius norm.
+
+Pointwise on the support of every prime's law,
+\[
+  c_{P_\lambda} - c_H
+  \;=\; \bigl(H(T) - P_\lambda(T)\bigr)
+        - \bigl(H(T') - P_\lambda(T')\bigr).
+\]
+Both terms are nonnegative by~\eqref{eq:adelic-comparison}, so the triangle inequality gives $|c_{P_\lambda} - c_H| \le (H(T) - P_\lambda(T)) + (H(T') - P_\lambda(T'))$. Taking expectations $\mathbb{E}_{\lambda, p}$, summing over~$p$, and applying~\eqref{eq:adelic-comparison} to $T$ and~$T'$ yields~\eqref{eq:recording-diff}. When the summands~$T_i$ have pairwise disjoint nonzero coordinate supports, appending $[f(i)]_a$ shifts each nonzero entry into slice~$f(i)$ of the new leg without combining or duplicating entries. Thus $\sigma T'$ and $\sigma T$ share the same multiset of nonzero entries for every $\sigma \colon K \hookrightarrow \C$, giving $h_\infty(T') = h_\infty(T)$ and~\eqref{eq:recording-diff-equal}.
+\end{proof}
+
+\paragraph{Watching Proposition~\ref{prop:recording-diff} work on Anchors~1 and~3.}
+Start with Anchor~1 on the unit segment $\{x, y\}$ ($W = 1$), $T = e_1 \otimes e_1 + 125\, e_2 \otimes e_2$, whose two summands sit in disjoint entries. Record $f(i) = i$ at the apex~$w$ of a unit equilateral triangle ($W = \frac{3}{2}$), forming $T' = e_1 \otimes e_1 \otimes e_1 + 125\, e_2 \otimes e_2 \otimes e_2$. At scale $\lambda = 1$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Zero height blow-up:} $\|T'\|_F = \|T\|_F = \sqrt{15{,}626}$, so $h_\infty(T') = h_\infty(T) \approx 4.828$.
+  \item \emph{Geometric vs.\ $5$-adic cost:} Geometrically, $c_H = \frac{1}{2}\log 2 \approx 0.347$. At $p = 5$, $P_1(T) = \log\frac{126}{125} \approx 0.0080$ and $P_1(T') = \frac{3}{2}\log\frac{26}{25} \approx 0.0588$, giving $c_{P_1} = P_1(T') - P_1(T) \approx 0.0509$. Recording~$i$ is nearly seven times cheaper $5$-adically than geometrically because $125 = 5^3$ suppresses the second branch modulo~$125$, leaving~$T$ nearly rank~$1$ with little uncertainty left to record! The discrepancy $|c_{P_1} - c_H| \approx 0.296$ (zero for $p \ne 5$) sits far beneath $2 h_\infty(T) \approx 9.657$.
+  \item \emph{Inside the hull and scrambled matrices:} Placing~$a$ on the segment~$xy$ (Anchor~3) leaves the hull unchanged, so $c_H = c_{P_\lambda} = 0$ everywhere. Replacing $\operatorname{diag}(1, 125)$ by $M = \bigl(\begin{smallmatrix} 1 & 2 \\ 3 & 131 \end{smallmatrix}\bigr)$ and recording the row index $f(i, j) = i$ at~$w$ still preserves $\|M'\|_F = \|M\|_F = \sqrt{17{,}175}$, exposing the hidden $5$-adic rank drop with zero archimedean penalty.
+\end{itemize}
+
+\begin{bigpicture}[The bridge to Chapter~7: cones and Shannon entropy]
+Chapter~6 completes the global engine of Arithmetic Tensor Geometry: Strassen's spectrum (Theorem~\ref{thm:strassen-duality}) and cut-rank rigidity (Lemma~\ref{lem:cut-rank}) deliver tensor functionals, Theorem~\ref{thm:simultaneous} locks every prime's $p$-adic drop beneath $\lambda h_\infty(T)$ across all scales $\lambda > 0$ at once, and Proposition~\ref{prop:recording-diff} caps the recording-cost discrepancy $|c_{P_\lambda} - c_H|$ by $2\lambda h_\infty(T)$ without inflating archimedean height. In Chapter~7, arranging legs along a narrow planar cone turns those recording costs~$c_\Pi$ into \emph{Shannon entropy} and \emph{cross-entropy}—the currency driving Part~III's window product formula.
+\end{bigpicture}
