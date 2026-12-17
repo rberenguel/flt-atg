@@ -1,38 +1,552 @@
 %==============================================================================
-\chapter{Two-Layer $p$-Adic Jets and the Local Gain Integral}
+\chapter{Two-Layer \texorpdfstring{$p$}{p}-Adic Jets and the Local Gain Integral}
 %==============================================================================
 
-How does the local $p$-adic saving $C(t) - W_{v,\kappa}(t)$ in Theorem~\ref{thm:window-pf} turn into the explicit integral
+Chapter~8's Window Product Formula (Theorem~\ref{thm:window-pf}) separated global archimedean fees on the right of~\eqref{eq:window-pf} from purely local $p$-adic discounts $C(t) - W_{v,\kappa}(t)$ on the left. Its radial Bose calculus showed that multiplying one coordinate by a $v$-adic integer~$s$ of size $|s|_v = e^{-c}$ saves depth $c / u$ at frequency~$u$, integrating across a band $I = [\mathrm{lo}, \mathrm{hi})$ to $c\,\operatorname{width}(I)$.
+
+Yet Theorem~\ref{thm:spectral} in Chapter~2 does not feed on a single valuation~$c$. It harvests the three-piece local gain integral
 \[
-  \psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)\frac{du}{u}
+  \psi_F(I)
+  \;=\; \int_{\mathrm{lo}}^{\mathrm{hi}}
+        \min\!\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)
+        \frac{du}{u},
 \]
-that drove our FLT contradiction in Chapter~3?
+whose middle cap $d / u$ silences simple primes ($d = 0$) and opens wide on $n$-th powers ($d = (1 - 1/n)c$). In four steps we expose why $1$-layer models stall at Roth's barrier, build arithmetic differentiation via dual numbers, Fermat quotients, and Fontaine's period ring $A_{\mathrm{inf}} / (\xi^2)$, peel a unimodular flag into a $2 \times 2$ Smith matrix with shifts $(d,\, 2c - d)$, and establish the local warm-vs.-cold bound bridging into Chapter~10.
 
-\section{Why One Layer Goes Blind to $n$-th Powers}
+%------------------------------------------------------------------------------
+\section{Why One Layer Goes Blind to \texorpdfstring{$n$}{n}-th Powers}
+%------------------------------------------------------------------------------
 
-Suppose at a finite place $v \mid p$, our point $x = (x_0, x_1)$ approaches a rational flag $F$ (with $\operatorname{pivot}_F(x) \ne 0$) whose slope $s = \operatorname{slope}_F(x) \in K$ is $v$-integral and satisfies $|s|_v \le e^{-c}$.
+Fix a finite place $v \mid p$ of a number field~$K$ and an integral vector $x = (x_0, x_1) \in \OO_K^2 \setminus \{0\}$. Suppose a unimodular flag $F = (M, w, c, d)$ (Definition~\ref{def:flag}) fits~$x$ at~$v$, so its matrix $M = \binom{\alpha}{\beta} \in \SL_2(\Z)$ expands
+\begin{gather*}
+  x \;=\; \operatorname{pivot}_F(x)\,\alpha
+          \;+\; \operatorname{cross}_F(x)\,\beta, \\
+  s \;:=\; \operatorname{slope}_F(x)
+     \;=\; \frac{\operatorname{cross}_F(x)}{\operatorname{pivot}_F(x)},
+\end{gather*}
+with $\operatorname{pivot}_F(x) \ne 0$ and $|s|_v \le e^{-c}$ ($c \ge 0$).
 
-If we only use this \emph{first layer} (the ordinary $p$-adic valuation $c$), then in the flag basis, $s$ is divisible by $e^{-c}$ relative to the pivot. At frequency $u$, a linear test of weight $w$ saves at most
-\[
-  I_1(u) = \min\left(\frac{w}{2},\; \frac{c}{u} - \frac{w}{2}\right).
-\]
-This single-layer bound is the exact counterpart of Roth's theorem and Schmidt's Subspace Theorem. Notice its fatal blind spot for Fermat's Last Theorem: it depends only on $c$, never on whether $c$ came from a simple prime $p$ or a high power $p^n$.
-
-\section{Adding the Second Layer: Fontaine's \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)} and Jets}
-
-To see prime multiplicities, we lift from $\OO_{\Cp}$ to Fontaine's infinitesimal period ring $A_{\mathrm{inf}}/(\xi^2)$, built from full Witt vectors $W(\OO_{\Cp}^\flat)$ modulo the square of the kernel generator $\xi = p - \langle p \rangle$. Choosing a multiplicative lift (which depends on compatible $p$-power roots, so it is \emph{not} canonical) produces a first-order difference quotient $D(s) \in \Cp$ obeying precisely the approximate derivation axioms~\eqref{eq:jet-add}--\eqref{eq:jet-mul} of Definition~\ref{def:jet}. Because the lift is non-canonical, our jet bound $J(s; c/\log p, d/\log p)$ quantifies over \emph{all} approximate derivations $D$.
-
-When $s$ satisfies \emph{both} $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$, both layers of the $A_{\mathrm{inf}}/(\xi^2)$ lift stay small simultaneously. Measuring this two-layer lift at frequency $u$ with total reading weight $w$ yields a local gain per unit of $du/u$ equal to
-\begin{equation}\label{eq:layer2-integrand}
-  I_2(u) = \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right).
+Suppose we discard jets and feed only this \emph{first-layer} valuation $|s|_v \le e^{-c}$ into Chapter~8's frequency windows. On $\PP^1$ (two coordinates: pivot and cross), a balanced flag of reading weight $w \ge 0$ allocates a reading window of capacity~$w$ to the shrunk cross coordinate while paying a neutral projective baseline of $w / 2$ per unit of $du / u$ (matching the $\pm w / 2$ split in~\eqref{eq:balance}). By Lemma~\ref{lem:finite-ring-tower}(b) and~\eqref{eq:depth-to-width}, $|s|_v \le e^{-c}$ saves depth $c / u$ at frequency~$u$, capped at~$w$. Subtracting the baseline $w / 2$ leaves the $1$-layer gain density
+\begin{equation}\label{eq:layer1-integrand}
+  \begin{aligned}
+    I_1(u)
+    &\;:=\; \min\!\left(w,\; \frac{c}{u}\right) - \frac{w}{2} \\
+    &\;=\; \min\!\left(\frac{w}{2},\; \frac{c}{u} - \frac{w}{2}\right).
+  \end{aligned}
 \end{equation}
+No choice of weight~$w$ can ever push $I_1(u)$ past half of $c / u$.
+
+\begin{lemma}[The $1$-layer half-valuation ceiling]\label{lem:one-layer-ceiling}
+Let $c \ge 0$ and $u > 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item For every $w \ge 0$,~\eqref{eq:layer1-integrand} obeys $I_1(u) \le c / (2u)$, with equality iff $w = c / u$. Over any band $I = [\mathrm{lo}, \mathrm{hi})$,
+  \begin{equation}\label{eq:one-layer-cap}
+    \int_{\mathrm{lo}}^{\mathrm{hi}} I_1(u)\,\frac{du}{u}
+    \;\le\; \frac{c}{2}\,\operatorname{width}(I).
+  \end{equation}
+  \item By contrast, for $0 \le d \le c$, the $2$-layer density $I_2(u) := \min(w,\, 2c / u - w,\, d / u)$ attains $\max_{w \ge 0} I_2(u) = d / u$ across the entire interval $d / u \le w \le (2c - d) / u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} The minimum of two numbers never exceeds their average:
+\begin{align*}
+  \min\!\left(\frac{w}{2},\; \frac{c}{u} - \frac{w}{2}\right)
+  &\;\le\; \frac{1}{2}\!\left(\frac{w}{2} + \frac{c}{u} - \frac{w}{2}\right) \\
+  &\;=\; \frac{c}{2u},
+\end{align*}
+with equality iff $w = c / u$. Integrating against $du / u$ over $I = [\mathrm{lo}, \mathrm{hi})$ gives~\eqref{eq:one-layer-cap} (since $\int_{\mathrm{lo}}^{\mathrm{hi}} du / u^2 = \operatorname{width}(I)$, generalizing~\eqref{eq:depth-to-width}).
+
+\textbf{(b)} By definition $I_2(u) \le d / u$, and when $d / u \le w \le (2c - d) / u$ (nonempty since $d \le c$), both $w \ge d / u$ and $2c / u - w \ge d / u$, forcing $I_2(u) = d / u$.
+\end{proof}
+
+Why is that factor of $\frac{1}{2}$ fatal for Fermat's Last Theorem? Test it on a hypothetical coprime solution $a^n + b^n = c^n$ fed into Chapter~2's point $x = (\sqrt{-a^n b^n} - b^n,\, \sqrt{-a^n b^n} + b^n)$ (ignoring $p = 2$). Across the three prime families, $p \mid c$ contributes $\sum_{v \mid c} n_v c_v = \log(c^n)$ ($\delta_v = 0$), $p \mid a$ contributes $\sum_{v \mid a} n_v c_v = \frac{1}{2}\log(a^n)$ ($\delta_v = 0$), and $p \mid b$ contributes slope valuation $\frac{1}{2}\log(b^n)$ plus common-factor refund $2\sum_{v \mid b} n_v \delta_v = \log(b^n)$. Meanwhile, for Chapter~3's scalar-padded matrix~$L$, the global ceiling in~\eqref{eq:spectral} obeys $j \ge \log(b^n c^n)$. Under the $1$-layer cap $\frac{1}{2} c_v$, the left-hand side per unit of $\operatorname{width}(I)$ is at most
+\[
+  \log(b^n) + \frac{1}{2}\log(c^n) + \frac{1}{4}\log(a^n b^n).
+\]
+By the arithmetic--geometric mean inequality, $\sqrt{a^n b^n} \le \frac{1}{2}(a^n + b^n) = \frac{1}{2} c^n$, so $a^n b^n \le \frac{1}{4} c^{2n}$ and $\frac{1}{4}\log(a^n b^n) \le \frac{1}{2}\log(c^n) - \frac{1}{2}\log 2$. Hence
+\begin{equation}\label{eq:amgm-obstruction}
+  \sum_v n_v\!\left(\frac{1}{2} c_v + 2\delta_v\right)
+  \;\le\; \log(b^n c^n) - \frac{1}{2}\log 2
+  \;<\; j!
+\end{equation}
+Even for $n = 10^{100}$, any $1$-layer bound stalls strictly below~$j$—the exact blind spot of Roth's theorem and Schmidt's Subspace Theorem, which cannot tell the prime $127$ ($\log 127 \approx 4.844$) apart from Anchor~1's prime cube $125 = 5^3$ ($3\log 5 \approx 4.828$).
+
+Now compare the $1$-layer ceiling $\frac{c}{2u}$ with the $2$-layer peak $\frac{d}{u}$ on a prime power~$p^n$ ($c = n\log p$, $d = (n - 1)\log p$):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\footnotesize
+\begin{tabular}{@{}cccc@{}}
+  \hline
+  Exponent $n$ & $1$-layer peak $\frac{c}{2u}$ & $2$-layer peak $\frac{d}{u}$ & Beats $1$-layer? \\
+  \hline
+  $1$ (simple prime) & $0.500\, c/u$ & $0.000\, c/u$ & No (zero harvest) \\
+  $2$ (square)       & $0.500\, c/u$ & $0.500\, c/u$ & Tie (Pythagorean!) \\
+  $3$ (cube)         & $0.500\, c/u$ & $0.667\, c/u$ & Yes ($+33\%$) \\
+  $5$                & $0.500\, c/u$ & $0.800\, c/u$ & Yes ($+60\%$) \\
+  $10$               & $0.500\, c/u$ & $0.900\, c/u$ & Yes ($+80\%$) \\
+  \hline
+\end{tabular}
+\end{center}
+
+At $n = 2$, $2$-layer ties $1$-layer at $0.500\, c / u$ (explaining why Pythagorean triples survive!); at $n = 3$ it breaks past $\frac{1}{2}$ to $0.667\, c / u$, climbing toward $c / u$ as $n$ grows and crushing $j \approx \log(b^n c^n)$ by up to $+\frac{1}{2}\log(a^n b^n)$.
+
+\begin{center}
+\setlength{\unitlength}{0.86pt}
+\begin{picture}(280,122)(0,-24)
+  \linethickness{0.7pt}
+  \put(0,6){\framebox(130,86){}}
+  \put(65,83){\makebox(0,0){\footnotesize \textbf{1-Layer Model}}}
+  \put(65,72){\makebox(0,0){\scriptsize $|s|_v \le e^{-c}$ only}}
+  \put(16,24){\vector(1,0){98}}
+  \put(16,24){\vector(0,1){42}}
+  \put(116,24){\makebox(0,0)[l]{\scriptsize $n$}}
+  \linethickness{1.2pt}
+  \put(16,42){\line(1,0){88}}
+  \put(12,42){\makebox(0,0)[r]{\scriptsize $\tfrac{1}{2}$}}
+  \put(65,54){\makebox(0,0){\scriptsize peak $= \tfrac{1}{2}\frac{c}{u}$ (blind to $n$)}}
+  \put(65,14){\makebox(0,0){\scriptsize stalls below $j$ by $\frac{1}{2}\log 2$}}
+  \linethickness{0.7pt}
+  \put(150,6){\framebox(130,86){}}
+  \put(215,83){\makebox(0,0){\footnotesize \textbf{2-Layer Jet Model}}}
+  \put(215,72){\makebox(0,0){\scriptsize $|s|_v \le e^{-c},\ |D(s)|_v \le e^{-d}$}}
+  \put(166,24){\vector(1,0){98}}
+  \put(166,24){\vector(0,1){42}}
+  \put(266,24){\makebox(0,0)[l]{\scriptsize $n$}}
+  \linethickness{0.45pt}
+  \qbezier[14](166,42)(210,42)(254,42)
+  \qbezier[14](166,60)(210,60)(254,60)
+  \put(162,42){\makebox(0,0)[r]{\scriptsize $\tfrac{1}{2}$}}
+  \put(162,60){\makebox(0,0)[r]{\scriptsize $1$}}
+  \linethickness{1.2pt}
+  \qbezier(176,24)(182,36)(190,42)
+  \qbezier(190,42)(197,46)(206,48)
+  \qbezier(206,48)(226,55)(254,57)
+  \put(176,24){\circle*{3}}
+  \put(190,42){\circle*{3}}
+  \put(206,48){\circle*{3}}
+  \put(176,15){\makebox(0,0){\scriptsize $1$}}
+  \put(190,15){\makebox(0,0){\scriptsize $2$}}
+  \put(206,15){\makebox(0,0){\scriptsize $3$}}
+  \put(226,33){\makebox(0,0){\scriptsize $(1 - 1/n)\frac{c}{u}$}}
+  \put(140,-5){\makebox(0,0){\footnotesize \textit{1-layer models cap at $\frac{1}{2} c/u$ for every exponent $n$;}}}
+  \put(140,-16){\makebox(0,0){\footnotesize \textit{2-layer jets climb to $(1 - 1/n) c/u$, crossing $\frac{1}{2}$ at $n = 3$}}}
+\end{picture}
+\end{center}
+
+\begin{bigpicture}[Why the $1/2$ barrier traps every $1$-layer model]
+A $1$-layer model sees only~$c$ and harvests at most $\frac{1}{2} c / u$, stalling beneath~$j$ by~\eqref{eq:amgm-obstruction} for every~$n$. Adding a second $p$-adic layer sacrifices simple primes (dropping $n = 1$ to~$0$) to double the ceiling on high prime powers (raising $n \ge 3$ past $\frac{1}{2}$ toward~$1$).
+\end{bigpicture}
+
+%------------------------------------------------------------------------------
+\section{Differentiating with Respect to \texorpdfstring{$p$}{p}: Dual Numbers, Fermat Quotients, and \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)}}
+%------------------------------------------------------------------------------
+
+How do we construct a map $D \colon \Qpbar \to \Cp$ obeying Chapter~2's approximate derivation axioms~\eqref{eq:jet-add}--\eqref{eq:jet-mul} with $|D(p)|_p = 1$?
+
+\subsection{Why ordinary derivations fail, and the Fermat-quotient toy model}
+
+In polynomial calculus, $(t)' = 1$ while $(t^n)' = n t^{n-1}$. Why can we not differentiate integers with an exact derivation?
+
+\begin{lemma}[No exact derivation differentiates~$p$]\label{lem:no-ordinary-derivation}
+Let $R$ be any commutative ring containing~$\Z$, and let $\partial \colon \Z \to R$ satisfy $\partial(x + y) = \partial(x) + \partial(y)$ and $\partial(xy) = x\,\partial(y) + y\,\partial(x)$ for all $x, y \in \Z$. Then $\partial(m) = 0$ for every $m \in \Z$; in particular, $\partial(p) = 0$.
+\end{lemma}
+
+\begin{proof}
+The Leibniz rule at $x = y = 1$ gives $\partial(1) = 2\partial(1)$, so $\partial(1) = 0$. Exact additivity forces $\partial(m) = m\,\partial(1) = 0$ for all $m \in \Z$.
+\end{proof}
+
+Notice what killed $\partial(p)$: \emph{exact additivity}. Recall that an ordinary derivation $\partial \colon R \to R$ corresponds to a ring homomorphism $\phi(x) = x + \partial(x)\varepsilon$ into the \emph{dual numbers} $R[\varepsilon] / (\varepsilon^2)$ ($\varepsilon^2 = 0$), where reduction $\theta(a + b\varepsilon) = a$ has square-zero kernel $(\varepsilon) \cong R$ and a canonical additive section $a \mapsto a$. To differentiate~$p$, we need a two-layer ring~$\widetilde{R}$ with $\theta \colon \widetilde{R} \to R$ of square-zero kernel $(\xi)$ admitting \emph{two distinct lifts}: a ring homomorphism~$\iota$ ($p \mapsto p$) and a non-additive multiplicative lift~$\sigma$ ($p \mapsto \sigma(p) \ne p$). Their gap $\iota(x) - \sigma(x) \in \xi R$ then yields a nonzero derivative $D(x) = (\iota(x) - \sigma(x)) / \xi$.
+
+We can watch this work right now on $\Z_p$ via the \emph{Fermat quotient}. Because $x^p \equiv x \pmod{p}$ for every $x \in \Z_p$, the map
+\begin{equation}\label{eq:fermat-quot}
+  \delta_p(x) \;:=\; \frac{x - x^p}{p}
+  \qquad (x \in \Z_p)
+\end{equation}
+lands in~$\Z_p$. In length-$2$ Witt vectors $W_2(\mathbb{F}_p) \cong \Z / p^2\Z$,~\eqref{eq:fermat-quot} compares the ring element~$x$ with the multiplicative Frobenius lift $\tau(x) = x^p$ to extract the second Witt (Teichm\"uller) coordinate.
+
+\begin{lemma}[Fermat quotients: additive carry and prime powers]\label{lem:fermat-quotient}
+For every prime~$p$ and all $x, y \in \Z_p$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Additive carry defect:}
+  \begin{equation}\label{eq:fq-add}
+    \begin{aligned}
+      &\delta_p(x + y) - \delta_p(x) - \delta_p(y) \\
+      &\qquad \;=\; -\sum_{k=1}^{p-1} \frac{1}{p}\binom{p}{k} x^k y^{p-k},
+    \end{aligned}
+  \end{equation}
+  giving $|\delta_p(x + y) - \delta_p(x) - \delta_p(y)|_p \le \max(|x|_p, |y|_p)^p \le \max(|x|_p, |y|_p)$.
+  \item \emph{Twisted product rule:} $\delta_p(xy) = x\,\delta_p(y) + y\,\delta_p(x) - p\,\delta_p(x)\,\delta_p(y)$.
+  \item \emph{Prime-power detection:} For $k \ge 1$ and any $p$-adic unit~$u \in \Z_p$ ($|u|_p = 1$), $|\delta_p(p^k u)|_p = p^{-(k-1)}$. In particular, $|\delta_p(p)|_p = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Expanding $(x + y)^p$ and dividing by~$p$ gives~\eqref{eq:fq-add}. Since $p \mid \binom{p}{k}$ for $1 \le k \le p - 1$, each coefficient $\frac{1}{p}\binom{p}{k}$ is an integer, so the ultrametric inequality bounds the sum by $\max(|x|_p, |y|_p)^p \le \max(|x|_p, |y|_p)$.
+
+\textbf{(b)} Substituting $x^p = x - p\,\delta_p(x)$ and $y^p = y - p\,\delta_p(y)$ into $(xy - x^p y^p) / p$ expands directly to $x\,\delta_p(y) + y\,\delta_p(x) - p\,\delta_p(x)\,\delta_p(y)$.
+
+\textbf{(c)} Factoring out $p^{k-1}$ gives $\delta_p(p^k u) = p^{k-1}(u - p^{(p-1)k} u^p)$. Since $(p - 1)k \ge 1$, $|p^{(p-1)k} u^p|_p < 1 = |u|_p$, so $|\delta_p(p^k u)|_p = p^{-(k-1)}$.
+\end{proof}
+
+\paragraph{Worked check on Anchor~1 ($x = 125 = 5^3$ vs.\ $x = 5$) under $\delta_5$.}
+At $p = 5$, $\delta_5(5) = (5 - 5^5) / 5 = -624 \equiv 1 \pmod{5}$ has $|\delta_5(5)|_5 = 1$ ($d = 0$), whereas $\delta_5(125) = 25(1 - 5^{12})$ has $|\delta_5(125)|_5 = 5^{-2}$ ($d = 2\log 5$)! For the additive carry, $\delta_5(1) = 0$ and $\delta_5(2) = -6$ give $|\delta_5(2) - \delta_5(1) - \delta_5(1)|_5 = 1 = \max(|1|_5, |1|_5)$ (showing~\eqref{eq:jet-add} is sharp), while at $(2, 3)$ the carry sum $-\sum_{k=1}^4 \frac{1}{5}\binom{5}{k} 2^k 3^{5-k} = -570$ equals $\delta_5(5) - \delta_5(2) - \delta_5(3)$ verbatim.
+
+Yet $\delta_p$ breaks on two fronts needed for Fermat's Last Theorem:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Twisted multiplication:} At $x = y = 5$, $|\delta_5(25) - 5\,\delta_5(5) - 5\,\delta_5(5)|_5 = |-5(-624)^2|_5 = 5^{-1} > 5^{-2} = |5|_5^2$, violating~\eqref{eq:jet-mul} because $x \mapsto x^p$ multiplies valuations by~$p$ (similarly on $\sqrt{p}\cdot\sqrt{p} = p$, $|\delta_p(p) - 2\sqrt{p}\,\delta_p(\sqrt{p})|_p = 1 > p^{-1} = |\sqrt{p}|_p^2$).
+  \item \emph{Algebraic units outside $\Z_p$:} On quadratic units like $u = \sqrt{-1}$ at $p = 3$ (or $u = \sqrt{2}$ at $p = 5$), $u^p \not\equiv u \pmod{p}$, so $|\delta_3(\sqrt{-1})|_3 = 3 > 1$ fails to stay integral and breaks $J(u; 0, 0)$!
+\end{enumerate}
+Both defects share one cure: replace $x^p$ by a multiplicative lift that \emph{preserves valuations} on all of~$\Qpbar$.
+
+\subsection{Fontaine's \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)} as a black box}
+
+Write $\OO_{\Cp} := \{z \in \Cp : |z|_p \le 1\}$ for the ring of integers of~$\Cp$. Constructing Fontaine's period ring $A_{\mathrm{inf}} = W(\OO_{\Cp}^\flat)$ from scratch—via the characteristic-$p$ tilt $\OO_{\Cp}^\flat := \varprojlim_{x \mapsto x^p} \OO_{\Cp}$ of compatible $p$-power root sequences and its Witt vectors—would fill fifty pages of $p$-adic Hodge theory. We take its three algebraic properties modulo~$\xi^2$ as a transparent black box, then prove Chapter~2's jet axioms directly from them.
+
+\begin{theorem}[Fontaine's period ring $A_{\mathrm{inf}} / (\xi^2)$ (black box)]\label{thm:ainf-blackbox}
+Fix a prime~$p$, and define the multiplicative tilt monoid
+\begin{align*}
+  \OO_{\Cp}^\flat
+  \;:=\; \bigl\{&x^\flat = (x^{(0)}, x^{(1)}, \ldots) \in \OO_{\Cp}^{\Z_{\ge 0}} \\
+                &: \bigl(x^{(k+1)}\bigr)^p = x^{(k)}\bigr\}
+\end{align*}
+with componentwise multiplication. There exist a commutative $\Z_p$-algebra $A_2 := A_{\mathrm{inf}} / (\xi^2)$, a distinguished element $\xi \in A_2$, a surjective $\Z_p$-algebra homomorphism $\theta \colon A_2 \to \OO_{\Cp}$, and a Teichm\"uller map $[\,\cdot\,] \colon \OO_{\Cp}^\flat \to A_2$ obeying:
+\begin{enumerate}[label=\textup{(A\arabic*)},leftmargin=2.4em,itemsep=1pt]
+  \item \emph{Square-zero kernel:} $\ker(\theta) = \xi A_2$ with $\xi^2 = 0$, $p$ is a non-zerodivisor in~$A_2$, and $a \mapsto \xi\tilde{a}$ (for any lift $\tilde{a} \in A_2$ of~$a$) gives an isomorphism $\OO_{\Cp} \xrightarrow{\sim} \xi A_2$.
+  \item \emph{Multiplicative Teichm\"uller lift:} $[0^\flat] = 0$, $[1^\flat] = 1$, $[x^\flat y^\flat] = [x^\flat][y^\flat]$, and $\theta([x^\flat]) = x^{(0)}$.
+  \item \emph{Prime-generator identity:} Fixing a compatible root sequence $p^\flat = (p, p^{1/p}, p^{1/p^2}, \ldots) \in \OO_{\Cp}^\flat$, we have
+  \begin{equation}\label{eq:xi-def}
+    \xi \;=\; p - [p^\flat] \qquad\text{in } A_2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Inverting~$p$ produces the $\Qp$-algebra $B_2 := A_2[1 / p]$, containing~$A_2$ by~(A1), with $\theta \colon B_2 \to \Cp$ a surjective $\Qp$-algebra homomorphism and $\ker(\theta) = \xi B_2 \cong \Cp$. Moreover, for any $u = \xi c \in \xi B_2$ ($c \in \Cp$),
+\begin{equation}\label{eq:a2-saturation}
+  u \in A_2 \;\Longleftrightarrow\; |c|_p \le 1
+\end{equation}
+(since $A_2 \cap \ker(\theta) = \xi A_2 \cong \OO_{\Cp}$). Finally, $[p^\flat] = p(1 - \xi / p)$ is invertible in~$B_2$, with inverse $[p^\flat]^{-1} = p^{-1}(1 + \xi / p)$ because $\xi^2 = 0$.
+
+\subsection{The Fontaine \texorpdfstring{$p$}{p}-adic jet}
+
+First we lift $\Qpbar$ canonically as a $\Qp$-algebra into~$B_2$ by one-step Taylor expansion.
+
+\begin{lemma}[Canonical $\Qp$-algebra lift of $\Qpbar$ into $B_2$]\label{lem:canonical-lift}
+There is a unique $\Qp$-algebra homomorphism $\iota \colon \Qpbar \to B_2$ lifting the inclusion $\Qpbar \hookrightarrow \Cp$ (so $\theta(\iota(x)) = x$ for all $x \in \Qpbar$).
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Lift each $\alpha \in \Qpbar$ uniquely to a root of its minimal polynomial over~$\Qp$ in~$B_2$ via first-order Taylor expansion modulo~$\xi^2$, and glue by uniqueness.
+
+Since $B_2$ is a $\Qp$-algebra and $\theta$ is $\Qp$-linear, $\iota|_{\Qp}$ is forced. Let $\alpha \in \Qpbar$ have minimal polynomial $f(T) \in \Qp[T]$; in characteristic~$0$, $f'(\alpha) \ne 0$. Pick any preimage $y_0 \in B_2$ with $\theta(y_0) = \alpha$; then $\theta(f(y_0)) = f(\alpha) = 0$, so $f(y_0) = \xi r$ for a unique $r \in \Cp$. Because $\xi^2 = 0$,
+\begin{align*}
+  f(y_0 + \xi\delta) &\;=\; f(y_0) + f'(y_0)\,\xi\delta \\
+                     &\;=\; \xi\bigl(r + f'(\alpha)\,\delta\bigr)
+\end{align*}
+vanishes iff $\delta = -r / f'(\alpha)$, giving a \emph{unique} lift $y_\alpha \in B_2$ solving $f(y_\alpha) = 0$. Sending $\alpha \mapsto y_\alpha$ defines a unique $\Qp$-algebra homomorphism $\iota_{\Qp(\alpha)} \colon \Qp(\alpha) \to B_2$, and uniqueness forces compatibility on inclusions $\Qp(\alpha) \subset \Qp(\beta)$, gluing to~$\iota$.
+\end{proof}
+
+Test Lemma~\ref{lem:canonical-lift} on $\alpha = \sqrt{p}$ ($f(T) = T^2 - p$, $f'(\alpha) = 2\sqrt{p}$). Choosing $(p^{1/2})^\flat$ with square~$p^\flat$ and starting at $y_0 = [(p^{1/2})^\flat]$ gives $f(y_0) = [p^\flat] - p = -\xi$, hence $\delta = \frac{1}{2\sqrt{p}}$ and
+\[
+  \iota(\sqrt{p}) \;=\; [(p^{1/2})^\flat] + \frac{1}{2\sqrt{p}}\,\xi!
+\]
+Its $\xi$-coefficient $D(\sqrt{p}) = \frac{1}{2\sqrt{p}}$ has size $p^{1/2 + v_p(2)}$, reproducing Chapter~2's Lemma~\ref{lem:jet-sqrt} and its exact $p = 2$ tax!
+
+Now write $\OO_{\Qpbar} := \Qpbar \cap \OO_{\Cp}$ and build a Teichm\"uller section $\sigma \colon \Qpbar \to B_2$: set $\sigma(0) := 0$, and for $x \in \Qpbar \setminus \{0\}$, pick an integer $m \ge 0$ with $p^m x \in \OO_{\Qpbar}$ (taking $m = 0$ if $|x|_p \le 1$, and choosing $p^\flat$ itself for $x = p$), pick any compatible $p$-power root sequence $(p^m x)^\flat \in \OO_{\Cp}^\flat$, and set
+\begin{equation}\label{eq:sigma-def}
+  \sigma(x) \;:=\; [p^\flat]^{-m}\bigl[(p^m x)^\flat\bigr] \;\in\; B_2.
+\end{equation}
+Because compatible $p$-power roots are unique only up to $p$-power roots of unity, $\sigma$ is non-canonical and fails to be strictly multiplicative by a root-of-unity factor—generating~\eqref{eq:jet-mul} on the nose!
+
+\begin{proposition}[The Fontaine jet satisfies Chapter~2's axioms]\label{prop:ainf-jet}
+Define $D \colon \Qpbar \to \Cp$ by $\iota(x) - \sigma(x) = \xi\,D(x)$ in $\xi B_2 \cong \Cp$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item $D$ is a $p$-adic jet (Definition~\ref{def:jet}), obeying~\eqref{eq:jet-add} and~\eqref{eq:jet-mul} for all $x, y \in \Qpbar$.
+  \item $D(p) = 1$, and for every integer $k \ge 1$, $|D(p^k)|_p \le p^{-(k-1)}$, with equality $|D(p^k)|_p = p^{-(k-1)}$ whenever $p \nmid k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Show that $\sigma(xy)$ differs from $\sigma(x)\sigma(y)$ by a root-of-unity sequence in $\OO_{\Cp}^\flat$ to prove~\eqref{eq:jet-mul}, then factor out $\max(|x|_p, |y|_p)$ and combine that defect with the integral carry in~$\xi A_2$ to prove~\eqref{eq:jet-add}.
+
+Since $\theta(\iota(x)) = x = \theta(\sigma(x))$, $D(x) \in \Cp$ is well-defined with $D(0) = 0$.
+
+\textbf{Step 1 (Multiplicative defect and~\eqref{eq:jet-mul}).} Assume $x, y \ne 0$ (both sides vanish otherwise), with exponents $m_1, m_2, m_3 \ge 0$ in~\eqref{eq:sigma-def} for $x, y, xy$. In $\OO_{\Cp}^\flat$,
+\begin{align*}
+  a &\;:=\; (p^{m_3} xy)^\flat (p^\flat)^{m_1+m_2}, \\
+  b &\;:=\; (p^{m_1} x)^\flat (p^{m_2} y)^\flat (p^\flat)^{m_3}
+\end{align*}
+have identical nonzero zeroth coordinate $p^{m_1+m_2+m_3} xy$. Hence $\varepsilon^{(k)} := a^{(k)} / b^{(k)}$ satisfies $(\varepsilon^{(k)})^{p^k} = 1$ (so $\varepsilon^{(k)} \in \OO_{\Cp}$) and $(\varepsilon^{(k+1)})^p = \varepsilon^{(k)}$, giving $\varepsilon_{x,y} \in \OO_{\Cp}^\flat$ with $\varepsilon^{(0)} = 1$ and $a = \varepsilon_{x,y}\,b$. Applying~$[\,\cdot\,]$ and multiplying by $[p^\flat]^{-(m_1+m_2+m_3)}$ yields $\sigma(xy) = [\varepsilon_{x,y}]\,\sigma(x)\sigma(y)$. Since $[\varepsilon_{x,y}] - 1 \in A_2 \cap \ker(\theta) = \xi A_2$,~\eqref{eq:a2-saturation} gives
+\begin{equation}\label{eq:sigma-mul-defect}
+  \begin{aligned}
+    \sigma(xy) - \sigma(x)\sigma(y) &\;=\; \xi\,\eta_{x,y}\, xy, \\
+    |\eta_{x,y}|_p &\;\le\; 1.
+  \end{aligned}
+\end{equation}
+Expanding $\iota(xy) = \iota(x)\iota(y) = (\sigma(x) + \xi D(x))(\sigma(y) + \xi D(y))$ via $\xi^2 = 0$ and subtracting $\sigma(xy)$ yields
+\[
+  \xi\bigl(D(xy) - x\,D(y) - y\,D(x)\bigr) \;=\; -\xi\,\eta_{x,y}\,xy,
+\]
+so $|D(xy) - x\,D(y) - y\,D(x)|_p \le |x|_p\,|y|_p$, proving~\eqref{eq:jet-mul}.
+
+\textbf{Step 2 (Additive defect and~\eqref{eq:jet-add}).} If $x = y = 0$ both sides vanish; otherwise by symmetry take $|x|_p \ge |y|_p$ with $x \ne 0$, and write $y = xu$ ($|u|_p \le 1$, $|1 + u|_p \le 1$), so $\sigma(u), \sigma(1 + u) \in A_2$. By additivity of~$\iota$,
+\begin{align*}
+  &\xi\bigl(D(x + y) - D(x) - D(y)\bigr) \\
+  &\qquad \;=\; \sigma(x)\bigl(1 + \sigma(u) - \sigma(1 + u)\bigr) \\
+  &\qquad\quad + \bigl(\sigma(xu) - \sigma(x)\sigma(u)\bigr) \\
+  &\qquad\quad - \bigl(\sigma(x(1 + u)) - \sigma(x)\sigma(1 + u)\bigr).
+\end{align*}
+Since $1 + \sigma(u) - \sigma(1 + u) \in \xi A_2$,~\eqref{eq:a2-saturation} bounds the first term's $\xi$-coefficient by $|x|_p$;~\eqref{eq:sigma-mul-defect} (or $0$ if $u \in \{0, -1\}$) bounds the other two by $|x|_p\,|u|_p \le |x|_p$ and $|x|_p\,|1 + u|_p \le |x|_p$. The ultrametric inequality gives $|D(x + y) - D(x) - D(y)|_p \le |x|_p = \max(|x|_p, |y|_p)$.
+
+\textbf{Step 3 (Powers of~$p$).} By~\eqref{eq:xi-def} and $\sigma(p) = [p^\flat]$, $\iota(p) - \sigma(p) = \xi$, so $D(p) = 1$. Since $[p^\flat]^k = (p - \xi)^k = p^k - k p^{k-1}\xi$ and $\sigma(p^k) = (1 + \xi\eta)[p^\flat]^k$ ($|\eta|_p \le 1$), we obtain $D(p^k) = k p^{k-1} - \eta p^k$, giving $|D(p^k)|_p \le p^{-(k-1)}$, with equality by the ultrametric rule whenever $p \nmid k$.
+\end{proof}
+
+\begin{center}
+\setlength{\unitlength}{0.86pt}
+\begin{picture}(276,124)(0,-24)
+  \linethickness{0.8pt}
+  \put(4,34){\framebox(52,24){$\Qpbar$}}
+  \put(114,66){\framebox(156,32){}}
+  \put(192,88){\makebox(0,0){\footnotesize $B_2 = A_{\mathrm{inf}}[1/p] / (\xi^2)$}}
+  \put(192,75){\makebox(0,0){\scriptsize $\iota(x) - \sigma(x) = \xi\,D(x)$}}
+  \put(158,6){\framebox(68,24){$\Cp$}}
+  \linethickness{0.9pt}
+  \put(56,54){\vector(3,2){57}}
+  \put(78,79){\makebox(0,0){\scriptsize $\Qp$-lift $\iota$}}
+  \put(56,44){\vector(2,1){57}}
+  \put(92,48){\makebox(0,0){\scriptsize Teich.\ $\sigma$}}
+  \put(56,38){\vector(4,-1){101}}
+  \put(92,18){\makebox(0,0){\scriptsize inclusion}}
+  \put(192,66){\vector(0,-1){36}}
+  \put(198,54){\makebox(0,0)[l]{\scriptsize $\theta$}}
+  \put(198,42){\makebox(0,0)[l]{\scriptsize $\ker\theta = \xi B_2$}}
+  \put(138,-5){\makebox(0,0){\footnotesize \textit{Two lifts of $\Qpbar$ into $B_2$: $\iota$ is a $\Qp$-algebra map,}}}
+  \put(138,-16){\makebox(0,0){\footnotesize \textit{$\sigma$ is nearly multiplicative, and $\iota - \sigma = \xi\,D$ differentiates~$p$}}}
+\end{picture}
+\end{center}
+
+On Anchor~1 ($p = 5$), Proposition~\ref{prop:ainf-jet}(b) gives $D(5) = 1$ ($|D(5)|_5 = 1$, $d = 0$) and $D(125) = 75 - 125\eta$ ($|D(125)|_5 = 5^{-2}$, $d = 2\log 5$), independent of which root sequence $\sigma$ was chosen. That non-canonicity is why Definition~\ref{def:jet} quantifies $J(s;\, c / \log p,\allowbreak\, d / \log p)$ over \emph{all} jets~$D$: any bound deduced from~\eqref{eq:jet-add}--\eqref{eq:jet-mul} controls every Fontaine lift automatically.
+
+\begin{intuition}[Why $A_{\mathrm{inf}}/(\xi^2)$ is the arithmetic dual numbers]
+Ordinary dual numbers $R[\varepsilon]/(\varepsilon^2)$ carry a canonical additive section, forcing $\partial(\Z) = 0$. Replacing~$\varepsilon$ by $\xi = p - [p^\flat]$ ($\xi^2 = 0$) splits $\Qpbar$ into two distinct lifts—ring lift~$\iota$ and Teichm\"uller lift~$\sigma$—whose difference $\xi\,D(x)$ differentiates~$p$ while keeping exact valuation control even on ramified roots like $\sqrt{p}$.
+\end{intuition}
+
+%------------------------------------------------------------------------------
+\section{Peeling a Unimodular Flag into Two Layers}
+%------------------------------------------------------------------------------
+
+Now watch how lifting a unimodular flag $F = (M, w, c, d)$ into $B_2 = A_2[1 / p]$ converts the single slope valuation~$c$ and jet bound~$d$ into two Smith invariant-factor shifts $(d,\; 2c - d)$.
+
+\begin{lemma}[Unimodular peeling and common-factor extraction]\label{lem:unimodular-peeling}
+Fix a finite place $v \mid p$, a nonzero $x = (x_0, x_1) \in \OO_K^2$, and a flag $F = (M, w, c, d)$ fitting~$x$ at~$v$, with $\delta_v := -\log\max(|x_0|_v, |x_1|_v) \ge 0$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item $\max(|\operatorname{pivot}_F(x)|_v,\, |\operatorname{cross}_F(x)|_v) = e^{-\delta_v}$.
+  \item $|\operatorname{pivot}_F(x)|_v = e^{-\delta_v}$ and $|\operatorname{cross}_F(x)|_v \le e^{-(c + \delta_v)}$, writing
+  \begin{equation}\label{eq:flag-peel}
+    \bigl(\operatorname{pivot}_F(x),\; \operatorname{cross}_F(x)\bigr)
+    \;=\; \operatorname{pivot}_F(x)\cdot\bigl(1,\; s\bigr),
+  \end{equation}
+  where $s = \operatorname{slope}_F(x) \in \OO_v$ obeys $|\iota_v(s)|_p \le e^{-c}$ and $|D(\iota_v(s))|_p \le e^{-d}$ for our Fontaine jet~$D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Because $(\operatorname{pivot}_F(x), \operatorname{cross}_F(x)) = (x_0, x_1) M^{-1}$ and both $M, M^{-1} \in \SL_2(\Z)$ have integer entries, the ultrametric inequality gives $\max(|\operatorname{pivot}_F(x)|_v, |\operatorname{cross}_F(x)|_v) = \max(|x_0|_v, |x_1|_v) = e^{-\delta_v}$.
+
+\textbf{(b)} Since $c \ge 0$, $|s|_v \le e^{-c} \le 1$, so $|\operatorname{cross}_F(x)|_v = |s|_v\,|\operatorname{pivot}_F(x)|_v \le |\operatorname{pivot}_F(x)|_v$. Combining with~(a) yields $|\operatorname{pivot}_F(x)|_v = e^{-\delta_v}$ and $|\operatorname{cross}_F(x)|_v \le e^{-(c + \delta_v)}$, and Proposition~\ref{prop:ainf-jet}(a) supplies both bounds on $s_v := \iota_v(s)$.
+\end{proof}
+
+Now lift $s_v := \iota_v(s)$ into $B_2$: $\iota(s_v) = \sigma(s_v) + \xi\,D(s_v)$. Multiplying any two-layer element $a_0 + \xi a_1 \in B_2$ by $\iota(s_v)$ via $\xi^2 = 0$ gives
+\begin{align*}
+  &\iota(s_v)(a_0 + \xi a_1) \\
+  &\qquad \;=\; \sigma(s_v) a_0 + \xi\bigl(D(s_v)\,\theta(a_0) + s_v a_1\bigr).
+\end{align*}
+On the two $\Cp$-layers $(\theta(a_0),\, a_1)^T$ (noting that in Teichm\"uller coordinates $a_0 = \sigma(x_0)$, the multiplicative defect $-\eta_{s_v, x_0} s_v$ from~\eqref{eq:sigma-mul-defect} shifts the lower-left entry by at most $|s_v|_p \le e^{-c} \le e^{-d}$, preserving the bound $|b|_p \le e^{-d}$ below), multiplication by $\iota(s_v)$ is governed by the $2 \times 2$ lower-triangular \emph{two-layer jet matrix}
+\begin{equation}\label{eq:two-layer-matrix}
+  T_s \;:=\; \begin{pmatrix} s_v & 0 \\ D(s_v) & s_v \end{pmatrix}.
+\end{equation}
+Its determinant is $s_v^2$ (total valuation $2c$!), and its largest entry is $\max(|s_v|_p, |D(s_v)|_p) \le e^{-d}$ (since $d \le c$). Explicit $2 \times 2$ row and column operations diagonalize~$T_s$ over $\OO_{\Cp}$ immediately.
+
+\begin{lemma}[Explicit Smith normal form of $T_s$]\label{lem:smith-two-layer}
+Let $a, b \in \Cp$ satisfy $a \ne 0$, $|a|_p \le e^{-c}$, and $|b|_p \le e^{-d}$ ($d \le c$). Then $T := \bigl(\begin{smallmatrix} a & 0 \\ b & a \end{smallmatrix}\bigr)$ admits $U, V \in \mathrm{GL}_2(\OO_{\Cp})$ with $U T V = \operatorname{diag}(\lambda_1, \lambda_2)$ whose shifts $k_i := -\log|\lambda_i|_p$ obey $k_1 \le k_2$ and
+\begin{equation}\label{eq:smith-shifts}
+  \begin{aligned}
+    k_1 &\;=\; -\log\max\bigl(|a|_p,\, |b|_p\bigr) \;\ge\; d, \\
+    k_1 + k_2 &\;=\; -2\log|a|_p \;\ge\; 2c.
+  \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Split on whichever of~$a$ or~$b$ has larger $p$-adic modulus, so that their ratio lies in~$\OO_{\Cp}$, and clear the off-diagonal entry with an explicit $2 \times 2$ unimodular elimination over~$\OO_{\Cp}$.
+
+\textbf{Case 1 ($|a|_p \ge |b|_p$).} Then $b / a \in \OO_{\Cp}$; setting $U = \bigl(\begin{smallmatrix} 1 & 0 \\ -b/a & 1 \end{smallmatrix}\bigr) \in \SL_2(\OO_{\Cp})$ and $V = I_2$ gives $U T V = \operatorname{diag}(a, a)$, so $k_1 = k_2 = -\log|a|_p \ge c \ge d$ and $k_1 + k_2 = -2\log|a|_p \ge 2c$.
+
+\textbf{Case 2 ($|b|_p > |a|_p$).} Then $a / b \in \OO_{\Cp}$ ($|a / b|_p < 1$). Setting
+\[
+  U \;:=\; \begin{pmatrix} 0 & 1 \\ 1 & -a/b \end{pmatrix},
+  \qquad
+  V \;:=\; \begin{pmatrix} 1 & -a/b \\ 0 & 1 \end{pmatrix}
+\]
+gives $U, V \in \mathrm{GL}_2(\OO_{\Cp})$ ($\det U = -1$, $\det V = 1$) and
+\[
+  U T V
+  \;=\; \begin{pmatrix} b & a \\ 0 & -a^2/b \end{pmatrix}
+        \begin{pmatrix} 1 & -a/b \\ 0 & 1 \end{pmatrix}
+  \;=\; \begin{pmatrix} b & 0 \\ 0 & -a^2/b \end{pmatrix}.
+\]
+Thus $\lambda_1 = b$ and $\lambda_2 = -a^2 / b$, giving $k_1 = -\log|b|_p \ge d$, $k_2 = -2\log|a|_p + \log|b|_p > k_1$, and $k_1 + k_2 = -2\log|a|_p \ge 2c$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:smith-two-layer} still works when $d < 0$ (as at $p = 2$), recording the Layer-2 denominator in $k_1 < 0$. Test it on Anchor~1:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item For $s = 5$ ($c = \log 5$, $d = 0$, $D(5) = 1$): $T_5 = \bigl(\begin{smallmatrix} 5 & 0 \\ 1 & 5 \end{smallmatrix}\bigr) \sim \operatorname{diag}(1, 5^2)$—Anchor~1's exact diagonal prototype! The unit~$1$ collapses the first shift to $k_1 = 0$, leaving $(k_1, k_2) = (0,\, 2\log 5)$.
+  \item For $s = 125 = 5^3$ ($c = 3\log 5$, $d = 2\log 5$, $D(125) = 25 u_0$ with $|u_0|_5 = 1$): $T_{125} \sim \operatorname{diag}(5^2, 5^4)$, so \emph{both} layers contract, with $(k_1, k_2) = (2\log 5,\, 4\log 5)$!
+\end{itemize}
+Meanwhile, restoring the peeled common factor $\operatorname{pivot}_F(x)$ from~\eqref{eq:flag-peel} multiplies \emph{both} layers by its $2 \times 2$ matrix $T_{\mathrm{piv}}$, whose determinant is $\operatorname{pivot}_F(x)^2$. By Lemma~\ref{lem:unimodular-peeling}(b), $-\log|\det T_{\mathrm{piv}}|_v = 2\delta_v$—producing the exact factor of~$2$ in $+2\operatorname{width}(I)\,\delta_v$!
+
+\begin{intuition}[How a $2 \times 2$ Smith matrix creates shifts $(d,\; 2c - d)$]
+Lifting~$s$ to $A_{\mathrm{inf}}/(\xi^2)$ replaces the $1 \times 1$ scalar~$s$ by $T_s = \bigl(\begin{smallmatrix} s & 0 \\ D(s) & s \end{smallmatrix}\bigr)$, whose determinant~$s^2$ splits total valuation~$2c$ into two Smith shifts $k_1 \ge d$ and $k_2 = 2c - k_1$. A simple prime ($d = 0$) puts a unit in the lower-left corner and zeroes out Layer~1 ($k_1 = 0$); an $n$-th power contracts both layers strongly.
+\end{intuition}
+
+%------------------------------------------------------------------------------
+\section{The Three-Piece Gain Integral \texorpdfstring{$\psi_F(I)$}{psi\_F(I)} and Local Transfer}
+%------------------------------------------------------------------------------
+
+Now read our two Smith-diagonalized layers $\operatorname{diag}(\lambda_1, \lambda_2)$ through Chapter~8's frequency window of weight~$w$. On one layer,~\eqref{eq:layer1-integrand} saved $\min(w, k / u)$ against the projective baseline $w / 2$. Replicating the same window across \emph{both} layers of $A_{\mathrm{inf}} / (\xi^2)$ saves $\min(w, k_1 / u)$ on Layer~1 and $\min(w, k_2 / u)$ on Layer~2 against the doubled baseline $2(w / 2) = w$—and a three-line identity turns their difference into~\eqref{eq:psi}!
+
+\begin{lemma}[From two Smith shifts to the three-piece integrand]\label{lem:three-piece-identity}
+For all $w, k_1, k_2 \in \R$ with $k_1 \le k_2$ and every $u > 0$,
+\begin{equation}\label{eq:two-min-identity}
+  \begin{aligned}
+    &\min\!\left(w,\; \frac{k_1}{u}\right)
+     + \min\!\left(w,\; \frac{k_2}{u}\right) - w \\
+    &\qquad \;=\; \min\!\left(w,\; \frac{k_1 + k_2}{u} - w,\; \frac{k_1}{u}\right).
+  \end{aligned}
+\end{equation}
+Hence whenever $k_1 \ge d$ and $k_1 + k_2 \ge 2c$ (even if $d < 0$), the left-hand side of~\eqref{eq:two-min-identity} is bounded below by
+\begin{equation}\label{eq:layer2-integrand}
+  I_2(u) \;=\; \min\!\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right),
+\end{equation}
+with equality when $k_1 = d$ and $k_1 + k_2 = 2c$.
+\end{lemma}
+
+\begin{proof}
+Set $a := k_1 / u \le k_2 / u =: b$. Distributing addition over~$\min$ gives
+\begin{align*}
+  &\min(w, a) + \min(w, b) - w \\
+  &\qquad \;=\; \min(2w,\; w + b,\; a + w,\; a + b) - w \\
+  &\qquad \;=\; \min(w,\; b,\; a,\; a + b - w).
+\end{align*}
+Since $a \le b$, the entry~$b$ drops out, proving~\eqref{eq:two-min-identity}. Monotonicity of $\min(w, x, y)$ in $x$ and~$y$ then yields~\eqref{eq:layer2-integrand}.
+\end{proof}
+
+Watch the three frequency regimes of~\eqref{eq:layer2-integrand} emerge when $w > 0$ and $0 < d \le c$ ($k_1 = d$, $k_2 = 2c - d$): for $u \le d / w$, both layers saturate at~$w$ ($w + w - w = w$); across $d / w \le u \le (2c - d) / w$, Layer~1 drops to $d / u$ while Layer~2 holds~$w$ ($d / u + w - w = d / u$); and for $u \ge (2c - d) / w$, both layers drop below~$w$ ($d / u + (2c - d) / u - w = 2c / u - w$, crossing~$0$ at $u = 2c / w$).
+
+\begin{center}
+\setlength{\unitlength}{0.76pt}
+\begin{picture}(280,140)(0,-24)
+  \linethickness{0.7pt}
+  \put(22,26){\vector(1,0){244}}
+  \put(22,0){\vector(0,1){110}}
+  \put(268,26){\makebox(0,0)[l]{\footnotesize $u$}}
+  \put(22,113){\makebox(0,0)[b]{\footnotesize depth}}
+  \put(19,66){\line(1,0){3}}
+  \put(16,66){\makebox(0,0)[r]{\footnotesize $w$}}
+  \put(19,106){\line(1,0){3}}
+  \put(16,106){\makebox(0,0)[r]{\footnotesize $2w$}}
+  \linethickness{0.45pt}
+  \qbezier[18](22,66)(140,66)(256,66)
+  \qbezier[10](80,26)(80,66)(80,106)
+  \qbezier[8](140,26)(140,56)(140,86)
+  \put(80,23){\line(0,1){6}}
+  \put(140,23){\line(0,1){6}}
+  \put(210,23){\line(0,1){6}}
+  \put(80,15){\makebox(0,0){\scriptsize $\frac{d}{w}$}}
+  \put(140,15){\makebox(0,0){\scriptsize $\frac{2c-d}{w}$}}
+  \put(210,15){\makebox(0,0){\scriptsize $\frac{2c}{w}$}}
+  \linethickness{0.6pt}
+  \qbezier[12](22,106)(51,106)(80,106)
+  \qbezier[12](80,106)(110,95)(140,86)
+  \qbezier[16](140,86)(175,75)(210,66)
+  \qbezier[10](210,66)(232,60)(252,56)
+  \put(186,100){\makebox(0,0){\scriptsize $\min(w,\frac{k_1}{u}) + \min(w,\frac{k_2}{u})$}}
+  \linethickness{0.7pt}
+  \put(52,102){\vector(0,-1){32}}
+  \put(56,86){\makebox(0,0)[l]{\scriptsize $-w$}}
+  \linethickness{1.3pt}
+  \put(22,66){\line(1,0){58}}
+  \qbezier(80,66)(110,55)(140,46)
+  \qbezier(140,46)(175,35)(210,26)
+  \qbezier(210,26)(232,20)(252,16)
+  \put(44,56){\makebox(0,0){\scriptsize $w$}}
+  \put(110,44){\makebox(0,0){\scriptsize $\frac{d}{u}$}}
+  \put(206,50){\makebox(0,0)[l]{\scriptsize $\frac{2c}{u} - w$}}
+  \linethickness{0.6pt}
+  \put(204,48){\vector(-1,-1){15}}
+  \put(244,7){\makebox(0,0){\scriptsize $< 0$}}
+  \put(140,-5){\makebox(0,0){\footnotesize \textit{Summing the two capped Smith layers (dashed) and subtracting}}}
+  \put(140,-16){\makebox(0,0){\footnotesize \textit{the baseline $w$ produces the exact three-piece roof $I_2(u)$ (solid)}}}
+\end{picture}
+\end{center}
 
 \begin{eyeon}[Where each of the three pieces in $\min(w,\, 2c/u - w,\, d/u)$ comes from]
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item $w$ is the total reading budget supplied at weight $w$ (both layers combined).
-  \item $d / u$ is the \emph{second-layer cap} from $|D(s)|_v \le e^{-d}$. If $s$ is divisible only by a simple prime $p^1$, then $d = 0$ caps the integrand at $\le 0$ (making $\psi_F(I) \le 0$). If $s$ is divisible by $p^n$, then $d = (1 - 1/n)c$ and the cap stays wide open!
-  \item $2c / u - w$ is the \emph{first-layer cap} (twice the valuation $c$, minus the weight $w$ already spent).
+  \item $w$ is the \emph{weight plateau}: both Smith layers saturate~$w$, giving $w + w - w = w$.
+  \item $d / u$ is the \emph{second-layer jet cap} from $|D(s)|_v \le e^{-d}$ ($k_1 \ge d$). On a simple prime~$p^1$, $d = 0$ pins $I_2(u) \le 0$ everywhere ($\psi_F(I) \le 0$); on an $n$-th power~$p^n$, $d = (1 - 1/n)c$ opens the cap wide!
+  \item $2c / u - w$ is the \emph{two-layer valuation slope}: when both layers fall below~$w$, their combined determinant shift $k_1 + k_2 = 2c$ yields $2c / u - w$.
 \end{itemize}
 \end{eyeon}
 
-Integrating~\eqref{eq:layer2-integrand} over our frequency band $I = [\mathrm{lo}, \mathrm{hi})$ with Haar measure $du/u$ gives $\psi_F(I)$ verbatim.
+Feeding our two-layer Smith shifts and common-factor determinant into Theorem~\ref{thm:window-pf}'s continuous pricing system (taking the affine-transfer passage from finite quotients of~$A_2$ into the radial Bose limit as a black box, parallel to Chapter~8) delivers Chapter~9's main theorem.
+
+\begin{theorem}[Local warm-vs.-cold jet bound (affine transfer)]\label{thm:local-jet-gain}
+Fix a number field~$K$, a band $I = [\mathrm{lo}, \mathrm{hi})$, a finite place $v \mid p$, and $\kappa > 0$. If a unimodular flag $F = (M, w, c, d)$ fits a nonzero $x \in \OO_K^2$ at~$v$, with $\delta_v := -\log\max(|x_0|_v, |x_1|_v)$, then its two-layer frequency-window test~$t_F$ over~$I$ obeys
+\begin{equation}\label{eq:local-jet-gain}
+  \begin{aligned}
+    &C(t_F) - W_{v,\kappa}(t_F) \\
+    &\qquad \;\ge\; \kappa\Bigl(\psi_F(I) + 2\operatorname{width}(I)\,\delta_v\Bigr),
+  \end{aligned}
+\end{equation}
+where $\psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} I_2(u)\,\frac{du}{u}$ with $I_2(u)$ given by~\eqref{eq:layer2-integrand}.
+\end{theorem}
+
+\begin{proof}
+\emph{Game plan.} Peel the flag via Lemma~\ref{lem:unimodular-peeling}, diagonalize~$T_s$ via Lemma~\ref{lem:smith-two-layer}, lower-bound the per-frequency density by $I_2(u) + 2\delta_v / u$ via Lemma~\ref{lem:three-piece-identity}, and integrate over~$I$ via affine transfer.
+
+If $s = 0$, then $T_s = 0$ gives full plateau gain $w + 2\delta_v / u \ge I_2(u) + 2\delta_v / u$, so assume $s \ne 0$. By Lemma~\ref{lem:unimodular-peeling}, $M \in \SL_2(\Z)$ transforms $(x_0, x_1)$ into $\operatorname{pivot}_F(x)\cdot(1, s)$ with $|\operatorname{pivot}_F(x)|_v = e^{-\delta_v}$, $|\iota_v(s)|_p \le e^{-c}$, and $|D(\iota_v(s))|_p \le e^{-d}$. By Lemma~\ref{lem:smith-two-layer}, $T_s$ is $\mathrm{GL}_2(\OO_{\Cp})$-equivalent to $\operatorname{diag}(\lambda_1, \lambda_2)$ with shifts $k_1 \ge d$ and $k_1 + k_2 \ge 2c$. At frequency~$u$, reading both layers at capacity~$w$ against baseline~$w$ gives at least $I_2(u)$ by Lemma~\ref{lem:three-piece-identity}, while multiplying both layers by $\operatorname{pivot}_F(x)$ adds determinant shift $2\delta_v / u$. Integrating $\kappa(I_2(u) + 2\delta_v / u)$ against $du / u$ over $I = [\mathrm{lo}, \mathrm{hi})$ (using $\int_{\mathrm{lo}}^{\mathrm{hi}} du / u^2 = \operatorname{width}(I)$) and applying affine transfer proves~\eqref{eq:local-jet-gain}.
+\end{proof}
+
+\paragraph{Worked example: Anchor~2 at $p = 5 \mid 35$ vs.\ $p = 3 \mid b$.}
+Test~\eqref{eq:layer2-integrand} and~\eqref{eq:local-jet-gain} directly on Anchor~2—$(a, b) = (2, 3)$, $n = 3$, $K = \Q(\sqrt{-216})$, $x = (\sqrt{-216} - 27,\, \sqrt{-216} + 27)$—over Chapter~3's band $I = [1, 3)$ ($\operatorname{width}(I) = \frac{2}{3}$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Simple prime $p = 5 \mid 35$ ($v_1 \mid 5$, $n_{v_1} = \frac{1}{2}$):} From Chapter~2, $M = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ gives $\delta_{v_1} = 0$, $c = \log 5$, and $d = 0$. The jet cap $d / u = 0$ pins $I_2(u) \le 0$ everywhere ($\psi_F([1, 3)) = 0$ at $w = 0$, and $(\frac{1}{3} - \log\frac{3}{2})\log 5 \approx -0.1161$ at $w = \log 5$).
+  \item \textbf{Cubed prime $p = 3 \mid b$ ($v_3 \mid 3$, $n_{v_3} = 1$):} Here $|x_0|_{v_3} = |x_1|_{v_3} = 3^{-3/2}$, so $\delta_{v_3} = \frac{3}{2}\log 3$ (refund $2\operatorname{width}(I)\,\delta_{v_3} = 2\log 3 \approx 2.1972$). Aiming at $\alpha = (1, 1)$ via $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr) \in \SL_2(\Z)$ gives $\operatorname{cross}_F(x) = 54 = 2\cdot 3^3$, $\operatorname{pivot}_F(x) = x_0$, and $s = 54 / x_0$. By Chapter~2's jet lemmas, $J(54; 3, 2)$ (Lemma~\ref{lem:jet-int}(b)) and $J(x_0; \frac{3}{2}, \frac{1}{2})$ (Lemma~\ref{lem:jet-sqrt} with $v_3(2) = 0$ plus~\eqref{eq:jet-add} on $-27$) combine via Lemma~\ref{lem:jet-quot} to give $J(s;\, \frac{3}{2},\, \frac{1}{2})$, hence $c = \frac{3}{2}\log 3$ and $d = \frac{1}{2}\log 3$ (Smith shifts $\frac{1}{2}\log 3$ and $\frac{5}{2}\log 3$). Watch $\psi_F([1, 3))$ across four weights~$w$:
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\footnotesize
+\begin{tabular}{@{}cccc@{}}
+  \hline
+  Weight $w$ & $(\frac{d}{w},\, \frac{2c-d}{w})$ & Active pieces on $[1, 3)$ & $\psi_F([1, 3))$ \\
+  \hline
+  $\frac{1}{4}\log 3$ & $(2.00,\; 10.0)$ & plateau $[1, 2)$, cap $[2, 3)$ & $+0.2819$ \\
+  $\frac{1}{2}\log 3$ & $(1.00,\; 5.00)$ & pure jet cap $[1, 3)$          & $+0.3662$ \\
+  $\log 3$            & $(0.50,\; 2.50)$ & cap $[1, 2.5)$, slope $[2.5, 3)$ & $+0.3490$ \\
+  $2\log 3$           & $(0.25,\; 1.25)$ & cap $[1, 1.25)$, slope $[1.25, 3)$ & $-0.2757$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+At the sweet spot $w = \frac{1}{2}\log 3 = d / \mathrm{lo}$, $I_2(u)$ rides the pure jet cap across $[1, 3)$ to harvest $\psi_F([1, 3)) = \frac{1}{3}\log 3 \approx +0.3662$ (plus the refund $2\log 3 \approx +2.1972$, totaling $\frac{7}{3}\log 3 \approx +2.5634$ per unit of~$\kappa$). Too small a weight clips the plateau ($+0.2819$), while pushing $w$ too high lets $2c / u - w$ drag the integral negative ($-0.2757$).
+
+\paragraph{The bridge to Chapter~10.}
+Assembling the flags $\{F_v\}_{v \in S}$ into a single global multi-place test~$t$ and summing~\eqref{eq:local-jet-gain} across $v \in S$ inside Chapter~8's Window Product Formula~\eqref{eq:window-pf} yields
+\begin{align*}
+  &\kappa\sum_{v \in S} n_v\Bigl(\psi_{F_v}(I) + 2\operatorname{width}(I)\,\delta_v\Bigr) \\
+  &\qquad \;\le\; C\bigl(\mathrm{discount}_\kappa(t)\bigr) - C(t)
+                 + \kappa\,\mathrm{fee}(t),
+\end{align*}
+placing the entire $p$-adic harvest of~\eqref{eq:spectral} on the left. Chapter~10 finishes the proof of Theorem~\ref{thm:spectral}—and of Fermat's Last Theorem—by calibrating $\mathrm{fee}(t)$ against $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$ and using balance~\eqref{eq:balance} to eliminate $C(\mathrm{discount}_\kappa(t)) - C(t)$.
