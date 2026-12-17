@@ -2,39 +2,559 @@
 \chapter{Angular Sectors, Cone Costs, and Shannon Entropy}
 %==============================================================================
 
-Working directly with raw placed tensors feels like writing assembly code. To turn Theorem~\ref{thm:simultaneous} into a clean analytic engine for Diophantine approximation, we pass from \emph{tensors} to \emph{reading costs} of functions on a finite set $X$.
+Working directly with raw placed tensors feels like writing assembly code. Chapter~6 built our global engine: one geometric functional~$H$, simultaneous local laws $(v, P_\lambda)$ across all primes and scales $\lambda > 0$ (Theorem~\ref{thm:simultaneous}), and the recording-a-function difference bound (Proposition~\ref{prop:recording-diff}). Now we compile that engine into a calculus of \emph{reading costs} for functions on finite sets~$X$—a calculus where planar convex hulls become \emph{Shannon entropy} and \emph{cross-entropy}.
 
+Why do we need this upgrade before Part~III? In Diophantine approximation, $p$-adic observables form a precision tower modulo $p, p^2, p^3, \ldots$: knowing a residue modulo~$p^m$ determines every coarser residue modulo~$p^k$ ($k \le m$). Yet Chapter~5's full-plane wire $D_{\{x, y\}}(q)$ is symmetric—copying between $x$ and~$y$ costs $\|x - y\|_2 \log q$ either way. We want a planar geometry where copying \emph{downward} (to lower precision) costs \emph{zero}, while copying \emph{upward} carries a clean linear price.
+
+We cross this bridge in four steps: angular sectors and polar-cone backing, separating bodies and cone costs, the four cone-cost and information-theoretic laws via $\operatorname{soft}_W$ thermodynamics, and multinomial tensor powers linking Anchor~1 to Shannon entropy and launching Part~III.
+
+%------------------------------------------------------------------------------
 \section{Making Downward Copying Free: Angular Sectors}
+%------------------------------------------------------------------------------
 
-There is one geometric quirk with full-plane wires: a wire from $x$ to $y$ costs the same in both directions ($\|x - y\|_2 \log q$). In our applications we want a hierarchy of reading precisions where copying \emph{downward} (from a high-precision reading to a lower-precision reading) is completely \emph{free}, while copying \emph{upward} has a clean linear cost.
+On the full plane, Cauchy's formula~\eqref{eq:mean-width} averages $h_S(u) = \max_{x \in S}(u \cdot x)$ around the entire unit circle~$S^1$, so adding a point~$a$ outside $\operatorname{conv}(S)$ increases~$W(S)$ on \emph{every} side. On Anchor~3, $S = \{(-1, 0), (1, 0)\}$ has $W(S) = 2$; placing $a_{\mathrm{in}} = (0, -\frac{1}{2})$ directly beneath~$S$ bends the segment into a triangle of half-perimeter $1 + \frac{\sqrt{5}}{2} \approx 2.118 > 2$.
 
-Fix a vertical unit vector $e = (0, 1)$ and an \emph{angular sector} $I$—a closed arc of positive length inside the open upper semicircle $\{u \in S^1 : u \cdot e > 0\}$. Place a large "backing" copy of our sample space $X$ far away in the directions of $I$, and take the asymptotic increment in $\Pi$ as the backing strength $r \to \infty$. This restricts the mean-width integral~\eqref{eq:mean-width} to directions in $I$, giving the sector-restricted width $W_I(S) = \frac{1}{2}\int_I h_S(\cos\theta, \sin\theta)\,d\theta$.
+To make downward moves free without leaving~$\R^2$, we place a backing pair far below the origin so that every downward direction is saturated at infinity and only a chosen upper arc~$I$ still registers finite moves.
 
-Look what happens to a point at height $h e$ above the origin:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item If $h \le 0$ (downward), then $u \cdot (h e) \le 0$ for every $u \in I$, so adding $h e$ does not increase $\max(0, u \cdot h e)$—copying downward costs \emph{zero}!
-  \item If $h > 0$ (upward), then copying a $q$-valued label from the origin to $h e$ costs $h\,\omega(I)\log q$, where $\omega(I) = \frac{1}{2}\int_I (u \cdot e)\,d\theta$.
+\begin{definition}[Angular sector, polar cone, and sector width]\label{def:angular-sector}
+Fix $e = (0, 1)$. An \emph{angular sector} is a closed arc $I = [\alpha, \beta]$ of positive length ($0 < \alpha < \beta < \pi$) inside the open upper semicircle $\{u = (\cos\theta, \sin\theta) \in S^1 : u \cdot e > 0\}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item Its \emph{polar cone} is $I^\circ := \{w \in \R^2 : u \cdot w \le 0 \text{ for all } u \in I\}$, spanned by the unit rays $w_- = (-\sin\beta, \cos\beta)$ and $w_+ = (\sin\alpha, -\cos\alpha)$. For $r > 0$, set the \emph{backing pair} $K_r(I) := \{r w_-, r w_+\}$.
+  \item For every finite \emph{nonempty} $S \subset \R^2$, its \emph{sector-restricted width} is
+  \begin{equation}\label{eq:sector-width}
+    W_I(S) \;:=\; \frac{1}{2}\int_I h_S(\cos\theta, \sin\theta)\, d\theta,
+  \end{equation}
+  and the \emph{vertical weight} of~$I$ is $\omega(I) := \frac{1}{2}\int_I (u \cdot e)\, d\theta = \frac{\cos\alpha - \cos\beta}{2} > 0$.
+\end{enumerate}
+\end{definition}
+
+Check the boundary rays on our test sector $I = [\frac{\pi}{3}, \frac{2\pi}{3}]$ (a $60^\circ$ fan around~$e$): here $\omega(I) = \frac{1}{2}$, while $w_\pm = (\pm\frac{\sqrt{3}}{2}, -\frac{1}{2})$ point $30^\circ$ below horizontal. In general, $u(\theta) \cdot u(\phi) = \cos(\theta - \phi) \le 0$ for all $\theta \in [\alpha, \beta]$ iff $\phi \in [\beta + \frac{\pi}{2}, \alpha + \frac{3\pi}{2}] \pmod{2\pi}$, whose endpoints are $w_- = u(\beta + \frac{\pi}{2})$ and $w_+ = u(\alpha - \frac{\pi}{2})$. Since the angle between $w_-$ and~$w_+$ is $\pi - (\beta - \alpha) \in (0, \pi)$, the triangle $K_r(I) \cup \{0\}$ has half-perimeter $W(K_r(I) \cup \{0\}) = r(1 + \cos\frac{\beta - \alpha}{2})$.
+
+Our first lemma proves that sending $K_r(I)$ to infinity clips Cauchy's circle integral down to~$I$—and shows why $S$ \emph{must} be nonempty.
+
+\begin{lemma}[Backing limit for sector width]\label{lem:backing-limit}
+Let $I = [\alpha, \beta] \subset (0, \pi)$ and let $S \subset \R^2$ be finite and \emph{nonempty}. For every $v \in S^1$, $\delta_r(v) := h_{K_r(I) \cup S}(v) - h_{K_r(I) \cup \{0\}}(v)$ is nonincreasing in $r > 0$, satisfies $|\delta_r(v)| \le \max_{x \in S}\|x\|_2$, and converges as $r \to \infty$ to $h_S(v)$ on $(\alpha, \beta)$ and to~$0$ on $S^1 \setminus [\alpha, \beta]$. Thus
+\begin{equation}\label{eq:backing-limit}
+  \lim_{r \to \infty}
+  \Bigl(W\bigl(K_r(I) \cup S\bigr) - W\bigl(K_r(I) \cup \{0\}\bigr)\Bigr)
+  \;=\; W_I(S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Split $S^1$ into the interior and exterior of~$I$: $h_{K_r(I)}(v)$ dives to~$-\infty$ inside~$I$ (exposing~$h_S$) and shoots to~$+\infty$ outside~$I$ (swallowing~$S$), so dominated convergence gives~\eqref{eq:backing-limit}.
+
+Write $v = (\cos\phi, \sin\phi)$ and $M = \max_{x \in S}\|x\|_2$. Since $|\max(a, b) - \max(a, c)| \le |b - c|$, we have $|\delta_r(v)| \le |h_S(v)| \le M$. Also $v \cdot w_- = \sin(\phi - \beta)$ and $v \cdot w_+ = \sin(\alpha - \phi)$; set $m(v) := \max(v \cdot w_-, v \cdot w_+)$, so $h_{K_r(I)}(v) = r m(v)$.
+
+If $\phi \in (\alpha, \beta)$, both $\phi - \beta$ and $\alpha - \phi$ lie in $(-\pi, 0)$ (as $\beta - \alpha < \pi$), so $m(v) < 0$. Then $h_{K_r(I) \cup \{0\}}(v) = 0$, while $h_{K_r(I) \cup S}(v) = \max(r m(v), h_S(v))$ is nonincreasing in~$r$ and equals $h_S(v)$ for all $r \ge M / |m(v)|$. If $\phi \notin [\alpha, \beta] \pmod{2\pi}$, the arcs $(\beta, \beta + \pi)$ and $(\alpha + \pi, \alpha + 2\pi)$ overlap and cover $S^1 \setminus [\alpha, \beta]$ (as $\alpha < \beta$), so $m(v) > 0$. Then $h_{K_r(I) \cup \{0\}}(v) = r m(v)$ and $\delta_r(v) = \max(0, h_S(v) - r m(v))$ is nonincreasing in~$r$ and equals~$0$ for all $r \ge M / m(v)$. At the two boundary angles $\phi \in \{\alpha, \beta\}$ (measure~$0$), $m(v) = 0$ and $\delta_r(v) = \max(0, h_S(v))$ is constant in~$r$. Integrating $\frac{1}{2}\delta_r(v)$ over~$S^1$ and applying dominated convergence gives~\eqref{eq:backing-limit}.
+\end{proof}
+
+Why must $S$ be nonempty? When $S = \emptyset$, $K_r(I)$ is just a segment of half-perimeter $2r\cos\frac{\beta-\alpha}{2}$, so subtracting $W(K_r(I) \cup \{0\})$ yields $r(\cos\frac{\beta-\alpha}{2} - 1) \to -\infty$. At least one finite point is needed to anchor the cap against the retreating backing rays.
+
+\begin{lemma}[Geometry of $W_I$ and the downward hull]\label{lem:sector-width-props}
+For $I = [\alpha, \beta] \subset (0, \pi)$ and finite nonempty sets $S, T, U \subset \R^2$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item $W_I$ is monotone ($S \subseteq T \implies W_I(S) \le W_I(T)$), positively homogeneous ($W_I(t S) = t\, W_I(S)$ for $t > 0$), additive on adjacent sectors ($W_{I_1 \cup I_2} = W_{I_1} + W_{I_2}$), and shifts linearly: $W_I(S + v) = W_I(S) + \frac{1}{2}\int_I (u \cdot v)\, d\theta$.
+  \item \emph{Submodularity:} Whenever $S \subseteq U$,
+  \begin{equation}\label{eq:sector-submod}
+    W_I(U \cup T) - W_I(U)
+    \;\le\; W_I(S \cup T) - W_I(S).
+  \end{equation}
+  \item \emph{Downward hull:} Set $\operatorname{hull}_I(S) := \{a \in \R^2 : u \cdot a \le h_S(u)\ \forall u \in I\} = \operatorname{conv}(S) + I^\circ$. Then $W_I(S \cup T) = W_I(S)$ if and only if $T \subseteq \operatorname{hull}_I(S)$.
+  \item \emph{Vertical copies:} For $h \in \R$, $W_I(\{h e\}) = h\,\omega(I)$, and
+  \begin{equation}\label{eq:vertical-copy}
+    W_I(\{0, h e\})
+    \;=\;
+    \begin{cases}
+      0 & (h \le 0,\ \text{downward free}), \\
+      h\,\omega(I) & (h > 0,\ \text{upward linear}).
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Parts~(a) and~(d) integrate $h_S(u)$ directly; part~(b) integrates an elementary inequality for~$\max$; part~(c) combines continuity of~$h_S$ with hyperplane separation.
+
+\textbf{(a), (d)} Every identity follows pointwise on~$I$; for $\{0, h e\}$, $h_{\{0, h e\}}(u) = \max(0, h(u \cdot e))$ vanishes when $h \le 0$ and equals $h(u \cdot e)$ when $h > 0$ since $u \cdot e > 0$ on~$I$.
+
+\textbf{(b)} For reals $a \le b$ and~$c$, checking $c \le a$, $a \le c \le b$, and $b \le c$ gives $\max(b, c) - b \le \max(a, c) - a$. Setting $a = h_S(u) \le b = h_U(u)$, $c = h_T(u)$ and integrating over~$I$ proves~\eqref{eq:sector-submod}.
+
+\textbf{(c)} Any $a = s + w \in \operatorname{conv}(S) + I^\circ$ obeys $u \cdot a \le h_S(u)$ on~$I$. Conversely, $\operatorname{conv}(S) + I^\circ$ is closed and convex; if $a \notin \operatorname{conv}(S) + I^\circ$, hyperplane separation gives $u_0 \in S^1$ with $u_0 \cdot a > \sup_{s \in S, w \in I^\circ}(u_0 \cdot s + u_0 \cdot w)$. Finiteness on the cone~$I^\circ$ forces $u_0 \cdot w \le 0$ for all $w \in I^\circ$, hence $u_0 \in I$ (as $\beta - \alpha < \pi$) and $u_0 \cdot a > h_S(u_0)$. Finally, $h_{S \cup T} - h_S = \max(0, h_T - h_S) \ge 0$ is continuous on~$I$, so its integral vanishes iff $h_T \le h_S$ on~$I$.
+\end{proof}
+
+\paragraph{Revisiting Anchor~3 inside an angular sector.}
+Place Anchor~3, $S = \{(-1, 0), (1, 0)\}$, inside $I = [\frac{\pi}{3}, \frac{2\pi}{3}]$ ($\omega(I) = \frac{1}{2}$). Since $h_S(u) = |\cos\theta|$, we get $W_I(S) = \frac{1}{2}\int_{\pi/3}^{2\pi/3} |\cos\theta|\, d\theta = 1 - \frac{\sqrt{3}}{2} \approx 0.134$. Its downward hull $\operatorname{hull}_I(S)$ is the wedge beneath~$S$ bounded by the rays $w_\pm = (\pm\frac{\sqrt{3}}{2}, -\frac{1}{2})$. Dropping $a_{\mathrm{in}} = (0, -\frac{1}{2})$ into that shadow gives $W_I(S \cup \{a_{\mathrm{in}}\}) - W_I(S) = 0$ (contrast full-plane $2.118 - 2 = 0.118$). Lifting $a_{\mathrm{out}} = (0, 1)$ above~$S$ shadows~$S$ across all of~$I$ ($\sin\theta \ge \frac{\sqrt{3}}{2} > \frac{1}{2} \ge |\cos\theta|$), giving $W_I(S \cup \{a_{\mathrm{out}}\}) = \frac{1}{2}$ and increment $\frac{\sqrt{3} - 1}{2} \approx 0.366 > 0$.
+
+\begin{center}
+\setlength{\unitlength}{0.78pt}
+\begin{picture}(260,162)(0,-18)
+  \linethickness{0.35pt}
+  \qbezier[18](84,54)(130,54)(176,54)
+  \qbezier[22](70,45)(130,45)(190,45)
+  \qbezier[26](56,36)(130,36)(204,36)
+  \qbezier[30](42,27)(130,27)(218,27)
+  \qbezier[34](30,18)(130,18)(230,18)
+  \linethickness{0.6pt}
+  \put(130,62){\vector(2,3){38}}
+  \put(130,62){\vector(-2,3){38}}
+  \qbezier(92,119)(130,141)(168,119)
+  \put(130,139){\makebox(0,0){\footnotesize sector $I = [\alpha, \beta]$}}
+  \qbezier[12](130,62)(130,96)(130,130)
+  \linethickness{1.3pt}
+  \put(96,62){\line(1,0){68}}
+  \linethickness{0.9pt}
+  \put(96,62){\vector(-3,-2){66}}
+  \put(164,62){\vector(3,-2){66}}
+  \linethickness{0.5pt}
+  \qbezier[12](130,62)(103,44)(76,26)
+  \qbezier[12](130,62)(157,44)(184,26)
+  \put(96,62){\circle*{4}}
+  \put(164,62){\circle*{4}}
+  \put(130,37){\circle*{4}}
+  \put(130,97){\circle*{4}}
+  \put(89,68){\makebox(0,0)[r]{\footnotesize $x$}}
+  \put(171,68){\makebox(0,0)[l]{\footnotesize $y$}}
+  \put(114,70){\makebox(0,0){\footnotesize $S$}}
+  \put(122,99){\makebox(0,0)[r]{\footnotesize $a_{\mathrm{out}}$}}
+  \put(164,97){\makebox(0,0)[l]{\footnotesize cost $> 0$}}
+  \put(135,97){\line(1,0){25}}
+  \put(130,25){\makebox(0,0){\footnotesize $a_{\mathrm{in}}$ (cost $0$)}}
+  \put(22,12){\makebox(0,0)[l]{\footnotesize $w_-$}}
+  \put(238,12){\makebox(0,0)[r]{\footnotesize $w_+$}}
+  \put(130,6){\makebox(0,0){\footnotesize downward hull $\operatorname{hull}_I(S) = \operatorname{conv}(S) + I^\circ$}}
+  \put(130,-6){\makebox(0,0){\footnotesize \textit{Anchor~3 in~$I$: points in the shadow pay zero;}}}
+  \put(130,-16){\makebox(0,0){\footnotesize \textit{points above the canopy expand $W_I$}}}
+\end{picture}
+\end{center}
+
+\begin{intuition}[Sunlight from above and downward shadows]
+Picture sunlight streaming from every direction $u \in I$. Then $h_S(u)$ marks the highest line perpendicular to~$u$ touching~$S$, and $W_I(S)$ averages those heights across~$I$. The downward hull $\operatorname{hull}_I(S) = \operatorname{conv}(S) + I^\circ$ is the shadow cast beneath~$S$: any new leg tucked inside the shadow catches no sunbeams and costs zero, while pushing a leg above the canopy pays the exact added width $W_I(S \cup T) - W_I(S)$.
+\end{intuition}
+
+%------------------------------------------------------------------------------
+\section{Separating Bodies and Cone Costs}
+%------------------------------------------------------------------------------
+
+Now we attach finite sample spaces~$X$ and linear observables to points of~$\R^2$, upgrading wires into \emph{bodies} whose asymptotic price under any tensor functional~$\Pi$—cold~$H$ or warm~$P_\lambda$—is the \emph{cone cost}. In Part~III we handle several independent finite residues $x = (x_1, \ldots, x_s) \in \prod_{j=1}^s X_j$ at once, each backed in its own sector~$I_j$, and repeatedly tap functions $f(x)$ at various heights. Packaging the backing data into a \emph{typed cone environment}~$A$ and the finite-plane observables into a \emph{body}~$b$ keeps this setup crisp.
+
+\begin{definition}[Typed cone environments, bodies, and cone cost]\label{def:env-body}
+Fix a field~$k$ with a valuation and a tensor functional~$\Pi$ on~$k$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item An \emph{atomic environment} $A = \mathrm{atom}(I, X)$ pairs a sector $I \subset (0, \pi)$ with a finite nonempty set~$X$. A \emph{typed cone environment} is a finite product $A = \prod_{j=1}^s \mathrm{atom}(I_j, X_j)$ on $X = \prod_{j=1}^s X_j$. At radius $r > 0$, each $x \in X$ carries the rank-$1$ \emph{backing tensor} $\beta_r(x) := \bigotimes_{j=1}^s ([x_j]_{r w_-(I_j)} \otimes [x_j]_{r w_+(I_j)})$, with pure-wire baseline $B_r(A) := \sum_{j=1}^s W(K_r(I_j) \cup \{0\})\log|X_j|$.
+  \item A \emph{body}~$b$ on~$X$ assigns to each $x \in X$ a nonzero rank-$1$ placed tensor $b(x)$ at fixed points $p_1, \ldots, p_m \in \R^2$, giving the \emph{backed tensor} $T_r(b) := \sum_{x \in X} b(x) \otimes \beta_r(x)$. Bodies add pointwise: $(b_1 + b_2)(x) := b_1(x) \otimes b_2(x)$. For $f \colon X \to Y$ and finite nonempty $S \subset \R^2$, $\mathrm{tap}_S(f)$ places $[f(x)]_s$ at every $s \in S$.
+  \item A body~$b$ is \emph{separating} on~$A$ if its finite-plane observables $\{b(x)\}_{x \in X}$ have nonempty support anchoring every coordinate and are linearly independent on the finite plane (for instance, tapping coordinates at finite points distinguishing all $x \neq x'$). Whenever the limit exists in~$\R$, the \emph{cone cost} is
+  \begin{equation}\label{eq:cone-cost-def}
+    \operatorname{cost}_A^\Pi(b)
+    \;:=\; \lim_{r \to \infty} \Bigl(\Pi\bigl(T_r(b)\bigr) - B_r(A)\Bigr)
+  \end{equation}
+  (written $\operatorname{cost}_A(b)$ when~$\Pi$ is fixed). Throughout this chapter, every statement involving $\operatorname{cost}_A^\Pi(\cdot)$ assumes the limits in~\eqref{eq:cone-cost-def} exist for the separating bodies appearing in it.
+\end{enumerate}
+\end{definition}
+
+Why must~$b$ be \emph{separating}? If $A = \mathrm{atom}(I, X)$ ($|X| = 2$) and $b(x) = [0]_0$ is constant, then $T_r(b) \cong D_{K_r(I)}(2)$, so $\Pi(T_r(b)) - B_r(A) = r(\cos\frac{\beta-\alpha}{2} - 1)\log 2 \to -\infty$. An unobserved bit drifts off along $K_r(I)$ without touching the finite plane; separation pins every bit of~$X$ to finite points, mirroring $S \neq \emptyset$ in Lemma~\ref{lem:backing-limit}.
+
+\begin{lemma}[Product additivity and atomic tap cost]\label{lem:prod-atom}
+For any tensor functional~$\Pi$ over~$k$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Independent products:} Pulling separating bodies $b_1$ on~$A$ and $b_2$ on~$B$ back to $A \times B$ gives $\operatorname{cost}_{A \times B}(b_1 + b_2) = \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$.
+  \item \emph{Atomic tap cost:} For $A = \mathrm{atom}(I, X)$ and finite nonempty $S \subset \R^2$, $\operatorname{cost}_{\mathrm{atom}(I, X)}(\mathrm{tap}_S(\mathrm{id})) = W_I(S)\,\log|X|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(i)} On $A \times B$, $T_r(b_1 + b_2) = T_r(b_1) \otimes T_r(b_2)$ and $B_r(A \times B) = B_r(A) + B_r(B)$; tensor additivity of~$\Pi$ splits the difference at each~$r$, and letting $r \to \infty$ gives additivity. \textbf{(ii)} Here $T_r(\mathrm{tap}_S(\mathrm{id})) = D_{K_r(I) \cup S}(|X|)$, whose $\Pi$-value is $W(K_r(I) \cup S)\log|X|$ by Proposition~\ref{prop:workhorse}(1); subtracting $B_r(A)$ and applying Lemma~\ref{lem:backing-limit} yields $W_I(S)\log|X|$.
+\end{proof}
+
+\paragraph{Worked example: Anchor~1 as a backed $5$-adic body.}
+Set $X = \{1, 2\}$, $I = [\frac{\pi}{3}, \frac{2\pi}{3}]$ ($\omega(I) = \frac{1}{2}$), and place Anchor~1 at $e = (0, 1)$: $b(1) = [1]_e$, $b(2) = 125\,[2]_e$. At radius~$r$, $T_r(b)$ is a direct sum of two rank-$1$ tensors on $K_r(I) \cup \{e\}$ of half-perimeter $W_r = \frac{\sqrt{3}}{2}r + \sqrt{r^2 + r + 1}$. Geometrically $\operatorname{cost}_A^H(b) = \frac{1}{2}\log 2$. At $p = 5$ and scale $\lambda > 0$, $\operatorname{soft}_{W_r}$ gives
+\begin{align*}
+  P_\lambda\bigl(T_r(b)\bigr)
+  &\;=\; W_r \log\bigl(1 + 125^{-\lambda / W_r}\bigr) \\
+  &\;=\; W_r \log 2 - \frac{\lambda}{2}\log 125 + O(W_r^{-1})
+\end{align*}
+as $W_r \to \infty$. Subtracting $B_r(A) = W(K_r(I) \cup \{0\})\log 2$ gives $\operatorname{cost}_A^{P_\lambda}(b) = \frac{1}{2}\log 2 - \frac{\lambda}{2}\log 125$: taking $r \to \infty$ turns $\operatorname{soft}_{W_r}$ into the exact \emph{uniform average} $-\frac{\lambda}{2}\log 125$ over~$X$, leaving $\operatorname{cost}_A^H(b) - \operatorname{cost}_A^{P_\lambda}(b) = \frac{\lambda}{2}\log 125 < \lambda\, h_\infty(T_r(b))$ (where $h_\infty(T_r(b)) = \log\sqrt{15{,}626}$ is independent of~$r$, formalized in Section~7.4).
+
+\begin{eyeon}[Why the backing baseline cancels in $H - P_\lambda$]
+Pure wires $D_E(|X|)$ have entries in $\{0, 1\}$, so $H(D_E(|X|)) = P_\lambda(D_E(|X|)) = W(E)\log|X|$ at every prime and scale. Thus $B_r(A)$ in~\eqref{eq:cone-cost-def} is identical for $H$ and~$P_\lambda$:
+\begin{align*}
+  \bigl(H(T_r(b)) - B_r(A)\bigr)
+  &- \bigl(P_\lambda(T_r(b)) - B_r(A)\bigr) \\
+  &\;=\; H\bigl(T_r(b)\bigr) - P_\lambda\bigl(T_r(b)\bigr) \;\ge\; 0.
+\end{align*}
+Section~7.4 uses this cancellation to lift Theorem~\ref{thm:simultaneous} straight to cone costs.
+\end{eyeon}
+
+%------------------------------------------------------------------------------
+\section{The Four Information-Theoretic Cone-Cost Rules}
+%------------------------------------------------------------------------------
+
+How does a deterministic planar geometric cost become \emph{Shannon entropy} and \emph{cross-entropy}? The secret sits inside Chapter~5's direct-sum law $\operatorname{soft}_W(a_1, \ldots, a_m) = W\log\sum_{y=1}^m e^{a_y / W}$. First we fix our information-theoretic conventions (natural log~$\log$, measured in \emph{nats}, matching $\log q$).
+
+\begin{definition}[Shannon entropy, Kraft codes, and KL divergence]\label{def:shannon-kraft}
+For a finite probability distribution $p = (p_1, \ldots, p_m)$ ($p_y > 0$, $\sum_y p_y = 1$), its \emph{Shannon entropy} is $H(p) := -\sum_{y=1}^m p_y \log p_y \ge 0$; for $f \colon X \to Y$ on a finite nonempty set~$X$, we set $p_y = |f^{-1}(y)| / |X|$ ($y \in \operatorname{im} f$) and $H(f) := H(p)$. A \emph{Kraft code} on $\operatorname{im} f$ is a function $c \colon Y \to \R$ obeying Kraft's inequality $\sum_{y \in \operatorname{im} f} e^{-c(y)} \le 1$, with expected length $\frac{1}{|X|}\sum_{x \in X} c(f(x)) = \sum_y p_y c(y)$. For a positive sub-probability vector~$r$ ($\sum_y r_y \le 1$), the \emph{cross-entropy} $H(p, r) := -\sum_y p_y \log r_y$ and \emph{KL divergence} $D_{\mathrm{KL}}(p \| r) := \sum_y p_y \log(p_y / r_y)$ obey $H(p, r) = H(p) + D_{\mathrm{KL}}(p \| r)$.
+\end{definition}
+
+Keep two pocket coins at hand:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Fair coin} $p = (\frac{1}{2}, \frac{1}{2})$: $H(\frac{1}{2}, \frac{1}{2}) = \log 2 \approx 0.693$.
+  \item \textbf{Biased coin} $p = (\frac{1}{4}, \frac{3}{4})$: $H(\frac{1}{4}, \frac{3}{4}) = \frac{1}{4}\log 4 + \frac{3}{4}\log\frac{4}{3} \approx 0.562$. Coding it with the uniform code $c = (\log 2, \log 2)$ pays cross-entropy $0.693$, wasting $D_{\mathrm{KL}}(p \| u) \approx 0.131$~nats per toss.
 \end{itemize}
 
-\section{The Cone-Cost Rules and Shannon Entropy}
+\begin{lemma}[Gibbs's inequality]\label{lem:gibbs}
+For any probability distribution $p = (p_1, \ldots, p_m)$ and any Kraft code $\sum_{y=1}^m e^{-c_y} \le 1$, we have $H(p) \le \sum_{y=1}^m p_y c_y$, with equality iff $c_y = -\log p_y$ for every~$y$. Equivalently, $D_{\mathrm{KL}}(p \| r) \ge 0$ for every sub-probability vector~$r$, with equality iff $r = p$.
+\end{lemma}
 
-More generally, a \emph{body} $b$ on a finite nonempty set $X$ attaches a finite family of linear observables of $x \in X$ to points of $\R^2$, and sums the resulting rank-$1$ tensors over $x \in X$. Subtracting the backing baseline as $r \to \infty$ gives the \emph{cone cost} $\operatorname{cost}_A(b)$ (evaluated with either the cold functional $H$ or a warm local functional $P_\lambda$).
+\begin{proof}
+Set $r_y = e^{-c_y} > 0$. Applying $\log t \le t - 1$ (equality iff $t = 1$) to $t = r_y / p_y$ gives $H(p) - \sum_y p_y c_y = \sum_y p_y \log(r_y / p_y) \le \sum_y (r_y - p_y) \le 0$, with equality iff $r_y = p_y$ for all~$y$.
+\end{proof}
 
-In our formalization, this cone cost obeys four clean information-theoretic laws (for separating bodies $b, b_1, b_2$ and finite nonempty sets $S \subset \R^2$):
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-  \item \emph{Additivity on independent products:} Pulling $b_1$ and $b_2$ back along the two projections of $A \times B$ gives $\operatorname{cost}_{A \times B}(b_1 + b_2) = \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$.
-  \item \emph{Atomic tap cost:} In the atomic environment $A = \mathrm{atom}(I, X)$ backed in sector $I$, reading the identity on $X$ at $S$ costs
-  \[
-    \operatorname{cost}_{\mathrm{atom}(I, X)}\bigl(\mathrm{tap}_S(\mathrm{id})\bigr) = W_I(S)\,\log|X|.
-  \]
-  \item \emph{Cross-entropy rule for copying:} Suppose $f \colon X \to Y$ depends only on variables backed within subsectors of $I$, and $f$ is already tapped at $S$ inside $b$. Then adding extra taps of $f$ at $T$ costs at most
-  \[
-    \bigl(W_I(S \cup T) - W_I(S)\bigr)\,\frac{1}{|X|}\sum_{x \in X} c\bigl(f(x)\bigr)
-  \]
-  for any code-length function $c \colon Y \to \R$ obeying Kraft's inequality $\sum_{y \in \operatorname{im} f} e^{-c(y)} \le 1$. Choosing the optimal Kraft code $c(y) = -\log \Pr[f(x) = y]$ replaces $\log|Y|$ by the \emph{Shannon entropy} of $f$!
-  \item \emph{Free copies inside the sector hull:} Under the same typing and tapping hypotheses on $f$ and $S$, if $T$ does not enlarge $h_S(u)$ for any $u \in I$, then tapping $f$ at $T$ costs \emph{zero}.
+Now watch Shannon entropy and Kraft's inequality emerge straight from $\operatorname{soft}_W$!
+
+\begin{lemma}[Thermodynamics of $\operatorname{soft}_W$ and Kraft--H\"older]\label{lem:soft-thermo}
+Fix $m \ge 1$, $a_1, \ldots, a_m \in \R$, and $W > 0$; set $Z(W) := \sum_{k=1}^m e^{a_k / W}$ and $q_y(W) := e^{a_y / W} / Z(W)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Entropy derivative:} $\operatorname{soft}_W(a) = W\log Z(W)$ is convex in~$W$, with
+  \begin{align}
+    \frac{d}{dW}\operatorname{soft}_W(a) &\;=\; H\bigl(q(W)\bigr), \nonumber \\
+    \frac{d^2}{dW^2}\operatorname{soft}_W(a)
+    &\;=\; \frac{\operatorname{Var}_{q(W)}(a)}{W^3} \;\ge\; 0.
+    \label{eq:soft-deriv}
+  \end{align}
+  \item \emph{Kraft--H\"older inequality:} For every $d \ge 0$ and Kraft code $\sum_{y=1}^m e^{-c_y} \le 1$,
+  \begin{equation}\label{eq:kraft-holder}
+    \begin{aligned}
+      &\operatorname{soft}_{W + d}(a_1, \ldots, a_m) \\
+      &\quad \;\le\; \operatorname{soft}_W(a_1 + d c_1, \ldots, a_m + d c_m).
+    \end{aligned}
+  \end{equation}
 \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Differentiate $W\log Z(W)$ directly for~(a), then split $e^{a_y / (W+d)}$ as a H\"older product of $e^{(a_y + d c_y)/W}$ and $e^{-c_y}$ for~(b).
+
+\textbf{(a)} Differentiating gives
+\begin{align*}
+  \frac{d}{dW}\bigl(W\log Z(W)\bigr)
+  &\;=\; \log Z(W) - \frac{1}{W}\sum_{y=1}^m q_y(W)\, a_y \\
+  &\;=\; -\sum_{y=1}^m q_y(W)\log\frac{e^{a_y / W}}{Z(W)}
+   \;=\; H\bigl(q(W)\bigr).
+\end{align*}
+Writing $\beta = 1/W$ and $\langle a \rangle_\beta = \sum_y q_y a_y$, the derivative $\frac{d}{d\beta}(\log Z - \beta\langle a \rangle_\beta) = -\beta\operatorname{Var}_q(a)$ multiplied by $\frac{d\beta}{dW} = -W^{-2}$ yields $\frac{d^2}{dW^2}\operatorname{soft}_W(a) = W^{-3}\operatorname{Var}_{q(W)}(a) \ge 0$.
+
+\textbf{(b)} Equality holds at $d = 0$. For $d > 0$, set $p = (W+d)/W$ and $q = (W+d)/d$ ($\frac{1}{p} + \frac{1}{q} = 1$). Writing $e^{a_y/(W+d)} = (e^{(a_y + d c_y)/W})^{1/p} (e^{-c_y})^{1/q}$ and applying H\"older's inequality together with $\sum_y e^{-c_y} \le 1$ gives
+\begin{align*}
+  \sum_{y=1}^m e^{a_y / (W + d)}
+  &\;\le\; \left(\sum_{y=1}^m e^{(a_y + d c_y)/W}\right)^{\!\frac{W}{W+d}} \\
+  &\qquad \cdot \left(\sum_{y=1}^m e^{-c_y}\right)^{\!\frac{d}{W+d}} \\
+  &\;\le\; \left(\sum_{y=1}^m e^{(a_y + d c_y)/W}\right)^{\!\frac{W}{W+d}}.
+\end{align*}
+Taking logs and multiplying by $W + d$ proves~\eqref{eq:kraft-holder}.
+\end{proof}
+
+Now apply $\operatorname{soft}_W$ to tapping any function $f \colon X \to Y$ on an atomic environment $A = \mathrm{atom}(I, X)$.
+
+\begin{proposition}[Exact atomic Shannon tapping law]\label{prop:atomic-shannon}
+For any tensor functional~$\Pi$, atomic environment $A = \mathrm{atom}(I, X)$, finite nonempty $S, T \subset \R^2$, and $f \colon X \to Y$,
+\begin{equation}\label{eq:atomic-shannon}
+  \begin{aligned}
+    &\operatorname{cost}_A^\Pi\bigl(\mathrm{tap}_S(\mathrm{id}) + \mathrm{tap}_T(f)\bigr)
+     - \operatorname{cost}_A^\Pi\bigl(\mathrm{tap}_S(\mathrm{id})\bigr) \\
+    &\qquad \;=\; \bigl(W_I(S \cup T) - W_I(S)\bigr)\, H(f).
+  \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Group $T_r(\mathrm{tap}_S(\mathrm{id}) + \mathrm{tap}_T(f))$ by fibers $f^{-1}(y)$ into an exact direct sum of fiber wires, apply $\operatorname{soft}_{W'_r}$, and expand as $W_r \to \infty$.
+
+Let $n_y = |f^{-1}(y)| \ge 1$ and $p_y = n_y / |X|$ ($y \in \operatorname{im} f$). Because the fibers $f^{-1}(y)$ partition~$X$, the basis vectors $\{[x] : x \in f^{-1}(y)\}$ are orthogonal across~$y$ on $K_r(I) \cup S$, while $\{[y]_T\}$ are orthogonal on~$T$. Thus
+\begin{align*}
+  &T_r\bigl(\mathrm{tap}_S(\mathrm{id}) + \mathrm{tap}_T(f)\bigr) \\
+  &\quad \;=\; \bigoplus_{y \in \operatorname{im} f}
+               \Bigl(D_{K_r(I) \cup S}(n_y) \otimes [y]_T\Bigr)
+\end{align*}
+is an exact direct sum on $K_r(I) \cup S \cup T$. Set $W_r = W(K_r(I) \cup S)$, $W'_r = W(K_r(I) \cup S \cup T)$, and $d_r = W'_r - W_r \ge 0$. Since $\Pi([y]_T) = 0$, each summand has value $W_r \log n_y$ (Proposition~\ref{prop:workhorse}(1)), so $\operatorname{soft}_{W'_r}$ yields $L_r := \Pi(T_r(\mathrm{tap}_S(\mathrm{id}) + \mathrm{tap}_T(f))) = W'_r \log \sum_{y \in \operatorname{im} f} n_y^{W_r / W'_r}$. By Lemma~\ref{lem:backing-limit}, $W_r \to \infty$ and $d_r \to d := W_I(S \cup T) - W_I(S)$, so $\varepsilon_r := d_r / W'_r \to 0$. Expanding $n_y^{1 - \varepsilon_r} = n_y(1 - \varepsilon_r \log n_y + O(\varepsilon_r^2))$ and summing over~$y$ gives $\sum_y n_y^{W_r / W'_r} = |X|(1 - \varepsilon_r \sum_y p_y \log(p_y |X|) + O(\varepsilon_r^2))$. Using $W'_r = W_r + d_r$, $W'_r \varepsilon_r = d_r$, and $\sum_y p_y = 1$ yields
+\begin{align*}
+  L_r
+  &\;=\; (W_r + d_r)\log|X| \\
+  &\qquad - d_r\bigl(\log|X| - H(f)\bigr) + O(W_r^{-1}) \\
+  &\;=\; W_r \log|X| + d_r H(f) + O(W_r^{-1}).
+\end{align*}
+Subtracting $\Pi(T_r(\mathrm{tap}_S(\mathrm{id}))) = W_r \log|X|$ and letting $r \to \infty$ proves~\eqref{eq:atomic-shannon}.
+\end{proof}
+
+Test this formula on our \emph{biased coin}: take $X = \{1, 2, 3, 4\}$ with $f(1) = 0$ ($p_0 = \frac{1}{4}$), $f(2) = f(3) = f(4) = 1$ ($p_1 = \frac{3}{4}$), $S = \{0\}$, $T = \{e\}$, and $I = [\frac{\pi}{3}, \frac{2\pi}{3}]$ ($\omega(I) = \frac{1}{2}$). Then
+\begin{align*}
+  &W'_r \log\bigl(1 + 3^{W_r / W'_r}\bigr) - W_r \log 4 \\
+  &\quad \;=\; d_r\!\left(\log 4 - \frac{3}{4}\log 3\right) + O(W_r^{-1}) \\
+  &\quad \;\longrightarrow\; \frac{1}{2}\cdot 0.5623 \;\approx\; 0.281,
+\end{align*}
+strictly below the naive binary wire cost $\frac{1}{2}\log 2 \approx 0.347$.
+
+We can now state the four cone-cost laws powering Part~III across arbitrary typed cone environments and separating bodies.
+
+\begin{theorem}[The four cone-cost laws]\label{thm:cone-cost-laws}
+Let $\Pi$ be any tensor functional over~$k$ ($H$ or $P_\lambda$). For typed environments $A, B$, separating bodies $b, b_1, b_2$, and finite nonempty sets $S, T \subset \R^2$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Additivity on independent products:}
+  $\operatorname{cost}_{A \times B}(b_1 + b_2) = \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$.
+  \item \emph{Atomic tap cost:}
+  $\operatorname{cost}_{\mathrm{atom}(I, X)}\bigl(\mathrm{tap}_S(\mathrm{id})\bigr) = W_I(S)\, \log|X|$.
+  \item \emph{Cross-entropy rule for copying:} If $f \colon X \to Y$ depends only on coordinates of~$A$ backed within subsectors $I_j \subseteq I$, and $f$ is already tapped at~$S$ inside~$b$, then for any Kraft code $\sum_{y \in \operatorname{im} f} e^{-c(y)} \le 1$,
+  \begin{equation}\label{eq:cross-entropy-rule}
+    \begin{aligned}
+      &\operatorname{cost}_A\bigl(b + \mathrm{tap}_T(f)\bigr)
+       - \operatorname{cost}_A(b) \\
+      &\quad \;\le\; \bigl(W_I(S \cup T) - W_I(S)\bigr) \\
+      &\qquad\quad \cdot \frac{1}{|X|}\sum_{x \in X} c\bigl(f(x)\bigr).
+    \end{aligned}
+  \end{equation}
+  Choosing $c(y) = -\log(|f^{-1}(y)| / |X|)$ replaces $\log|\operatorname{im} f|$ by~$H(f)$!
+  \item \emph{Free copies inside the sector hull:} Under the same hypotheses on $f$ and~$S$, if $T \subseteq \operatorname{hull}_I(S)$ (i.e., $h_T(u) \le h_S(u)$ for all $u \in I$), then tapping~$f$ at~$T$ costs \emph{zero}: $\operatorname{cost}_A(b + \mathrm{tap}_T(f)) = \operatorname{cost}_A(b)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Game plan.} Collect Lemma~\ref{lem:prod-atom} for~(i)--(ii), combine atomic Shannon tapping with Gibbs's inequality for~(iii), and sandwich~(iv) between Proposition~\ref{prop:workhorse}(4) and zero sector-width increment.
+
+Parts~(i) and~(ii) are Lemma~\ref{lem:prod-atom}. For~(iii) on $b = \mathrm{tap}_S(\mathrm{id})$ in $\mathrm{atom}(I, X)$, Proposition~\ref{prop:atomic-shannon} and Lemma~\ref{lem:gibbs} yield~\eqref{eq:cross-entropy-rule} directly. (For general separating bodies~$b$ and typed products $A = \prod_j \mathrm{atom}(I_j, X_j)$, the polar-cone inclusions $I_j \subseteq I \implies I^\circ \subseteq I_j^\circ$ nest the backing rays of~$I$ inside each coordinate's backing cone, and propagating Kraft--H\"older~\eqref{eq:kraft-holder} across tensor powers yields~\eqref{eq:cross-entropy-rule} in full generality, which we take as an established tool.)
+
+For~(iv), Proposition~\ref{prop:workhorse}(4) gives $\Pi(T_r(b + \mathrm{tap}_T(f))) \ge \Pi(T_r(b))$ for every~$r$, hence $\operatorname{cost}_A(b + \mathrm{tap}_T(f)) \ge \operatorname{cost}_A(b)$. Conversely, $T \subseteq \operatorname{hull}_I(S)$ gives $W_I(S \cup T) - W_I(S) = 0$ by Lemma~\ref{lem:sector-width-props}(c), so~\eqref{eq:cross-entropy-rule} with $c(y) = \log|\operatorname{im} f|$ forces the reverse inequality.
+\end{proof}
+
+\paragraph{The four information-theoretic rules for reading costs.}
+Fix a sector~$I$, a typed environment~$A$ backed in subsectors of~$I$, a separating base body~$b_0$ tapping the coordinates at~$S = \{0\}$, and a height $h > 0$. Writing $\phi(f) := \operatorname{cost}_A(b_0 + \mathrm{tap}_{\{h e\}}(f))$, define the normalized \emph{reading cost} and \emph{conditional cost} of $f \colon X \to Y$ and $g \colon X \to Z$ by
+\begin{align*}
+  C(f) &\;:=\; \frac{\phi(f) - \operatorname{cost}_A(b_0)}{h\,\omega(I)}, \\
+  C(g \mid f) &\;:=\; \frac{\phi(f, g) - \phi(f)}{h\,\omega(I)},
+\end{align*}
+using $[f(x)]_{h e} \otimes [g(x)]_{h e} = [(f(x), g(x))]_{h e}$. All four Shannon rules drop out at once.
+
+\begin{proposition}[The four information-theoretic cone-cost rules]\label{prop:info-laws}
+For any $f \colon X \to Y$, $g \colon X \to Z$, and $\varphi \colon Y \to W$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{Nonnegativity:} $C(f) \ge 0$ and $C(g \mid f) \ge 0$.
+  \item \emph{Monotonicity (data processing):} $C(\varphi \circ f) \le C(f)$, with equality whenever $\varphi$ is injective on $\operatorname{im} f$.
+  \item \emph{Chain rule and subadditivity:} $C(f, g) = C(f) + C(g \mid f)$ identically, and $C(g \mid f) \le H(g)$. On $A = \mathrm{atom}(I, X)$ with $b_0 = \mathrm{tap}_{\{0\}}(\mathrm{id})$, we have $C(f) = H(f)$, $C(g \mid f) = H(f, g) - H(f) \le C(g)$, and hence $C(f, g) \le C(f) + C(g)$.
+  \item \emph{Independence (tensor additivity):} If $A = A_1 \times A_2$ and $b_0 = b_1 + b_2$ with $f$ on~$X_1$ and $g$ on~$X_2$, then $C_{A_1 \times A_2}(f, g) = C_{A_1}(f) + C_{A_2}(g)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Derive each law directly from one primitive: Proposition~\ref{prop:workhorse}(4) for nonnegativity, local post-processing at~$h e$ for data processing, telescoping plus Theorem~\ref{thm:cone-cost-laws}(iii) for the chain rule, and Theorem~\ref{thm:cone-cost-laws}(i) for independence.
+
+\textbf{(1)} Appending a leg at~$h e$ records a function of~$x$; Proposition~\ref{prop:workhorse}(4) gives $\Pi(T_r(b + \mathrm{tap}_{\{h e\}}(f))) \ge \Pi(T_r(b))$ for every~$r$, and $r \to \infty$ gives nonnegativity. \textbf{(2)} Applying the integral map $e_y \mapsto e_{\varphi(y)}$ at~$h e$ restricts $T_r(b_0 + \mathrm{tap}_{\{h e\}}(f))$ to $T_r(b_0 + \mathrm{tap}_{\{h e\}}(\varphi \circ f))$; monotonicity of~$\Pi$ gives $C(\varphi \circ f) \le C(f)$, reversed by a left inverse when $\varphi$ is injective on $\operatorname{im} f$. \textbf{(3)} Telescoping gives $C(f, g) = C(f) + C(g \mid f)$. Since $b_0$ taps the coordinates of~$x$ at $S = \{0\}$, adding $\mathrm{tap}_{\{0\}}(g)$ is an integral local isomorphism at~$0$ ($e_x \leftrightarrow e_{(x, g(x))}$) leaving cone costs unchanged; Theorem~\ref{thm:cone-cost-laws}(iii) with optimal Kraft code then gives $C(g \mid f) \le H(g)$, and Proposition~\ref{prop:atomic-shannon} gives $C = H$ on the atomic baseline. \textbf{(4)} Applying Theorem~\ref{thm:cone-cost-laws}(i) twice to $(b_1 + \mathrm{tap}_{\{h e\}}(f)) + (b_2 + \mathrm{tap}_{\{h e\}}(g))$ proves additivity.
+\end{proof}
+
+\begin{center}
+\setlength{\unitlength}{0.80pt}
+\begin{picture}(276,120)(0,-26)
+  \linethickness{0.8pt}
+  \put(2,52){\framebox(122,42){}}
+  \put(63,84){\makebox(0,0){\footnotesize \textbf{Independent products}}}
+  \put(63,72){\makebox(0,0){\scriptsize $A \times B$}}
+  \put(63,60){\makebox(0,0){\scriptsize $T_r(b_1{+}b_2) = T_r(b_1){\otimes}T_r(b_2)$}}
+  \put(63,52){\vector(0,-1){14}}
+  \put(2,8){\framebox(122,30){}}
+  \put(63,28){\makebox(0,0){\scriptsize $\operatorname{cost}_{A\times B}(b_1 + b_2)$}}
+  \put(63,16){\makebox(0,0){\scriptsize $= \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$}}
+  \put(140,8){\framebox(134,86){}}
+  \put(207,84){\makebox(0,0){\footnotesize \textbf{Chain-rule ladder}}}
+  \put(207,70){\makebox(0,0){\scriptsize $b_0 + \mathrm{tap}_{\{he\}}(f, g)$}}
+  \put(207,44){\makebox(0,0){\scriptsize $b_0 + \mathrm{tap}_{\{he\}}(f)$}}
+  \put(207,18){\makebox(0,0){\scriptsize $b_0$ (base taps at $0$)}}
+  \put(168,24){\vector(0,1){15}}
+  \put(168,50){\vector(0,1){15}}
+  \put(172,31){\makebox(0,0)[l]{\scriptsize $+ h\omega(I)\, C(f)$}}
+  \put(172,57){\makebox(0,0)[l]{\scriptsize $+ h\omega(I)\, C(g \mid f)$}}
+  \put(138,-4){\makebox(0,0){\footnotesize Chain rule: $C(f, g) = C(f) + C(g \mid f) \le C(f) + H(g)$}}
+  \put(138,-14){\makebox(0,0){\footnotesize Data processing: $C(\varphi \circ f) \le C(f)$}}
+  \put(138,-24){\makebox(0,0){\footnotesize Free hull: $T \subseteq \operatorname{hull}_I(S) \Rightarrow \text{cost } 0$}}
+\end{picture}
+\end{center}
+
+\begin{intuition}[How $\operatorname{soft}_W$ knows Shannon entropy]
+In statistical mechanics, a system with energies $E_y = -a_y$ at temperature $T = W$ has partition function $Z(T) = \sum_y e^{-E_y / T}$ and free energy $F(T) = -T\log Z(T) = -\operatorname{soft}_W(a)$. The thermodynamic law $-\partial F / \partial T = S$ is Lemma~\ref{lem:soft-thermo}(a): planar mean width~$W$ plays the exact role of \emph{temperature}, so enlarging~$S$ to $S \cup T$ raises temperature by $d = W_I(S \cup T) - W_I(S)$ and shifts $\operatorname{soft}_W$ by $d \cdot H(f)$.
+\end{intuition}
+
+%------------------------------------------------------------------------------
+\section{Shannon Entropy from Tensor Powers, Anchor~1, and the Adelic Bridge}
+%------------------------------------------------------------------------------
+
+There is a second, combinatorial route from direct sums to Shannon entropy: raise a fixed weighted direct sum $T = \bigoplus_{i=1}^m w_i \cdot 1$ on~$S$ to its $N$-th tensor power $T^{\otimes N}$, split it into multinomial type blocks, and watch Stirling's approximation expose the Gibbs variational principle and Anchor~1's $5$-adic probability law!
+
+\begin{lemma}[Multinomial entropy limit]\label{lem:stirling-multinomial}
+Every integer $n \ge 1$ obeys $n\log n - n + 1 \le \log(n!) \le (n + 1)\log(n + 1) - n$. Consequently, if $q = (q_1, \ldots, q_m)$ satisfies $q_i > 0$, $\sum_i q_i = 1$, and integers $k_i(N) \ge 1$ satisfy $\sum_{i=1}^m k_i(N) = N$ with $k_i(N)/N \to q_i$, then
+\begin{equation}\label{eq:multinomial-entropy}
+  \begin{aligned}
+    &\lim_{N \to \infty} \frac{1}{N} \log \binom{N}{k_1(N), \ldots, k_m(N)} \\
+    &\qquad \;=\; H(q) \;=\; -\sum_{i=1}^m q_i \log q_i.
+  \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\log t$ increases on $[1, \infty)$, comparing $\log(n!) = \sum_{j=2}^n \log j$ against $\int_1^n \log t\, dt$ and $\int_1^{n+1} \log t\, dt$ gives the two-sided factorial bound, hence $\log(n!) = n\log n - n + O(\log(n+1))$. Setting $\hat{q}_i = k_i(N)/N$, the linear terms $-N$ and $+\sum_i k_i$ cancel in $\log(N!) - \sum_i \log(k_i!)$, leaving $-N\sum_i \hat{q}_i \log\hat{q}_i + O(m\log(N+1))$. Dividing by~$N$ gives~\eqref{eq:multinomial-entropy}.
+\end{proof}
+
+Expand $T^{\otimes N}$ for $T = \bigoplus_{i=1}^m w_i \cdot 1$ on~$S$ ($W(S) > 0$, nonzero algebraic integers~$w_i$, $\alpha_i := \lambda\log|w_i|_v \le 0$) into type blocks $T^{\otimes N} = \bigoplus_{k_1 + \cdots + k_m = N} B_{\mathbf{k}}$, where
+\begin{equation}\label{eq:multinomial-tensor}
+  B_{\mathbf{k}}
+  \;:=\; \left(\prod_{i=1}^m w_i^{k_i}\right)
+         \otimes D_S\!\binom{N}{k_1, \ldots, k_m}.
+\end{equation}
+
+\begin{proposition}[Multinomial blocks, Gibbs law, and KL gap]\label{prop:gibbs-variational}
+For $T = \bigoplus_{i=1}^m w_i \cdot 1$ on~$S$ ($W(S) > 0$) and $\alpha_i = \lambda\log|w_i|_v \le 0$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item If $k_i(N)/N \to q_i > 0$ ($\sum_i q_i = 1$), then $\frac{1}{N} H(B_{\mathbf{k}}) \to W(S)\, H(q)$ and $\frac{1}{N} P_\lambda(B_{\mathbf{k}}) \to W(S)\, H(q) + \sum_{i=1}^m q_i \alpha_i$.
+  \item Setting $Z(\lambda) = \sum_{j=1}^m e^{\alpha_j / W(S)}$ and $p_i^\star(\lambda) = e^{\alpha_i / W(S)} / Z(\lambda)$, every distribution $q = (q_1, \ldots, q_m)$ obeys
+  \begin{equation}\label{eq:gibbs-variational}
+    \begin{aligned}
+      &W(S)\, H(q) + \sum_{i=1}^m q_i \alpha_i \\
+      &\quad \;=\; P_\lambda(T) - W(S)\, D_{\mathrm{KL}}\bigl(q \,\|\, p^\star(\lambda)\bigr),
+    \end{aligned}
+  \end{equation}
+  so $P_\lambda(T) = \max_q\bigl(W(S) H(q) + \sum_i q_i \alpha_i\bigr)$, uniquely attained at $q = p^\star(\lambda)$.
+  \item Comparing $H(T) = W(S)\log m$ against $P_\lambda(T)$ via the uniform distribution $u = (\frac{1}{m}, \ldots, \frac{1}{m})$ yields
+  \begin{equation}\label{eq:kl-gap}
+    \begin{aligned}
+      H(T) - P_\lambda(T)
+      &\;=\; -\frac{1}{m}\sum_{i=1}^m \alpha_i \\
+      &\qquad - W(S)\, D_{\mathrm{KL}}\bigl(u \,\|\, p^\star(\lambda)\bigr) \\
+      &\;\le\; -\frac{1}{m}\sum_{i=1}^m \alpha_i.
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Evaluate~$H$ and~$P_\lambda$ on~$B_{\mathbf{k}}$ via Lemma~\ref{lem:stirling-multinomial}, then substitute $\alpha_i = W(S)(\log p_i^\star(\lambda) + \log Z(\lambda))$ to obtain~\eqref{eq:gibbs-variational} and~\eqref{eq:kl-gap}.
+
+\textbf{(a)} Because $B_{\mathbf{k}} = (\prod_i w_i^{k_i}) \otimes D_S\bigl(\binom{N}{k_1, \ldots, k_m}\bigr)$, Proposition~\ref{prop:workhorse}(1) gives $\frac{1}{N}H(B_{\mathbf{k}}) = \frac{W(S)}{N}\log\binom{N}{k_1,\ldots,k_m}$ and $\frac{1}{N}P_\lambda(B_{\mathbf{k}}) = \frac{1}{N}H(B_{\mathbf{k}}) + \sum_i \frac{k_i}{N}\alpha_i$; Lemma~\ref{lem:stirling-multinomial} passes both limits to $N \to \infty$.
+
+\textbf{(b), (c)} Using $P_\lambda(T) = W(S)\log Z(\lambda)$ and rewriting each weight as $\alpha_i = W(S)\log p_i^\star(\lambda) + P_\lambda(T)$, we substitute into $W(S) H(q) + \sum_i q_i \alpha_i$:
+\begin{align*}
+  &W(S)\, H(q) + \sum_{i=1}^m q_i \alpha_i \\
+  &\quad \;=\; W(S)\sum_{i=1}^m q_i \log\frac{p_i^\star(\lambda)}{q_i} + P_\lambda(T) \\
+  &\quad \;=\; P_\lambda(T) - W(S)\, D_{\mathrm{KL}}\bigl(q \,\|\, p^\star(\lambda)\bigr).
+\end{align*}
+Uniqueness follows from Lemma~\ref{lem:gibbs}, and evaluating at $q = u$ (where $W(S) H(u) = H(T)$) gives~\eqref{eq:kl-gap}.
+\end{proof}
+
+Since~\eqref{eq:multinomial-tensor} has only $\binom{N+m-1}{m-1} \le (N+1)^m$ type blocks (polynomial in~$N$), $\frac{1}{N} P_\lambda(T^{\otimes N})$ concentrates on the single winning block $q = p^\star(\lambda)$!
+
+\paragraph{Worked example: Anchor~1 as a $5$-adic biased coin.}
+Plug Anchor~1, $T = \operatorname{diag}(1, 125)$ on a unit segment ($W(S) = 1$), into Proposition~\ref{prop:gibbs-variational} at $p = 5$ ($\alpha_1 = 0$, $\alpha_2 = -\lambda\log 125$). Its Gibbs law is the biased two-state coin $p^\star(\lambda) = \bigl(\frac{1}{1+125^{-\lambda}}, \frac{125^{-\lambda}}{1+125^{-\lambda}}\bigr)$, with cross-entropy $H(u, p^\star(\lambda)) = P_\lambda(T) + \frac{\lambda}{2}\log 125$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+  \hline
+  $\lambda$ & $p^\star(\lambda)$ & $H(p^\star)$ & $P_\lambda(T)$ & $H - P_\lambda$ & $H(u, p^\star)$ \\
+  \hline
+  $0.00$ & $(0.500,\, 0.500)$ & $0.693$ & $0.693$ & $0.000$ & $0.693$ \\
+  $0.10$ & $(0.618,\, 0.382)$ & $0.665$ & $0.481$ & $0.213$ & $0.722$ \\
+  $0.25$ & $(0.770,\, 0.230)$ & $0.540$ & $0.262$ & $0.431$ & $0.865$ \\
+  $0.50$ & $(0.918,\, 0.082)$ & $0.284$ & $0.086$ & $0.607$ & $1.293$ \\
+  $1.00$ & $(0.992,\, 0.008)$ & $0.046$ & $0.008$ & $0.685$ & $2.422$ \\
+  \hline
+\end{tabular}
+\end{center}
+
+As $\lambda$ rises from~$0$ to~$1$, $125^{-\lambda}$ tilts the fair coin $(0.5, 0.5)$ past our biased coin $(0.75, 0.25)$ all the way to $(0.992, 0.008)$: Shannon entropy plunges fifteen-fold from $0.693$ to $0.046$, while cross-entropy $H(u, p^\star)$ climbs to~$2.422$. And~\eqref{eq:kl-gap} gives $H(T) - P_\lambda(T) = \frac{\lambda}{2}\log 125 - D_{\mathrm{KL}}(u \| p^\star(\lambda))$, unifying Chapter~6's two regimes: linear growth $\frac{\lambda}{2}\log 125$ at small~$\lambda$ (where $D_{\mathrm{KL}} = O(\lambda^2)$) and saturation near $\log 2 \approx 0.693$ at large~$\lambda$.
+
+\begin{center}
+\setlength{\unitlength}{0.80pt}
+\begin{picture}(262,152)(0,-24)
+  \linethickness{0.7pt}
+  \put(30,20){\vector(1,0){212}}
+  \put(30,20){\vector(0,1){98}}
+  \put(246,20){\makebox(0,0)[l]{\footnotesize $p$}}
+  \put(30,124){\makebox(0,0){\footnotesize $H(p)$}}
+  \put(30,17){\line(0,1){6}}
+  \put(80,17){\line(0,1){6}}
+  \put(130,17){\line(0,1){6}}
+  \put(180,17){\line(0,1){6}}
+  \put(230,17){\line(0,1){6}}
+  \put(30,9){\makebox(0,0){\footnotesize $0$}}
+  \put(80,9){\makebox(0,0){\footnotesize $0.25$}}
+  \put(130,9){\makebox(0,0){\footnotesize $0.5$}}
+  \put(180,9){\makebox(0,0){\footnotesize $0.75$}}
+  \put(230,9){\makebox(0,0){\footnotesize $1$}}
+  \put(27,106.6){\line(1,0){6}}
+  \put(24,106.6){\makebox(0,0)[r]{\footnotesize $\log 2$}}
+  \linethickness{0.4pt}
+  \qbezier[16](30,106.6)(80,106.6)(130,106.6)
+  \qbezier[14](130,20)(130,63)(130,106.6)
+  \qbezier[12](80,20)(80,55)(80,90.3)
+  \linethickness{1.15pt}
+  \qbezier(30.0,20.0)(38.0,44.6)(46.0,54.8)
+  \qbezier(46.0,54.8)(63.0,79.4)(80.0,90.3)
+  \qbezier(80.0,90.3)(105.0,106.9)(130.0,106.6)
+  \qbezier(130.0,106.6)(155.0,106.9)(180.0,90.3)
+  \qbezier(180.0,90.3)(197.0,79.4)(213.6,55.5)
+  \qbezier(213.6,55.5)(222.0,44.6)(230.0,20.0)
+  \put(130.0,106.6){\circle*{4}}
+  \put(80.0,90.3){\circle*{4}}
+  \put(213.6,55.5){\circle*{4}}
+  \put(228.4,24.8){\circle*{4}}
+  \put(136,118){\makebox(0,0){\footnotesize Fair $(0.5, 0.693)$}}
+  \put(35,95){\makebox(0,0)[l]{\scriptsize Biased}}
+  \put(35,85){\makebox(0,0)[l]{\scriptsize $(0.25, 0.562)$}}
+  \linethickness{0.45pt}
+  \put(210,55.5){\line(-1,0){12}}
+  \put(196,55.5){\makebox(0,0)[r]{\scriptsize $\lambda{=}0.5$: $0.284$}}
+  \put(225,27){\line(-1,0){12}}
+  \put(211,27){\makebox(0,0)[r]{\scriptsize $\lambda{=}1$: $0.046$}}
+  \put(131,-5){\makebox(0,0){\footnotesize \textit{Binary entropy $H(p) = -p\log p - (1-p)\log(1-p)$}}}
+  \put(131,-16){\makebox(0,0){\footnotesize \textit{and Anchor~1's $5$-adic Gibbs drift ($\lambda = 0.5, 1$)}}}
+\end{picture}
+\end{center}
+
+\paragraph{Simultaneous adelic comparison for cone costs.}
+To close Part~II, we lock Theorem~\ref{thm:simultaneous} and Proposition~\ref{prop:recording-diff} onto cone costs. Because the backing legs $\beta_r(x)$ assign distinct standard basis vectors of norm~$1$ to distinct $x \in X$, the summands $b(x) \otimes \beta_r(x)$ have pairwise disjoint coordinate supports, so $\|\sigma T_r(b)\|_F^2 = \sum_{x \in X} \|\sigma b(x)\|_F^2$ is \emph{independent of~$r$}. Setting
+\begin{equation}\label{eq:body-height}
+  \begin{aligned}
+    h_\infty(b)
+    \;:=\; &\frac{1}{[K : \Q]} \sum_{\sigma : K \hookrightarrow \C} \\
+           &\quad \log\left(\sum_{x \in X} \|\sigma b(x)\|_F^2\right)^{\!1/2},
+  \end{aligned}
+\end{equation}
+we have $h_\infty(T_r(b)) = h_\infty(b)$ for every $r > 0$, and tapping~$f$ at~$T$ preserves $h_\infty(b + \mathrm{tap}_T(f)) = h_\infty(b)$.
+
+\begin{proposition}[Simultaneous adelic comparison for cone costs]\label{prop:adelic-cone-cost}
+Let $b$ be a separating algebraic-integer body on~$A$, let $b' = b + \mathrm{tap}_T(f)$ for finite nonempty $T \subset \R^2$, and assume the cone costs of both $b$ and~$b'$ under $H$ and $(v, P_\lambda)$ of Theorem~\ref{thm:simultaneous} exist. For every $\lambda > 0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item Pointwise on the support of every prime's law,
+  \begin{equation}\label{eq:cone-adelic-comp}
+    \begin{aligned}
+      \operatorname{cost}_A^{P_\lambda}(b) &\;\le\; \operatorname{cost}_A^H(b), \\
+      \sum_p \mathbb{E}_{\lambda, p}\Bigl[
+        \operatorname{cost}_A^H(b) - \operatorname{cost}_A^{P_\lambda}(b)
+      \Bigr]
+      &\;\le\; \lambda\, h_\infty(b).
+    \end{aligned}
+  \end{equation}
+  \item Setting $\Delta c_\Pi := \operatorname{cost}_A^\Pi(b') - \operatorname{cost}_A^\Pi(b)$ for $\Pi \in \{H, P_\lambda\}$,
+  \begin{equation}\label{eq:cone-recording-diff}
+    \sum_p \mathbb{E}_{\lambda, p}\bigl|\Delta c_{P_\lambda} - \Delta c_H\bigr|
+    \;\le\; 2\lambda\, h_\infty(b).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Game plan.} Cancel the common baseline~$B_r(A)$ between $H$ and~$P_\lambda$, apply Theorem~\ref{thm:simultaneous} and~\eqref{eq:recording-diff} using $h_\infty(T_r(b')) = h_\infty(T_r(b)) = h_\infty(b)$, and pass along $r = n \to \infty$ via Fatou's lemma.
+
+\textbf{(i)} For every $n \in \mathbb{N}$, $g_n := H(T_n(b)) - P_\lambda(T_n(b)) \ge 0$ pointwise and $\sum_p \mathbb{E}_{\lambda, p}[g_n] \le \lambda h_\infty(b)$ by~\eqref{eq:adelic-comparison}. Canceling the identical baseline $B_n(A)$ gives $g_n \to \operatorname{cost}_A^H(b) - \operatorname{cost}_A^{P_\lambda}(b)$ pointwise as $n \to \infty$; Fatou's lemma yields~\eqref{eq:cone-adelic-comp}.
+
+\textbf{(ii)} At each $n \in \mathbb{N}$, $c_{\Pi, n} := \Pi(T_n(b')) - \Pi(T_n(b)) \to \Delta c_\Pi$ (again canceling $B_n(A)$), and $h_\infty(T_n(b')) = h_\infty(T_n(b)) = h_\infty(b)$. Applying~\eqref{eq:recording-diff} once directly to the pair $(T_n(b), T_n(b'))$ gives $\sum_p \mathbb{E}_{\lambda, p}|c_{P_\lambda, n} - c_{H, n}| \le \lambda(h_\infty(T_n(b)) + h_\infty(T_n(b'))) = 2\lambda h_\infty(b)$, and Fatou's lemma as $n \to \infty$ yields~\eqref{eq:cone-recording-diff}.
+\end{proof}
 
 \begin{bigpicture}[Geometry becomes information theory]
-Pause and appreciate the bridge we just crossed. In Chapter~5, we started with matrices and convex hulls in $\R^2$. By Chapter~7, planar convex hulls measure the \emph{Shannon entropy cost} of copying functions of a random input $x$ to different heights, with downward copies free—and Theorem~\ref{thm:simultaneous} guarantees that the total $p$-adic discount across all primes is bounded by the archimedean height. In Part~III, we take $X$ to be larger and larger finite rings $\OO_v / \mathfrak{p}_v^N$ and pass to the continuous frequency limit!
+Pause and appreciate the bridge we just crossed. Chapter~5 started with matrices and convex hulls in~$\R^2$; Chapter~6 built simultaneous adelic functionals across all primes and scales via Strassen's spectrum and Minkowski--minimax duality; and Chapter~7 turned planar convex hulls into the \emph{Shannon entropy cost} of copying functions to different heights, with downward copies free and every $p$-adic discount capped by $\lambda\, h_\infty(b)$. In Part~III, we take~$X$ to be larger and larger finite residue rings $\OO_v / \mathfrak{p}_v^N$, integrate our local savings across frequency windows via Chapter~8's radial Bose measure and Window Product Formula, and watch Theorem~\ref{thm:spectral} emerge!
 \end{bigpicture}
