@@ -1,79 +1,127 @@
 %==============================================================================
-\chapter{Proof of Fermat's Last Theorem for All $n \ge 7$}
+\chapter{Proof of Fermat's Last Theorem for All \texorpdfstring{$n \ge 7$}{n >= 7}}
 %==============================================================================
 
-We now prove Fermat's Last Theorem for every exponent $n \ge 7$ directly from Theorem~\ref{thm:spectral}. No cyclic covers, no higher-degree fields, and no computer searches are used.
+Chapter~2 handed us a single global inequality on the projective line~$\PP^1$ (Theorem~\ref{thm:spectral}). Now we turn the key and prove Fermat's Last Theorem for every exponent $n \ge 7$ directly from it. No elliptic curves, no cyclic covers, no higher-degree number fields, and no computer searches enter anywhere: one imaginary quadratic field and one fixed frequency band $I = [1, 3)$ close every $n \ge 7$ at once.
 
 \begin{theorem}[FLT for $n \ge 7$]\label{thm:flt-ge7}
 There are no positive integers $a, b, c$ and integer $n \ge 7$ satisfying $a^n + b^n = c^n$.
 \end{theorem}
 
-Assume for contradiction that $a^n + b^n = c^n$ for positive integers $a, b, c$ and $n \ge 7$. Dividing by $\gcd(a, b, c)$ and swapping $a, b$ if necessary, we may assume $a, b, c$ are pairwise coprime and $1 \le a < b < c$ (since $a = b$ would give $2a^n = c^n$, impossible for $n \ge 2$). In particular, $b \ge 2$ and $c \ge 3$.
+\paragraph{Standing setup.}
+Suppose for contradiction that positive integers $a, b, c$ and $n \ge 7$ satisfy $a^n + b^n = c^n$. Dividing by $\gcd(a, b)$ (which also divides~$c$) makes $a, b, c$ pairwise coprime. Notice $a \ne b$: otherwise $\gcd(a, b) = 1$ forces $a = b = 1$ and $c^n = 2$, impossible for $n \ge 2$. Swapping $a$ and $b$ if needed, we assume throughout that
+\[
+  1 \le a < b < c,
+  \qquad
+  \gcd(a, b) = \gcd(a, c) = \gcd(b, c) = 1.
+\]
+In particular, $b \ge 2$ and $c \ge 3$. Because two coprime integers cannot both be even and two odd integers sum to an even integer, \emph{exactly one} of $a, b, c$ is even, so $2 \mid abc$.
 
+Our proof runs in five clean stages: lock the three heights $\log(a^n), \log(b^n), \log(c^n)$ together; construct our quadratic point~$x$ and near-scalar metric~$\Xi$; compute exact two-layer $p$-adic jet bounds in four bite-sized lemmas; evaluate the closed-form $q = 3$ local score and verify balance; and watch the main $\log(b^n)$ terms cancel into an instant contradiction.
+
+%------------------------------------------------------------------------------
 \section{The Elementary Height Lock}
+%------------------------------------------------------------------------------
 
-Unlike an arbitrary \emph{abc} triple, a Fermat triple cannot have a tiny summand:
+In a general \emph{abc} triple $A + B = C$, the smallest term $A$ can equal~$1$ ($\log A = 0$), contributing no primes at all. In Fermat's equation $a^n + b^n = c^n$, consecutive $n$-th powers cannot sit that close together: the integer gap $c \ge b + 1$ forces $a^n$ to be almost as large as $b^n$.
 
-\begin{eyeon}[The secret weapon of FLT]
-In a general \emph{abc} triple, the smallest summand $a$ can equal $1$ ($\log a = 0$), starving you of primes. In Fermat's equation $a^n + b^n = c^n$, the gap $c \ge b + 1$ forces $a^n > n b^{n-1}$ automatically: all three terms $a^n, b^n, c^n$ are locked to nearly the same log-height, and $b$ must strictly exceed $n$. That two-line binomial bound is what lets a single imaginary quadratic number crush every $n \ge 7$.
-\end{eyeon}
+Because $c \ge b + 1$, the binomial expansion forces $a^n > n b^{n-1}$ automatically: all three terms $a^n, b^n, c^n$ are locked to nearly the same logarithmic height, and $b$ must strictly exceed~$n$. That two-line bound is what lets a single imaginary quadratic number crush every $n \ge 7$.
 
 \begin{lemma}[Height lock]\label{lem:height-lock}
-For positive integers $a < b < c$ with $a^n + b^n = c^n$ ($n \ge 2$), we have $b > n$ and
+For positive integers $a < b < c$ with $a^n + b^n = c^n$ ($n \ge 2$), we have $b > n$, $b^n < c^n < 2b^n$, and
 \begin{equation}\label{eq:height-lock}
   \log(a^n) > \left(1 - \frac{1}{n}\right)\log(b^n) + \log n.
 \end{equation}
 \end{lemma}
+
 \begin{proof}
-Since $c \ge b + 1$, the binomial expansion gives
-\[
-  b^n > a^n = c^n - b^n \ge (b + 1)^n - b^n > n b^{n-1}.
-\]
-Dividing $b^n > n b^{n-1}$ by $b^{n-1}$ yields $b > n$, and taking logarithms of $a^n > n b^{n-1}$ yields~\eqref{eq:height-lock}.
+Adding $b^n$ to $0 < a^n < b^n$ gives $b^n < c^n < 2b^n$. Since $c \ge b + 1$, expanding $(b + 1)^n$ by the binomial theorem and keeping only the first two terms yields
+\begin{align*}
+  b^n \;>\; a^n &= c^n - b^n \\
+                &\ge (b + 1)^n - b^n \;>\; n b^{n-1}.
+\end{align*}
+Dividing $b^n > n b^{n-1}$ by $b^{n-1}$ gives $b > n$, and taking logarithms of $a^n > n b^{n-1}$ gives~\eqref{eq:height-lock}.
 \end{proof}
 
-\section{The Imaginary Quadratic Point and Scalar Metric}
+Look how tight this lock is once $n \ge 7$. Even $b \ge 2$ already gives $b^n \ge 128$ and $\log(b^n) \ge 7\log 2 \approx 4.852$. Lemma~\ref{lem:height-lock} actually forces $b \ge 8$ and $c \ge 9$, pinning all three scales together:
+\begin{align*}
+  \frac{6}{7}\log(b^n) + \log 7
+  &< \log(a^n) < \log(b^n) \\
+  &< \log(c^n) < \log(b^n) + \log 2,
+\end{align*}
+with $\log(b^n) \ge 7\log 8 > 14.55$ and $\log(c^n) \ge 7\log 9 > 15.38$.
+
+%------------------------------------------------------------------------------
+\section{The Quadratic Point and the Padded Scalar Metric}
+%------------------------------------------------------------------------------
+
+Why leave the rational numbers~$\Q$ to apply Theorem~\ref{thm:spectral}? Over~$\Q$, the naive point $(a^n, b^n)$ aims \emph{every} prime $p \mid c$ at the single line $(1, -1)$ (since $a^n + b^n \equiv 0 \pmod{p^n}$). Because $c^n$ carries the largest weight, putting $100\%$ of it on one line immediately violates the balance rule~\eqref{eq:balance}.
+
+Adjoining a single square root $\alpha = \sqrt{-a^n b^n}$ fixes everything at once by factoring $a^n + b^n = c^n$ linearly:
+\[
+  (\alpha - b^n)(\alpha + b^n)
+  = \alpha^2 - b^{2n}
+  = -b^n(a^n + b^n)
+  = -b^n c^n.
+\]
+Complex conjugation swaps the two factors, splitting every prime $p \mid c$ evenly ($50/50$) between the two zero-fee coordinate lines $(0, 1)$ and $(1, 0)$!
 
 \begin{intuition}[Why this quadratic point works]
-Why not plug the rational point $[a^n : b^n] \in \PP^1(\Q)$ straight into Theorem~\ref{thm:spectral}? Because a rational point puts $100\%$ of its mass on one line, violating the balance rule~\eqref{eq:balance}. Taking a single square root $y = \sqrt{-a^n/b^n}$ and applying the M\"obius map $z = (y - 1)/(y + 1)$ fixes everything at once:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item $y$ is purely imaginary, so $z$ lands on the unit circle $|z| = 1$ at infinity;
-  \item every prime $p \mid c$ splits $y \equiv \pm 1$ cleanly onto the \emph{zero-fee} targets $0$ and $\infty$ (50/50 by complex conjugation, making balance automatic!);
+Write $y = \sqrt{-a^n / b^n}$ and apply the M\"obius map $z = (y - 1)/(y + 1)$. Three gifts arrive together:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $y$ is purely imaginary, so $z$ lies on the unit circle $|z| = 1$ at infinity;
+  \item every prime $p \mid c$ splits $y \equiv \pm 1$ cleanly onto the \emph{zero-fee} targets $0$ and $\infty$ (half on each by conjugation, making balance automatic);
   \item primes $p \mid a$ and $p \mid b$ land on $-1$ and $+1$ with a tiny constant fee $\frac{1}{2}\log 2$.
 \end{itemize}
 \end{intuition}
 
-Let $K = \Q\bigl(\sqrt{-a^n b^n}\bigr)$. Since $-a^n b^n < 0$, $K$ is an imaginary quadratic field: $[K:\Q] = 2$, $K/\Q$ is Galois with $\Gal(K/\Q) = \{\mathrm{id}, \tau\}$ (complex conjugation), and $K$ is totally complex. Set $\alpha = \sqrt{-a^n b^n} \in \OO_K$ and define our integral vector $x = (x_0, x_1) \in \OO_K^2$ by
+Set $K = \Q\bigl(\sqrt{-a^n b^n}\bigr)$. Since $-a^n b^n < 0$, $K$ is an imaginary quadratic field: $[K : \Q] = 2$, $K$ is totally complex, and $K/\Q$ is Galois with $\Gal(K/\Q) = \{\mathrm{id}, \tau\}$ (complex conjugation). Because $\alpha = \sqrt{-a^n b^n}$ satisfies $\alpha^2 + a^n b^n = 0$, we have $\alpha \in \OO_K$. Define our integral vector $x = (x_0, x_1) \in \OO_K^2$ by
 \begin{equation}\label{eq:flt-point}
-  x_0 = \alpha - b^n, \qquad x_1 = \alpha + b^n.
+  x_0 = \alpha - b^n,
+  \qquad
+  x_1 = \alpha + b^n.
 \end{equation}
-Observe the three algebraic identities that encode $a^n + b^n = c^n$:
+Three algebraic identities encode $a^n + b^n = c^n$ inside~$x$:
 \begin{equation}\label{eq:three-ids}
-  x_0 x_1 = -b^n c^n, \qquad x_1 + x_0 = 2\alpha, \qquad x_1 - x_0 = 2b^n.
+  x_0 x_1 = -b^n c^n,
+  \qquad
+  x_1 + x_0 = 2\alpha,
+  \qquad
+  x_1 - x_0 = 2b^n.
 \end{equation}
-Notice also that $\tau(x_0) = -\alpha - b^n = -x_1$ and $\tau(x_1) = -\alpha + b^n = -x_0$.
+Each identity isolates one Fermat variable ($c$, $a$, and $b$, respectively); in particular, $x_1 - x_0 = 2b^n > 0$ guarantees $x \ne (0, 0)$. Under complex conjugation $\tau(\alpha) = -\alpha$, we have $\tau(x_0) = -x_1$ and $\tau(x_1) = -x_0$, so the conjugate row $(\tau x_0, \tau x_1)$ is simply $(-x_1, -x_0)$.
 
-\paragraph{The padded Gram matrix.}
-Form the $5 \times 2$ integral matrix $L \in \Mat_{5\times 2}(\OO_K)$ with rows
+\subsection{Padding the Gram matrix to make \texorpdfstring{$\Xi$}{Xi} nearly scalar}
+
+Theorem~\ref{thm:spectral}(iv) requires an integral matrix $L$ containing the conjugate rows $(x_0, x_1)$ and $(-x_1, -x_0)$, two zero rows, and any integral padding rows we choose. For either complex embedding $\sigma \colon K \hookrightarrow \C$, we have $|\sigma x_0|^2 = |\sigma x_1|^2 = a^n b^n + b^{2n} = b^n c^n$ and $\overline{\sigma x_0}\,\sigma x_1 + \overline{\sigma x_1}\,\sigma x_0 = 2(a^n b^n - b^{2n})$. Thus the first two rows contribute the \emph{same} real symmetric matrix for both embeddings:
+\[
+  G_0 = 2b^n \begin{pmatrix} c^n & a^n - b^n \\ a^n - b^n & c^n \end{pmatrix}.
+\]
+In the orthonormal eigenbasis $u_+ = \frac{1}{\sqrt{2}}(1, 1)$ and $u_- = \frac{1}{\sqrt{2}}(1, -1)$, $G_0$ has eigenvalues $4a^n b^n$ (along $u_+$) and $4b^{2n}$ (along $u_-$). Because $a^n < b^n$, leaving $L$ unpadded stretches $I_2 + G_0$ into an ellipse, inflating the flag fee on $(1, 1)$ by $+\frac{1}{4}\log(b^n / a^n)$.
+
+To round the ellipse back into a circle without touching $u_-$, we add \emph{one} integer row $(R, R) = \sqrt{2}\,R\,u_+$ pointing purely along the short axis $u_+$, where
+\[
+  R = \Bigl\lceil\sqrt{2b^n(b^n - a^n)}\Bigr\rceil \in \Z_{>0}.
+\]
+This adds $2R^2$ to the $u_+$-eigenvalue while leaving $u_-$ untouched. Forming the $5 \times 2$ integral matrix $L \in \Mat_{5\times 2}(\OO_K)$ with rows
 \[
   (x_0, x_1), \quad (-x_1, -x_0), \quad (R, R), \quad (0, 0), \quad (0, 0),
 \]
-where $R = \bigl\lceil\sqrt{2b^n(b^n - a^n)}\bigr\rceil \in \Z_{>0}$. Notice that the two complex embeddings $\sigma_1, \sigma_2 \colon K \hookrightarrow \C$ simply swap the first two rows of $L$ (up to sign), so $\Xi = I_2 + (\sigma L)^*(\sigma L)$ is the \emph{same} real symmetric matrix for both embeddings!
+both complex embeddings yield the \emph{identical} real symmetric matrix $\Xi = I_2 + (\sigma L)^*(\sigma L)$, with eigenvectors $u_-, u_+$ and eigenvalues
+\begin{equation}\label{eq:xi-eigs}
+  \lambda_- = 1 + 4b^{2n},
+  \qquad
+  \lambda_+ = 1 + 4a^n b^n + 2R^2.
+\end{equation}
 
-Let us compute $\Xi$ explicitly. Using $|\sigma x_0|^2 = |\sigma x_1|^2 = a^n b^n + b^{2n} = b^n c^n$ and $\overline{\sigma x_0}\,\sigma x_1 + \overline{\sigma x_1}\,\sigma x_0 = 2(a^n b^n - b^{2n})$, the first two rows contribute
-\[
-  2b^n \begin{pmatrix} c^n & a^n - b^n \\ a^n - b^n & c^n \end{pmatrix}.
-\]
-In the orthonormal eigenbasis $u_+ = \frac{1}{\sqrt{2}}(1,1)$ and $u_- = \frac{1}{\sqrt{2}}(1,-1)$, this has eigenvalues $4a^n b^n$ (along $u_+$) and $4b^{2n}$ (along $u_-$). Adding the padding row $(R, R) = \sqrt{2}\,R\,u_+$ raises the $u_+$-eigenvalue by $2R^2$ while leaving $u_-$ untouched. Thus $\Xi$ has eigenvalues
-\[
-  \lambda_- = 1 + 4b^{2n}, \qquad \lambda_+ = 1 + 4a^n b^n + 2R^2.
-\]
+\paragraph{Testing $\Xi$ on Anchor~2.}
+On Anchor~2 ($a = 2, b = 3, n = 3$, so $a^3 = 8, b^3 = 27, a^3 + b^3 = 35$), the unpadded matrix $I_2 + G_0$ has eigenvalues $865$ and $2917$—aspect ratio $3.37$, distorting the $(1, \pm 1)$ fees by $\pm 0.304$. Our padding integer is $R = \lceil\sqrt{2 \cdot 27 \cdot 19}\rceil = \lceil\sqrt{1026}\rceil = 33$, adding $2R^2 = 2178$ along $u_+$ to give $\lambda_- = 2917$ and $\lambda_+ = 3043$. The aspect ratio drops from $3.37$ to $1.043$ ($\varepsilon = \log(\lambda_+/\lambda_-) \approx 0.0423$), pinning the coordinate fee to $0.00011$ and the $(1, \pm 1)$ fees to $0.347 \pm 0.011$. Once $b^n \ge 128$, the rounding overshoot shrinks below $1.1\%$:
 
 \begin{lemma}[Near-scalar metric estimates]\label{lem:metric}
-For $n \ge 7$ and $b \ge 2$ (so $b^n \ge 128$), let $\varepsilon = \log(\lambda_+ / \lambda_-)$. Then $0 \le \varepsilon < 0.0112$, and:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+For $n \ge 7$ and $b \ge 2$ (so $b^n \ge 128$), set $\varepsilon = \log(\lambda_+ / \lambda_-)$. Then $0 \le \varepsilon < 0.0111$, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
   \item $j = \frac{1}{2}\log(\lambda_+ \lambda_-) \le 2\log(b^n) + 2\log 2 + 0.006$;
-  \item For the four target vectors $(0,1)$, $(1,0)$, $(1,-1)$, and $(1,1)$, the mean flag fees $S_v = \operatorname{fee}(\Xi)$ satisfy
+  \item writing $S_t$ for the mean flag fee $\operatorname{fee}_{F}(\Xi)$ of a flag targeting~$t$, our four targets $(0,1)$, $(1,0)$, $(1,-1)$, and $(1,1)$ satisfy
   \begin{align*}
     S_{(0,1)} = S_{(1,0)} &\le 0.003, \\
     S_{(1,-1)} &\le \frac{1}{2}\log 2 + 0.003,
@@ -82,223 +130,446 @@ For $n \ge 7$ and $b \ge 2$ (so $b^n \ge 128$), let $\varepsilon = \log(\lambda_
   \end{align*}
 \end{enumerate}
 \end{lemma}
-\begin{proof}
-By definition of $R$, we have
-\[
-  2b^n(b^n - a^n) \;\le\; R^2 \;<\; 2b^n(b^n - a^n) + 2\sqrt{2}\,b^n + 1,
-\]
-so $\lambda_- \le \lambda_+ < \lambda_- + 4\sqrt{2}\,b^n + 2$.
-Hence $0 \le \varepsilon = \log(\lambda_+/\lambda_-) \le \frac{4\sqrt{2}\,b^n + 2}{4b^{2n}} = \frac{\sqrt{2}}{b^n} + \frac{1}{2b^{2n}} \le \frac{\sqrt{2}}{128} + \frac{1}{32768} < 0.0111$.
-For (i), $\frac{1}{2}\log(\lambda_+ \lambda_-) = \log\lambda_- + \frac{1}{2}\varepsilon = 2\log(b^n) + 2\log 2 + \log(1 + \frac{1}{4b^{2n}}) + \frac{1}{2}\varepsilon \le 2\log(b^n) + 2\log 2 + 0.006$.
 
-For (ii), substitute each $\alpha$ into $\operatorname{fee}(\Xi) = \frac{1}{4}\log(\lambda_+\lambda_-) + \frac{1}{2}\log(\alpha\Xi^{-1}\alpha^T)$:
-\begin{itemize}[leftmargin=1.5em]
-  \item For $\alpha = (0,1)$ or $(1,0)$: $\alpha\Xi^{-1}\alpha^T = \frac{1}{2}(\lambda_+^{-1} + \lambda_-^{-1}) \le \lambda_-^{-1}$, giving $\operatorname{fee}(\Xi) \le \frac{1}{4}\log(\lambda_+/\lambda_-) = \frac{1}{4}\varepsilon < 0.003$.
-  \item For $\alpha = (1,-1) = \sqrt{2}\,u_-$: $\alpha\Xi^{-1}\alpha^T = 2\lambda_-^{-1}$, giving $\operatorname{fee}(\Xi) = \frac{1}{2}\log 2 + \frac{1}{4}\varepsilon < \frac{1}{2}\log 2 + 0.003$.
-  \item For $\alpha = (1,1) = \sqrt{2}\,u_+$: $\alpha\Xi^{-1}\alpha^T = 2\lambda_+^{-1}$, giving $\operatorname{fee}(\Xi) = \frac{1}{2}\log 2 - \frac{1}{4}\varepsilon \le \frac{1}{2}\log 2$. \qedhere
+\begin{proof}
+\emph{Game plan.} We bound the ceiling overshoot in $R^2$ to show $\lambda_+/\lambda_- = 1 + O(b^{-n})$, yielding $\varepsilon < 0.0111$ and~(i); then we evaluate $t \Xi^{-1} t^T$ in the eigenbasis $\{u_+, u_-\}$ for each target~$t$ to read off~(ii).
+
+Squaring $\sqrt{2b^n(b^n - a^n)} \le R < \sqrt{2b^n(b^n - a^n)} + 1$ and using $b^n - a^n < b^n$ in the cross term gives
+\begin{align*}
+  2b^n(b^n - a^n) &\le R^2 \\
+                  &< 2b^n(b^n - a^n) + 2\sqrt{2}\,b^n + 1,
+\end{align*}
+so $\lambda_- \le \lambda_+ < \lambda_- + 4\sqrt{2}\,b^n + 2$. Using $\log(1 + u) \le u$ ($u \ge 0$), $\lambda_- > 4b^{2n}$, and $b^n \ge 128$,
+\begin{align*}
+  0 \le \varepsilon = \log\frac{\lambda_+}{\lambda_-}
+  &< \frac{4\sqrt{2}\,b^n + 2}{4b^{2n}}
+   = \frac{\sqrt{2}}{b^n} + \frac{1}{2b^{2n}} \\
+  &\le \frac{\sqrt{2}}{128} + \frac{1}{32768} < 0.0111.
+\end{align*}
+For~(i), $\frac{1}{2}\log(\lambda_+ \lambda_-) = \log\lambda_- + \frac{1}{2}\varepsilon$ expands via $\lambda_- = 4b^{2n}\bigl(1 + \frac{1}{4b^{2n}}\bigr)$ to
+\[
+  j \le 2\log(b^n) + 2\log 2 + \frac{1}{4b^{2n}} + \frac{1}{2}\varepsilon
+    < 2\log(b^n) + 2\log 2 + 0.006.
+\]
+
+For~(ii), substitute each target~$t$ into~\eqref{eq:fee}, where
+\[
+  \operatorname{fee}(\Xi)
+  = \frac{1}{4}\log(\lambda_+ \lambda_-) + \frac{1}{2}\log\bigl(t\Xi^{-1}t^T\bigr):
+\]
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $t = (0,1)$ or $(1,0)$: $t\Xi^{-1}t^T = \frac{1}{2}(\lambda_+^{-1} + \lambda_-^{-1}) \le \lambda_-^{-1}$, giving $\operatorname{fee}(\Xi) \le \frac{1}{4}\varepsilon < 0.003$.
+  \item $t = (1,-1) = \sqrt{2}\,u_-$: $t\Xi^{-1}t^T = 2\lambda_-^{-1}$, giving $\operatorname{fee}(\Xi) = \frac{1}{2}\log 2 + \frac{1}{4}\varepsilon < \frac{1}{2}\log 2 + 0.003$.
+  \item $t = (1,1) = \sqrt{2}\,u_+$: $t\Xi^{-1}t^T = 2\lambda_+^{-1}$, giving $\operatorname{fee}(\Xi) = \frac{1}{2}\log 2 - \frac{1}{4}\varepsilon \le \frac{1}{2}\log 2$. \qedhere
 \end{itemize}
 \end{proof}
 
-\section{Exact $p$-Adic Jet Bounds at Every Place}\label{sec:jets}
+%------------------------------------------------------------------------------
+\section{Exact \texorpdfstring{$p$}{p}-Adic Jet Bounds at Every Place}\label{sec:jets}
+%------------------------------------------------------------------------------
 
-We first record three one-line consequences of Definition~\ref{def:jet} (the approximate derivation rules):
-\begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \emph{Integers:} From \eqref{eq:jet-add}--\eqref{eq:jet-mul}, $|D(0)|_p = 0$, $|D(1)|_p \le 1$, and by induction $|D(m)|_p \le 1$ for all $m \in \Z$. Writing $m = p^k u$ ($p \nmid u$) and expanding $D(p^k u)$ via \eqref{eq:jet-mul} gives $J(m; k, k-1)$.
-  \item \emph{Quotients:} If $|u|_p = p^{-r}$ with $|D(u)|_p \le p^{-d_1}$ and $|v|_p = p^{-s}$ with $|D(v)|_p \le p^{-d_2}$, then applying \eqref{eq:jet-mul} to $v \cdot (u/v) = u$ yields $|D(u/v)|_p \le p^{-\min(d_1 - s,\, r + d_2 - 2s,\, r - s)}$.
-  \item \emph{Square roots:} If $w^2 = r$ with $|r|_p = p^{-m}$ and $|D(r)|_p \le p^{-(m-1)}$, then \eqref{eq:jet-mul} gives $|2w D(w)|_p \le \max(|D(r)|_p, |w|_p^2) = p^{-(m-1)}$. Hence $|D(w)|_p \le p^{-(m/2 - 1 - v_p(2))}$.
-\end{enumerate}
+Now we assign a unimodular flag $F_v$ to every finite place $v \mid p$ of~$K$, verify that $F_v$ fits $x = (x_0, x_1)$ (Definition~\ref{def:flag}), and compute $(c_v, d_v)$ and $\delta_v = -\log\max(|x_0|_v, |x_1|_v)$. Notice that the fitting condition in Definition~\ref{def:flag} depends only on the matrix~$M$ and jet parameters $(c_v, d_v)$; we will optimize the active weights $w_v > 0$ in Section~3.4.
 
-Now we assign a flag $F_v$ to every finite place $v \mid p$ of $K$ and compute both $\delta_v$ and the fitted jet parameters $(c_v, d_v)$:
+Throughout this section we use Chapter~2's three jet rules—products and integers (Lemma~\ref{lem:jet-int}), quotients (Lemma~\ref{lem:jet-quot}), and square roots (Lemma~\ref{lem:jet-sqrt})—and write $e_2 = v_p(2) \in \{0, 1\}$ ($1$ at $p = 2$, $0$ at odd primes). Because $a, b, c$ are pairwise coprime and $2 \mid abc$, every rational prime~$p$ falls into \emph{exactly one} of four cases: $p \nmid 2abc$, $p \mid c$, $p \mid a$, or $p \mid b$. Table~\ref{tab:flags} previews the entire assignment; we prove each case in its own short lemma.
 
-\begin{proposition}[Flag assignment and common-factor sum]\label{prop:flags}
-At every finite place $v \mid p$ of $K$, the flag $F_v$ specified below fits $x = (x_0, x_1)$ (note that $a^n + b^n = c^n$ with coprime $a, b, c$ forces $2 \mid abc$, so the four cases partition all rational primes):
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
-  \item \textbf{Unselected primes ($p \nmid 2abc$):} Take the null flag $M = I_2$, $w_v = c_v = d_v = 0$. Here $\delta_v = 0$.
-  \item \textbf{Primes $p \mid c$:} Write $m_c = n v_p(c) \ge n$. Since $x_0 x_1 = -b^n c^n$ and $x_0 + x_1 = 2\alpha$ (with $v_p(2\alpha) = v_p(2)$), at each place $v \mid p$ one of $x_0, x_1$ has valuation $m_c - v_p(2)$ and the other has valuation $v_p(2)$. Choose $M = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ (slope $-x_0/x_1$) if $v(x_0) > v(x_1)$, and $M = I_2$ (slope $x_1/x_0$) otherwise. Then:
-  \begin{itemize}[leftmargin=1.5em]
-    \item If $p$ is odd: $\delta_v = 0$, and $F_v$ fits $x$ with $c_v = m_c \log p$, $d_v = (m_c - 1)\log p$.
-    \item If $p = 2$: $\delta_v = \log 2$, and $F_v$ fits $x$ with $c_v = (m_c - 2)\log 2$, $d_v = (m_c - 3)\log 2$.
-  \end{itemize}
-  \item \textbf{Primes $p \mid a$:} Write $m_a = n v_p(a) \ge n$. Choose $M = \bigl(\begin{smallmatrix} 1 & -1 \\ 0 & 1 \end{smallmatrix}\bigr)$, giving $\operatorname{cross} = x_1 + x_0 = 2\alpha$ and $\operatorname{pivot} = x_0 = \alpha - b^n$. Then $\delta_v = 0$, and $F_v$ fits $x$ with $c_v = \frac{m_a}{2}\log p$, $d_v = (\frac{m_a}{2} - 1)\log p$ (for both odd $p$ and $p = 2$).
-  \item \textbf{Primes $p \mid b$:} Write $m_b = n v_p(b) \ge n$. Choose $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$, giving $\operatorname{cross} = x_1 - x_0 = 2b^n$ and $\operatorname{pivot} = x_0 = \alpha - b^n$. Then $\delta_v = \frac{m_b}{2}\log p$, and $F_v$ fits $x$ with $c_v = \frac{m_b}{2}\log p$, $d_v = (\frac{m_b}{2} - 1)\log p$ (for both odd $p$ and $p = 2$).
-\end{enumerate}
-Summing $\delta_v$ over all finite places gives
-\begin{equation}\label{eq:delta-sum}
-  2\sum_v n_v \delta_v = \log(b^n) + \begin{cases} 2\log 2 & \text{if } 2 \mid c,\\ 0 & \text{otherwise.} \end{cases}
-\end{equation}
-\end{proposition}
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{lcccc}
+\hline
+Case & Target & $\delta_v / \log p$ & $c_v / \log p$ & $d_v / \log p$ \\
+\hline
+$p \nmid 2abc$ & $(1,0)$ & $0$ & $0$ & $0$ \\
+$p \mid c$ & $(0,1)$ or $(1,0)$ & $e_2$ & $m_c - 2e_2$ & $m_c - 1 - 2e_2$ \\
+$p \mid a$ & $(1,-1)$ & $0$ & $m_a / 2$ & $m_a / 2 - 1$ \\
+$p \mid b$ & $(1,1)$ & $m_b / 2$ & $m_b / 2$ & $m_b / 2 - 1$ \\
+\hline
+\end{tabular}
+\caption{Flag parameters at $v \mid p$, with $m_a = n v_p(a)$, $m_b = n v_p(b)$, $m_c = n v_p(c)$, and $e_2 = v_p(2) \in \{0, 1\}$.}\label{tab:flags}
+\end{table}
+
+\subsection{Case 1: Unselected primes (\texorpdfstring{$p \nmid 2abc$}{p not dividing 2abc})}
+
+At a prime dividing none of $2, a, b, c$, both coordinates of~$x$ are $p$-adic units, so the null flag fits~$x$ with zero effort.
+
+\begin{lemma}[Unselected primes]\label{lem:jet-unselected}
+Let $v \mid p$ with $p \nmid 2abc$. Then the null flag $M = I_2$ ($w_v = c_v = d_v = 0$) fits~$x$ at~$v$, and $\delta_v = 0$.
+\end{lemma}
 
 \begin{proof}
-To keep the arithmetic transparent, we write $e_2 = v_p(2)$ (so $e_2 = 0$ for every odd prime $p$, and $e_2 = 1$ at $p = 2$). We check the four cases using rules~(a)--(c) above.
+Since $p \nmid bc$, $x_0 x_1 = -b^n c^n$ gives $|x_0|_v |x_1|_v = 1$. As $x_0, x_1 \in \OO_K$ satisfy $|x_i|_v \le 1$, both are $p$-adic units: $|x_0|_v = |x_1|_v = 1$, so $x_0 \ne 0$ and $\delta_v = 0$. For $M = I_2$, $\operatorname{slope} = x_1 / x_0$. Because $p \nmid 2ab$, we have $|-a^n b^n|_p = 1$ and $v_p(2) = 0$; Lemma~\ref{lem:jet-int} and Lemma~\ref{lem:jet-sqrt} give $J(\iota_v(\alpha); 0, 0)$. By~\eqref{eq:jet-add} and $J(\pm b^n; 0, 0)$, both $x_0 = \alpha - b^n$ and $x_1 = \alpha + b^n$ satisfy $J(\cdot; 0, 0)$, so Lemma~\ref{lem:jet-quot} (unit denominator) yields $J(\iota_v(x_1/x_0); 0, 0)$.
+\end{proof}
 
-\paragraph{Case (1): Unselected primes ($p \nmid 2abc$).}
-Here $x_0 x_1 = -b^n c^n$ is a $p$-adic unit, so both $x_0$ and $x_1$ are units and $\delta_v = 0$. The slope $s = x_1/x_0$ satisfies the quadratic equation
-\[
-  s^2 - \beta s + 1 = 0,
-  \qquad
-  \beta = \frac{2(a^n - b^n)}{c^n} \in \Z_p,
-\]
-whose discriminant $\Delta = \beta^2 - 4 = -16a^n b^n / c^{2n}$ is also a $p$-adic unit. Applying any jet $D$ to $s^2 - \beta s + 1 = 0$ via~\eqref{eq:jet-add}--\eqref{eq:jet-mul} gives $|(2s - \beta) D(s)|_p \le 1$. Because $(2s - \beta)^2 = \Delta$ is a unit, $|D(s)|_p \le 1$, so $J(s; 0, 0)$ holds.
+\subsection{Case 2: Primes dividing \texorpdfstring{$c$}{c}}
 
-\paragraph{Case (2): Primes $p \mid c$ (the full exponent $m_c$).}
-Write $y = \alpha / b^n$. Since $b^n$ is a $p$-adic unit, the identity $x_0 x_1 = -b^n c^n$ becomes
-\[
-  (y - 1)(y + 1) = y^2 - 1 = -\frac{c^n}{b^n},
-\]
-which satisfies $J(y^2 - 1;\, m_c,\, m_c - 1)$ by rules~(a)--(b). The two factors $y - 1$ and $y + 1$ differ by $2$, so one of them is tiny while the other has the same size as $2$. Without loss of generality, suppose $y - 1$ is the smaller factor:
-\[
-  v_p(y - 1) = m_c - e_2,
-  \qquad
-  v_p(y + 1) = e_2.
-\]
-(In particular, $\max(|x_0|_v, |x_1|_v) = \max(|y-1|_v, |y+1|_v) = p^{-e_2}$, which gives $\delta_v = e_2 \log p$.)
+Primes $p \mid c$ are our richest harvest: they deliver the \emph{full} exponent $m_c = n v_p(c)$. Writing $y = \alpha / b^n$ turns $x_0 x_1 = -b^n c^n$ into $(y - 1)(y + 1) = -c^n/b^n$. Because the two factors differ by~$2$, one factor absorbs almost the entire valuation $m_c - e_2$ while the other sits at size $|2|_p = p^{-e_2}$.
 
-To bound the jet of $y - 1$, substitute $y + 1 = 2 + (y - 1)$ into $(y - 1)(y + 1) = y^2 - 1$ and apply the product rule~\eqref{eq:jet-mul}:
-\begin{align*}
-  \bigl(2 + 2(y - 1)\bigr)\,D(y - 1)
-  &= D(y^2 - 1) - (y - 1)\,D(2) \\
-  &\quad + O\bigl(p^{-(m_c - e_2)}\bigr).
-\end{align*}
-Since $m_c - e_2 \ge n - 1 \ge 4$, the coefficient $2 + 2(y - 1)$ has exact valuation $e_2$, while every term on the right has valuation at least $m_c - 1$ (remember $|D(2)|_p \le 1$). Dividing by $2 + 2(y - 1)$ lowers the valuation by $e_2$, yielding
-\[
-  J(y - 1;\; m_c - e_2,\; m_c - 1 - e_2)
-  \quad\text{and}\quad
-  J(y + 1;\; e_2,\; e_2 - 1).
-\]
-Finally, our slope is $\pm(y - 1)/(y + 1)$. Applying the quotient rule~(b) subtracts $e_2$ one more time, giving
+\begin{lemma}[Primes dividing $c$]\label{lem:jet-c}
+Let $v \mid p$ with $p \mid c$, and set $m_c = n v_p(c) \ge n$. Take $M = \bigl(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\bigr)$ if $|x_0|_v < |x_1|_v$, and $M = I_2$ otherwise. Then $\delta_v = e_2 \log p$, and $M$ fits~$x$ at~$v$ with
 \[
   c_v = (m_c - 2e_2)\log p,
   \qquad
   d_v = (m_c - 1 - 2e_2)\log p.
 \]
-For every odd prime $p \mid c$, $e_2 = 0$, so we keep the full $m_c$ and $m_c - 1$.
+\end{lemma}
 
-\paragraph{Case (3): Primes $p \mid a$ (half exponent, with $p = 2$ cancellation).}
-Here $y = \alpha / b^n$ satisfies $y^2 = -a^n / b^n$, which has valuation $m_a$ and jet bound $m_a - 1$. Taking a square root via rule~(c) halves the valuation and costs at most $1 + e_2$ in the jet:
+\begin{proof}
+\emph{Game plan.} Rescaling by the $p$-adic unit~$b^n$ writes $(y - 1)(y + 1) = -c^n/b^n$. Using $(y + 1) - (y - 1) = 2$, we split the valuation~$m_c$ into $m_c - e_2$ and $e_2$, differentiate $u(2 + u) = y^2 - 1$ for the small factor $u = y - 1$ via~\eqref{eq:jet-add}--\eqref{eq:jet-mul}, and apply Lemma~\ref{lem:jet-quot}.
+
+Suppress $\iota_v$ and set $y = \alpha/b^n$ and $z = y^2 - 1 = -c^n/b^n$. Since $p \mid c$ implies $p \nmid ab$, both $a^n$ and $b^n$ are $p$-adic units; hence $|y|_p = 1$, $|y \pm 1|_p \le 1$, $|z|_p = p^{-m_c}$, and $J(z; m_c, m_c - 1)$ holds by Lemmas~\ref{lem:jet-int} and~\ref{lem:jet-quot}.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $p$ is odd ($e_2 = 0$), then $|(y + 1) - (y - 1)|_p = |2|_p = 1$, so one factor is a unit (valuation~$0$) and the other has valuation~$m_c$.
+  \item If $p = 2$ ($e_2 = 1$), then $|y - 1|_2 |y + 1|_2 = 2^{-m_c} \le 2^{-7}$, so the smaller factor has size $< 2^{-1} = |2|_2$. Writing the larger factor as $\text{(smaller)} \pm 2$, the ultrametric equality rule forces valuation~$1 = e_2$ for the larger factor and $m_c - 1$ for the smaller.
+\end{itemize}
+Because $x_0 = b^n(y - 1)$ and $x_1 = b^n(y + 1)$, the larger coordinate has size $p^{-e_2}$, giving $\delta_v = e_2 \log p$.
+
+Without loss of generality suppose $|x_0|_v < |x_1|_v$ (otherwise replace $y$ by $-y$ and swap $x_0, x_1$). Then $\operatorname{slope} = -x_0/x_1 = -u/(2 + u)$, where $u = y - 1$ has $|u|_p = p^{-(m_c - e_2)}$, $|2 + u|_p = p^{-e_2}$, and $u(2 + u) = z$. For any $p$-adic jet~$D$, \eqref{eq:jet-mul} gives
 \[
-  v_p(y) = \frac{m_a}{2},
-  \qquad
-  v_p\bigl(D(y)\bigr) \ge \frac{m_a}{2} - 1 - e_2.
+  \bigl|D(z) - u\,D(2 + u) - (2 + u)\,D(u)\bigr|_p \;\le\; p^{-m_c},
 \]
-Now look at the numerator $2y$ of our slope $\frac{2y}{y - 1}$. By the product rule~\eqref{eq:jet-mul},
+while multiplying~\eqref{eq:jet-add} for $2 + u$ by $|u|_p = p^{-(m_c - e_2)}$ gives
 \begin{align*}
-  |D(2y)|_p
-  &\le \max\bigl(|2|_p |D(y)|_p,\; |y|_p |D(2)|_p,\; |2|_p |y|_p\bigr) \\
-  &\le \max\bigl(p^{-(m_a/2 - 1)},\; p^{-m_a/2},\; p^{-(m_a/2 + e_2)}\bigr) \\
-  &= p^{-(m_a/2 - 1)}.
+  \bigl|u\,D(2 + u) - u\,D(2) - u\,D(u)\bigr|_p
+  &\le p^{-(m_c - e_2)} \cdot p^{-e_2} \\
+  &= p^{-m_c}.
 \end{align*}
-Notice what just happened: multiplying by $2$ added $e_2$ back to $|2|_p |D(y)|_p$, \emph{completely cancelling} the $2$-adic square-root loss!
+Combining these via the ultrametric inequality yields
+\[
+  \bigl|D(z) - u\,D(2) - (2 + 2u)\,D(u)\bigr|_p \;\le\; p^{-m_c}.
+\]
+Since $|D(z)|_p \le p^{-(m_c - 1)}$ and $|u\,D(2)|_p \le p^{-(m_c - e_2)} \le p^{-(m_c - 1)}$, isolating $(2 + 2u)\,D(u)$ gives $|(2 + 2u)\,D(u)|_p \le p^{-(m_c - 1)}$. Because $|u|_p < 1$, we have $|2 + 2u|_p = |2|_p = p^{-e_2}$, so dividing gives $J(u;\; m_c - e_2,\; m_c - 1 - e_2)$—and hence $J(-u;\; m_c - e_2,\; m_c - 1 - e_2)$ by Lemma~\ref{lem:jet-int}(a) with~$-1$.
 
-Meanwhile, since $v_p(y) = m_a/2 > 0$, the denominator $y - 1$ is a $p$-adic unit with $|D(y - 1)|_p \le 1$. Applying the quotient rule~(b) to $\operatorname{slope} = 2y/(y - 1)$ immediately gives
+For the denominator $2 + u$, rule~\eqref{eq:jet-add} gives $|D(2 + u)|_p \le 1$ (since $m_c - 1 - e_2 \ge 5 > 0$). Applying Lemma~\ref{lem:jet-quot} with $c_1 = m_c - e_2$, $d_1 = m_c - 1 - e_2$, $e = e_2$, and $d_2 = 0 \le e_2$ yields
 \begin{align*}
-  |\operatorname{slope}|_p &= p^{-(m_a/2 + e_2)} \le p^{-m_a/2}, \\
-  |D(\operatorname{slope})|_p &\le p^{-(m_a/2 - 1)}.
+  c_v/\log p &= m_c - 2e_2, \\
+  d_v/\log p &= \min(m_c - 1 - 2e_2,\; m_c - 3e_2) \\
+             &= m_c - 1 - 2e_2,
 \end{align*}
-Because $x_0 = \alpha - b^n \equiv -b^n$ is a unit, $\delta_v = 0$.
+since $e_2 \in \{0, 1\}$ implies $3e_2 \le 1 + 2e_2$.
+\end{proof}
 
-\paragraph{Case (4): Primes $p \mid b$ (mirror of Case~(3)).}
-Write $w = b^n/\alpha = y^{-1}$. Then $w^2 = -b^n/a^n$ and $\operatorname{slope} = \frac{2b^n}{\alpha - b^n} = \frac{2w}{1 - w}$, which is identical to Case~(3) with $w$ in place of $y$. Because $v_p(\alpha) = m_b/2 < m_b = v_p(b^n)$, both $x_0$ and $x_1$ have valuation $m_b/2$, giving $\delta_v = \frac{m_b}{2}\log p$.
+\subsection{Cases 3 and 4: Primes dividing \texorpdfstring{$a$}{a} or \texorpdfstring{$b$}{b}, and the \texorpdfstring{$p = 2$}{p = 2} miracle}
 
-Summing $n_v \delta_v$ over all finite places $v$ (using $\sum_{v \mid p} n_v = 1$) yields~\eqref{eq:delta-sum}.
+When $p \mid a$, our second identity $x_1 + x_0 = 2\alpha$ is small. Aiming at $(1, -1)$ via $M = \bigl(\begin{smallmatrix} 1 & -1 \\ 0 & 1 \end{smallmatrix}\bigr)$ gives $\operatorname{cross} = 2\alpha$, $\operatorname{pivot} = x_0$, and $\operatorname{slope} = 2y / (y - 1)$ with $y = \alpha / b^n$. Watch the $p = 2$ miracle: taking the square root $y = \sqrt{-a^n / b^n}$ incurs the $2$-adic tax $e_2 = v_p(2)$ in Lemma~\ref{lem:jet-sqrt}, and multiplying by~$2$ in the numerator $2y$ pays back $+e_2$ identically!
+
+\begin{lemma}[Primes dividing $a$]\label{lem:jet-a}
+Let $v \mid p$ with $p \mid a$, and set $m_a = n v_p(a) \ge n$. Then $\delta_v = 0$, and $M = \bigl(\begin{smallmatrix} 1 & -1 \\ 0 & 1 \end{smallmatrix}\bigr)$ fits~$x$ at~$v$ with
+\[
+  c_v = \frac{m_a}{2}\log p,
+  \qquad
+  d_v = \left(\frac{m_a}{2} - 1\right)\log p,
+\]
+for both odd~$p$ and $p = 2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Apply Lemma~\ref{lem:jet-sqrt} to $y^2 = -a^n/b^n$, multiply by~$2$ via Lemma~\ref{lem:jet-int}(a) to cancel the $e_2$ loss, and divide by the $p$-adic unit $y - 1$ via Lemma~\ref{lem:jet-quot}.
+
+Suppress $\iota_v$ and set $y = \alpha/b^n$. Since $b^n$ is a $p$-adic unit, $y^2 = -a^n/b^n$ has $|y^2|_p = p^{-m_a}$ and $J(y^2; m_a, m_a - 1)$. Lemma~\ref{lem:jet-sqrt} gives $|y|_p = p^{-m_a/2}$ and $J\bigl(y;\; m_a/2,\; m_a/2 - 1 - e_2\bigr)$. Since $|\alpha|_v = |b^n y|_p < 1 = |b^n|_p$, the ultrametric equality rule gives $|x_0|_v = |x_1|_v = 1$, so $x_0 \ne 0$ and $\delta_v = 0$.
+
+By Lemma~\ref{lem:jet-int}(b), $2$ satisfies $J(2; e_2, 0)$. Applying the product rule Lemma~\ref{lem:jet-int}(a) to $2 \cdot y$ gives
+\begin{align*}
+  |2y|_p &= p^{-(m_a/2 + e_2)} \le p^{-m_a/2}, \\
+  |D(2y)|_p &\le p^{-\min(e_2 + m_a/2 - 1 - e_2,\; m_a/2)} \\
+            &= p^{-(m_a/2 - 1)},
+\end{align*}
+cancelling $e_2$ completely! For the denominator $y - 1$, $|y|_p < 1$ gives $|y - 1|_p = 1$, and $m_a \ge 7$ implies $m_a/2 - 1 - e_2 \ge 3/2 > 0$, so $|D(y)|_p < 1$ and~\eqref{eq:jet-add} yields $J(y - 1; 0, 0)$. Dividing by the unit $y - 1$ via Lemma~\ref{lem:jet-quot} preserves $J\bigl(2y/(y - 1);\; m_a/2,\; m_a/2 - 1\bigr)$.
+\end{proof}
+
+When $p \mid b$, the third identity $x_1 - x_0 = 2b^n$ takes over. Aiming at $(1, 1)$ via $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ mirrors Lemma~\ref{lem:jet-a} word for word—with the added windfall that $x_0 = \alpha - b^n$ and $x_1 = \alpha + b^n$ share the common factor $p^{m_b/2}$!
+
+\begin{lemma}[Primes dividing $b$]\label{lem:jet-b}
+Let $v \mid p$ with $p \mid b$, and set $m_b = n v_p(b) \ge n$. Then $\delta_v = \frac{m_b}{2}\log p$, and $M = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ fits~$x$ at~$v$ with
+\[
+  c_v = \frac{m_b}{2}\log p,
+  \qquad
+  d_v = \left(\frac{m_b}{2} - 1\right)\log p,
+\]
+for both odd~$p$ and $p = 2$.
+\end{lemma}
+
+\begin{proof}
+Since $a^n$ is a $p$-adic unit, $|\alpha|_v = |-a^n b^n|_v^{1/2} = p^{-m_b/2} > p^{-m_b} = |b^n|_v$. By the ultrametric equality rule, $|x_0|_v = |x_1|_v = p^{-m_b/2}$, giving $x_0 \ne 0$ and $\delta_v = \frac{m_b}{2}\log p$. Setting $\tilde y = b^n/\alpha = y^{-1}$, we have $\tilde y^2 = -b^n/a^n$ and $\operatorname{slope} = 2b^n/(\alpha - b^n) = 2\tilde y/(1 - \tilde y)$, which is identical to Lemma~\ref{lem:jet-a} with $a \leftrightarrow b$ and $\tilde y$ in place of~$y$—including the exact $p = 2$ cancellation!
+\end{proof}
+
+\paragraph{All four cases live on Anchor~2.}
+Test Lemmas~\ref{lem:jet-unselected}--\ref{lem:jet-b} on Anchor~2 ($a = 2, b = 3, n = 3$, $2^3 + 3^3 = 35 = 5 \cdot 7$, $N_{K/\Q}(x_0) = 945 = 3^3 \cdot 5 \cdot 7$):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $p = 11$ (unselected): $11 \nmid 945$, so $|x_0|_v = |x_1|_v = 1$, $\delta_v = 0$, null flag fits.
+  \item $p = 5, 7 \mid 35$: $m_c = 1$, $e_2 = 0$, giving $\delta_v = 0$, $c_v = \log 5$, $d_v = 0$ at $p = 5$ (matching Chapter~2 verbatim—and showing why $35$ gives zero harvest while a $7$-th power lifts $d_v$ to $6\log p$).
+  \item $p = 2 \mid a$ ($m_a = 3$, wild prime!): $y = \sqrt{-8/27}$ has $|D(y)|_2 \le 2^{1/2}$, yet multiplying by~$2$ restores $+1$ to give $J(2y; 5/2, 1/2)$; Lemma~\ref{lem:jet-quot} with $|D(y - 1)|_2 \le 2^{1/2}$ then gives second-layer exponent $\min(1/2,\, 2) = 1/2$, confirming $J(\operatorname{slope}; 3/2, 1/2)$ and $\delta_v = 0$.
+  \item $p = 3 \mid b$ ($m_b = 3$): Chapter~2 found $|x_0|_{v_3} = |x_1|_{v_3} = 3^{-3/2}$, matching $\delta_{v_3} = \frac{3}{2}\log 3$, $c_{v_3} = \frac{3}{2}\log 3$, $d_{v_3} = \frac{1}{2}\log 3$.
+\end{itemize}
+
+Assembling Lemmas~\ref{lem:jet-unselected}--\ref{lem:jet-b} gives our complete local package.
+
+\begin{proposition}[Flag assignment and common-factor sum]\label{prop:flags}
+At every finite place $v \mid p$ of~$K$, the flag $F_v$ of Table~\ref{tab:flags} (Lemmas~\ref{lem:jet-unselected}--\ref{lem:jet-b}) fits $x = (x_0, x_1)$ and is null outside $p \mid abc$. Summing $\delta_v$ over all finite places gives
+\begin{equation}\label{eq:delta-sum}
+  2\sum_v n_v \delta_v
+  = \log(b^n) +
+    \begin{cases}
+      2\log 2 & \text{if } 2 \mid c, \\
+      0 & \text{otherwise.}
+    \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $a, b, c$ are pairwise coprime and $2 \mid abc$, the four disjoint cases of Lemmas~\ref{lem:jet-unselected}--\ref{lem:jet-b} partition all rational primes, so $F_v$ fits~$x$ everywhere and is null for $p \nmid abc$. Using $\sum_{v \mid p} n_v = 1$ from Chapter~2, the only nonzero $\delta_v$ come from $p \mid b$ ($\delta_v = \frac{1}{2}n v_p(b)\log p$) and, when $2 \mid c$, from $p = 2$ ($\delta_v = \log 2$). Summing $2n_v \delta_v$ over all $v$ yields~\eqref{eq:delta-sum}.
 \end{proof}
 
 \begin{eyeon}[Two small miracles in the algebra]
-Watch for two unexpected gifts in the next page:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \emph{Wild ramification at $p = 2$ pays for itself:} when $2 \mid a$ or $2 \mid b$, the factor of $2$ in the numerator of our slope cancels the usual $2$-adic derivative loss completely; when $2 \mid c$, the common-factor bonus $2\delta_2 = +2\log 2$ more than pays for the $2$-adic loss!
-  \item \emph{At band ratio $q = 3$, the score denominator $q - 1 = 2$ disappears} and the $n = 7$ radical simplifies to an exact rational: $\sqrt{3 \cdot \frac{6}{7}\cdot\frac{8}{7}} = \frac{12}{7}$.
+Watch for two unexpected gifts as we finish the proof:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{Wild ramification at $p = 2$ pays for itself:} when $2 \mid a$ or $2 \mid b$, the numerator's factor of~$2$ cancels the $2$-adic square-root loss identically; when $2 \mid c$, the $+2\log 2$ refund in~\eqref{eq:delta-sum} more than pays for the $2$-adic loss in $(c_2, d_2)$.
+  \item \emph{At $q = 3$, the score algebra snaps shut:} dividing by $\operatorname{width}([1, 3)) = 2/3$ eliminates the denominator~$2$, and at $n = 7$ the $p \mid c$ radical becomes an exact rational: $\sqrt{3 \cdot \frac{6}{7}\cdot\frac{8}{7}} = \frac{12}{7}$.
 \end{enumerate}
 \end{eyeon}
 
-\section{The Frequency-Band Calculation at $q = 3$}
+%------------------------------------------------------------------------------
+\section{The Frequency-Band Score at \texorpdfstring{$q = 3$}{q = 3} and Balance}
+%------------------------------------------------------------------------------
 
-We choose the single fixed integer band $I = [1, 3)$, so $q = 3$, $\operatorname{width}(I) = \frac{2}{3}$, and $\operatorname{len}(I) = \log 3$. The miracle of $q = 3$ is that the local gain integral evaluates in closed form with denominator $q - 1 = 2$ cancelling the factor of $2$:
+We fix the single integer frequency band $I = [1, 3)$, with ratio $q = 3$, $\operatorname{len}(I) = \log 3$, and $\operatorname{width}(I) = 1 - \frac{1}{3} = \frac{2}{3}$. Recall from Chapter~2 that for $c \ge d > 0$ and $w > 0$, the integrand $g(u) = \min(w,\, 2c/u - w,\, d/u)$ has three pieces separated by $u_1 = d/w$ and $u_2 = (2c - d)/w$. Choosing $w$ so that $u_1 u_2 = 3e^S$ kills the logarithmic term identically, and dividing by $\operatorname{width}(I) = \frac{2}{3}$ turns $2w - \frac{2}{3}c$ into $3w - c$:
+
+\begin{center}
+\setlength{\unitlength}{0.90pt}
+\begin{picture}(262,110)(-14,-14)
+  \linethickness{0.7pt}
+  \put(0,16){\vector(1,0){236}}
+  \put(0,0){\vector(0,1){92}}
+  \put(240,16){\makebox(0,0)[l]{\footnotesize $u$}}
+  \put(0,96){\makebox(0,0)[b]{\footnotesize $g(u)$}}
+  \put(44,13){\line(0,1){6}}
+  \put(44,4){\makebox(0,0){\footnotesize $1$}}
+  \put(196,13){\line(0,1){6}}
+  \put(196,4){\makebox(0,0){\footnotesize $3$}}
+  \put(92,13){\line(0,1){6}}
+  \put(92,4){\makebox(0,0){\footnotesize $u_1$}}
+  \put(132,13){\line(0,1){6}}
+  \put(132,4){\makebox(0,0){\footnotesize $u_2$}}
+  \multiput(44,20)(0,6){10}{\line(0,1){3}}
+  \multiput(92,20)(0,6){10}{\line(0,1){3}}
+  \multiput(132,20)(0,6){7}{\line(0,1){3}}
+  \multiput(196,20)(0,6){4}{\line(0,1){3}}
+  \put(-3,76){\line(1,0){3}}
+  \put(-6,76){\makebox(0,0)[r]{\footnotesize $w$}}
+  \linethickness{1.4pt}
+  \put(44,76){\line(1,0){48}}
+  \qbezier(92,76)(111,67)(132,61)
+  \qbezier(132,61)(164,45)(196,35)
+  \put(68,85){\makebox(0,0){\footnotesize $w$}}
+  \put(112,77){\makebox(0,0){\footnotesize $d/u$}}
+  \put(175,61){\makebox(0,0)[l]{\footnotesize $\frac{2c}{u}-w$}}
+  \put(173,58){\vector(-1,-1){12}}
+  \put(120,-10){\makebox(0,0){\footnotesize Band $I = [1, 3)$ with $1 \le u_1 \le u_2 \le 3$}}
+\end{picture}
+\end{center}
 
 \begin{lemma}[Closed-form local score at $q = 3$]\label{lem:score3}
-Let $F$ be a flag with parameters $c \ge d > 0$ and fee bound $S \ge 0$. Set
+Let $F$ be a flag with $c \ge d > 0$ and fee bound $S \ge 0$. Set
 \[
   w = e^{-S/2}\sqrt{\frac{d(2c - d)}{3}}.
 \]
 If $1 \le d/w$ and $(2c - d)/w \le 3$, then
 \begin{equation}\label{eq:score3}
-  \frac{\psi_F([1,3)) - w S}{2/3} \;=\; e^{-S/2}\sqrt{3d(2c - d)} - c.
+  \frac{\psi_F([1, 3)) - w S}{2/3}
+  \;=\;
+  e^{-S/2}\sqrt{3d(2c - d)} - c.
 \end{equation}
 \end{lemma}
+
 \begin{proof}
-Set $u_1 = d/w$ and $u_2 = (2c-d)/w$, so $1 \le u_1 \le u_2 \le 3$. On $[1, u_1]$, $\min(w, 2c/u - w, d/u) = w$; on $[u_1, u_2]$, it equals $d/u$; on $[u_2, 3)$, it equals $2c/u - w$. Integrating against $du/u$ gives
+\emph{Game plan.} Split $\psi_F([1, 3))$ at $u_1 = d/w$ and $u_2 = (2c - d)/w$, integrate each piece against $du/u$, and use $u_1 u_2 = 3e^S$ to cancel every logarithm identically.
+
+Because $0 < d \le c$, we have $1 \le u_1 \le u_2 \le 3$. Integrating each active piece of $g(u) = \min(w,\, d/u,\, 2c/u - w)$ gives:
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{ccc}
+\hline
+Subinterval & Integrand $g(u)$ & $\int g(u)\,du/u$ \\
+\hline
+$[1, u_1]$ & $w$ & $w\log u_1$ \\
+$[u_1, u_2]$ & $d/u$ & $d\bigl(u_1^{-1} - u_2^{-1}\bigr)$ \\
+$[u_2, 3)$ & $2c/u - w$ & $2c\bigl(u_2^{-1} - \tfrac{1}{3}\bigr) - w\log(3/u_2)$ \\
+\hline
+\end{tabular}
+\end{center}
+Summing the three pieces and subtracting $wS$ gives
 \begin{align*}
-  \psi_F([1,3)) - wS
-  &= w\log u_1 + d\left(\frac{1}{u_1} - \frac{1}{u_2}\right) \\
-  &\quad + 2c\left(\frac{1}{u_2} - \frac{1}{3}\right) - w\log\frac{3}{u_2} - wS \\
-  &= w\log\frac{e^{-S} d(2c - d)}{3w^2} + 2w - \frac{2c}{3}.
+  \psi_F([1, 3)) - wS
+  &= w\bigl(\log u_1 + \log u_2 - \log 3 - S\bigr) \\
+  &\quad + \frac{d}{u_1} + \frac{2c - d}{u_2} - \frac{2c}{3}.
 \end{align*}
-By our choice of $w$, the argument of the logarithm equals $1$, so the log term vanishes! Dividing $2w - \frac{2c}{3}$ by $\operatorname{width}(I) = \frac{2}{3}$ gives $3w - c = e^{-S/2}\sqrt{3d(2c-d)} - c$.
+Here $d/u_1 = w$ and $(2c - d)/u_2 = w$, while $w^2 = e^{-S}d(2c - d)/3$ implies $u_1 u_2 = 3e^S$, making the log bracket vanish identically! Dividing $2w - \frac{2}{3}c$ by $\operatorname{width}([1, 3)) = \frac{2}{3}$ gives $3w - c = e^{-S/2}\sqrt{3d(2c - d)} - c$.
 \end{proof}
 
-\paragraph{Setting the weights and verifying balance.}
-At each active place $v \mid p$ in Proposition~\ref{prop:flags}, set
+\paragraph{Why $n = 3$ misses and $n = 7$ hits.}
+On Anchor~2 ($n = 3$), at $p = 3 \mid b$ ($d/c = 1/3$, $S \approx 0.336$), the formula puts $u_1 \approx 0.92 < 1$ and $u_2 \approx 4.58 > 3$, spilling outside $[1, 3)$ (and $p = 5, 7 \mid 35$ have $d = 0$). By contrast, at a $7$-th power prime $p \mid c$ ($d/c = 6/7$, $S = 0.003$), $u_1 \approx 1.50$ and $u_2 \approx 2.00$ sit squarely inside $[1, 3)$, harvesting $> 0.7117\,c$.
+
+\subsection{Weights, interior check, and balance}
+
+At each active place $v \mid p$ ($p \mid abc$), define
 \[
-  w_v = e^{-S_v^*/2}\sqrt{\frac{d_v(2c_v - d_v)}{3}},
+  w_v = e^{-S_v^*/2}\sqrt{\frac{d_v(2c_v - d_v)}{3}}
 \]
-where $S_v^*$ denotes the upper bound on $S_v$ from Lemma~\ref{lem:metric}(ii): $S_c^* = 0.003$ for $p \mid c$, $S_a^* = \frac{1}{2}\log 2 + 0.003$ for $p \mid a$, and $S_b^* = \frac{1}{2}\log 2$ for $p \mid b$. Since $w_v \ge 0$ and $S_v \le S_v^*$, we have $\psi_{F_v}(I) - w_v S_v \ge \psi_{F_v}(I) - w_v S_v^*$.
+using the fee upper bounds from Lemma~\ref{lem:metric}(ii): $S_c^* = 0.003$ ($p \mid c$), $S_a^* = \frac{1}{2}\log 2 + 0.003$ ($p \mid a$), and $S_b^* = \frac{1}{2}\log 2$ ($p \mid b$). Since $w_v > 0$ and $S_v \le S_v^*$, we have $\psi_{F_v}(I) - w_v S_v \ge \psi_{F_v}(I) - w_v S_v^*$.
 
-Let us check both the interior condition of Lemma~\ref{lem:score3} and the balance condition~\eqref{eq:balance}:
-\begin{itemize}[leftmargin=1.5em]
-  \item \emph{Interior condition:} Since $d_v/c_v$ is at least $(n-3)/(n-2) \ge 4/5$ (at $2 \mid c$), $(n-1)/n \ge 6/7$ (at odd $p \mid c$), and $(n-2)/n \ge 5/7$ (at $p \mid a, b$), the worst ratio $(2c_v - d_v)/w_v = e^{S_v^*/2}\sqrt{3(2 - d_v/c_v)/(d_v/c_v)}$ occurs at $p \mid a$ with $n = 7$, where $e^{S_a^*/2}\sqrt{3 \cdot (9/7)/(5/7)} = 2^{1/4} e^{0.0015}\sqrt{27/5} \approx 2.77 < 3$, and $d_v/w_v \ge \sqrt{3(5/7)/(9/7)} \approx 1.29 > 1$. Thus Lemma~\ref{lem:score3} applies at \emph{every} active place!
-  \item \emph{Balance condition~\eqref{eq:balance}:} Only four rational lines are hit by any active flag: $(0,1)$ and $(1,0)$ (at $p \mid c$), $(1,-1)$ (at $p \mid a$), and $(1,1)$ (at $p \mid b$). Every prime $p \mid c$ splits in $K$: for odd $p \mid c$, $-a^n b^n \equiv b^{2n} \pmod{p^n}$ is a nonzero square modulo $p$; for $2 \mid c$, $a$ and $b$ are odd and $2^7 \mid c^n$, so $-a^n b^n \equiv b^{2n} \equiv 1 \pmod 8$, which is a square in $\Q_2$ by Hensel's lemma. Complex conjugation $\tau$ swaps the two places above each $p \mid c$ and exchanges $x_0 \leftrightarrow -x_1$, so the total weight on $(0,1)$ equals the total weight on $(1,0)$, each being $W_0 = \frac{1}{2}W_c$.
+\begin{lemma}[Interior condition and weight ratios]\label{lem:interior}
+For $n \ge 7$, every active place $v \mid p$ satisfies $1 \le d_v/w_v$ and $(2c_v - d_v)/w_v \le 3$, so Lemma~\ref{lem:score3} applies with $S = S_v^*$. Moreover, $w_v/c_v \in [0.564, 0.577]$ for $p \mid c$ and $w_v/c_v \in [0.464, 0.486]$ for $p \mid ab$.
+\end{lemma}
 
-  Direct evaluation of $w_v/c_v = e^{-S_v^*/2}\sqrt{(d_v/c_v)(2 - d_v/c_v)/3}$ gives $w_v/c_v \in [0.464, 0.486]$ at $p \mid ab$ and $w_v/c_v \in [0.564, 0.577]$ at $p \mid c$. By Lemma~\ref{lem:height-lock}, $b \ge 8$ and $c \ge 9$, so $\log(b^n) \ge 7\log 8 > 14.55$, $\log(c^n) \ge 7\log 9 > 15.38$, and $\log(a^n) > \frac{6}{7}(14.55) + \log 7 > 14.41$. Thus $W_a, W_b \le \frac{1}{2}(0.486)\log(b^n) = 0.243\log(b^n)$ and $W_a, W_b \ge \frac{1}{2}(0.464)(14.41) > 3.34$, while $W_0 \ge \frac{1}{2}(0.564)(\log(c^n) - 2\log 2) > 0.256\log(c^n) > 0.256\log(b^n)$. Checking all four target lines, the worst-case signed sum in~\eqref{eq:balance} is at least
-  \begin{align*}
-    \min\left(\frac{W_a + W_b}{2},\; W_0 - \frac{\max(W_a, W_b)}{2}\right)
-    &\ge \min(3.34,\, 1.98) \\
-    &> \frac{2}{3} = \operatorname{width}(I),
-  \end{align*}
-  so~\eqref{eq:balance} holds with wide margin.
-\end{itemize}
+\begin{proof}
+\emph{Game plan.} Express both breakpoint ratios and $w_v/c_v$ purely in terms of $t = d_v/c_v$ and the fee bound $S_v^*$. Since $t \ge 5/7$ across every active case for $n \ge 7$, monotone evaluation at the worst-case endpoints proves every bound at once.
 
-\section{The One-Line Contradiction}
-
-We now assemble Theorem~\ref{thm:spectral} divided by $\operatorname{width}(I) = \frac{2}{3}$. Since $\operatorname{score}_3(S; c, d)$ is homogeneous of degree $1$ in $(c, d)$ and increasing in $d$, we obtain uniform per-unit lower bounds valid for \emph{every} $n \ge 7$:
-\begin{itemize}[leftmargin=1.5em]
-  \item At odd $p \mid c$ ($d/c \ge 6/7$): noticing the exact square $\sqrt{3 \cdot \frac{6}{7}\cdot\frac{8}{7}} = \sqrt{\frac{144}{49}} = \frac{12}{7}$,
-  \[
-    r_c = e^{-0.0015}\cdot\frac{12}{7} - 1 \;>\; 0.7117.
-  \]
-  \item At $p \mid b$ ($d/c \ge 5/7$):
-  \[
-    r_b = 2^{-1/4}\sqrt{3\cdot\frac{5}{7}\cdot\frac{9}{7}} - 1 = 2^{-1/4}\frac{3\sqrt{15}}{7} - 1 \;>\; 0.3951.
-  \]
-  \item At $p \mid a$ ($d/c \ge 5/7$):
-  \[
-    r_a = e^{-0.0015}\cdot 2^{-1/4}\frac{3\sqrt{15}}{7} - 1 \;>\; 0.3930.
-  \]
-  \item At $p = 2$ when $2 \mid c$ ($m_c \ge 7$): using $c_2 = (m_c - 2)\log 2$, $d_2 = (m_c - 3)\log 2$, the deficit $f(m) = m r_c - \operatorname{score}_3(0.003; m - 2, m - 3)$ is strictly decreasing for $m \ge 7$ (since $f'(m) < r_c - (e^{-0.0015}\sqrt{3} - 1) < -0.017 < 0$), so its maximum occurs at $m = 7$, where $f(7) < 1.51$. This is \emph{more than offset} by the $+2\log 2$ bonus from $2\delta_2$ in~\eqref{eq:delta-sum} (net gain $\ge (2 - 1.51)\log 2 > 0.33 > 0$).
-\end{itemize}
-
-Therefore, substituting Lemma~\ref{lem:metric}(i) and~\eqref{eq:delta-sum} into~\eqref{eq:spectral} (and dropping the nonnegative net bonus if $2 \mid c$), we obtain
+Set $t = d_v / c_v \in (0, 1)$, so
+\[
+  \frac{d_v}{w_v} = e^{S_v^*/2}\sqrt{\frac{3t}{2 - t}},
+  \qquad
+  \frac{2c_v - d_v}{w_v} = e^{S_v^*/2}\sqrt{\frac{3(2 - t)}{t}},
+\]
+and $w_v/c_v = e^{-S_v^*/2}\sqrt{t(2 - t)/3}$. For $n \ge 7$, $t$ is at least $6/7$ (odd $p \mid c$), $4/5$ ($2 \mid c$), and $5/7$ ($p \mid ab$). Since $t \ge 5/7$ everywhere and $S_v^* \ge 0$,
+\[
+  \frac{d_v}{w_v} \;\ge\; \sqrt{\frac{3 \cdot (5/7)}{9/7}} = \sqrt{\frac{5}{3}} \approx 1.291 > 1.
+\]
+The largest upper ratio occurs at $p \mid a$ ($t = 5/7$, $S_a^* = \frac{1}{2}\log 2 + 0.003$):
 \begin{align*}
-  r_c \log(c^n) &+ \frac{r_b}{2}\log(b^n) + \frac{r_a}{2}\log(a^n) \\
+  \frac{2c_v - d_v}{w_v}
+  &\le 2^{1/4} e^{0.0015}\sqrt{\frac{3 \cdot (9/7)}{5/7}} \\
+  &= 2^{1/4} e^{0.0015}\sqrt{\frac{27}{5}} \approx 2.768 < 3.
+\end{align*}
+Thus Lemma~\ref{lem:score3} applies everywhere. Evaluating $w_v/c_v$ at its minimum~$t$ and supremum $t = 1$ gives:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $p \mid c$ ($t \in [4/5, 1)$): $0.564 < e^{-0.0015}\sqrt{\frac{8}{25}} \le w_v/c_v < e^{-0.0015}\frac{1}{\sqrt{3}} < 0.577$;
+  \item $p \mid ab$ ($t \in [5/7, 1)$): $0.464 < 2^{-1/4}e^{-0.0015}\sqrt{\frac{15}{49}} \le w_v/c_v < 2^{-1/4}\frac{1}{\sqrt{3}} < 0.486$. \qedhere
+\end{itemize}
+\end{proof}
+
+Now we check the balance condition~\eqref{eq:balance}: $\frac{W}{2} - W(\ell) \ge \rho > \frac{2}{3}$ for every line $\ell \in \PP^1(K)$, where $W = W_a + W_b + W_c$ splits over the four active target lines $(0, 1)$, $(1, 0)$, $(1, -1)$, and $(1, 1)$.
+
+\begin{lemma}[Splitting at $p \mid c$ and balance]\label{lem:balance-ge7}
+Every prime $p \mid c$ splits into two conjugate places in $K = \Q(\sqrt{-a^n b^n})$, one targeting $(0, 1)$ and the other $(1, 0)$. Hence each receives weight $W_0 = \frac{1}{2}W_c$, and~\eqref{eq:balance} holds with $\rho = 3 > \frac{2}{3} = \operatorname{width}(I)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Show $-a^n b^n$ is a square in~$\Qp$ whenever $p \mid c$ (by Hensel's lemma), so conjugation equalizes the weights on $(0, 1)$ and $(1, 0)$; then plug Lemmas~\ref{lem:height-lock} and~\ref{lem:interior} into $\frac{W}{2} - W(\ell)$ for all four target lines.
+
+\emph{Splitting.} Let $p \mid c$. Since $a^n + b^n = c^n \equiv 0 \pmod{p^n}$ and $p \nmid b$, we have $-a^n b^n \equiv b^{2n} \pmod{p^n}$. For odd~$p$, $b^{2n}$ is a nonzero square modulo~$p$; for $p = 2$, $b$ is odd and $2^7 \mid c^n$, so $-a^n b^n \equiv b^{2n} \equiv 1 \pmod{8}$. In both cases Hensel's lemma shows $-a^n b^n$ is a square in~$\Qp$, so $p$ splits into two places $v_1, v_2$ ($n_{v_i} = \frac{1}{2}$) swapped by~$\tau$. Because $\tau(x_0) = -x_1$, $\tau(x_1) = -x_0$, and $|x_0|_{v_1} \ne |x_1|_{v_1}$ (by Lemma~\ref{lem:jet-c}), $v_1$ and $v_2$ target opposite coordinate lines $(0, 1)$ and $(1, 0)$ with equal weight, giving $W_{(0,1)} = W_{(1,0)} = W_0 = \frac{1}{2}W_c$.
+
+\emph{Balance.} Summing Lemma~\ref{lem:interior} via $\sum_{v \mid p} n_v = 1$ gives
+\begin{align*}
+  0.232\log(a^n) &\le W_a < 0.243\log(b^n), \\
+  0.232\log(b^n) &\le W_b \le 0.243\log(b^n),
+\end{align*}
+and $W_0 = \frac{1}{2}W_c \ge 0.282(\log(c^n) - 2\log 2)$. By Lemma~\ref{lem:height-lock} ($n \ge 7$), $b \ge 8$, $c \ge 9$, $\log(b^n) \ge 7\log 8 > 14.55$, $\log(c^n) \ge 7\log 9 > 15.38$, and $\log(a^n) > \frac{6}{7}\log(b^n)$. Since $2\log 2 / \log(c^n) < 0.091$, we get $W_0 > 0.256\log(b^n)$ and $W_a > 0.198\log(b^n)$. Checking all four target lines (any untargeted line gives $\frac{W}{2}$, strictly larger):
+\begin{align*}
+  \frac{W}{2} - W_0 &= \frac{W_a + W_b}{2} > 0.215\log(b^n) > 3.12, \\
+  \frac{W}{2} - W_a &= W_0 + \frac{W_b - W_a}{2} \\
+                    &> 0.250\log(b^n) > 3.63, \\
+  \frac{W}{2} - W_b &= W_0 + \frac{W_a - W_b}{2} \\
+                    &> 0.233\log(b^n) > 3.39.
+\end{align*}
+Every line exceeds $\rho = 3 > \frac{2}{3} = \operatorname{width}(I)$.
+\end{proof}
+
+\begin{bigpicture}[Why balance holds automatically]
+Complex conjugation in~$K$ splits $W_c$ evenly between $(0, 1)$ and $(1, 0)$, while the height lock keeps $\log(a^n)$ within $\frac{6}{7}$ of $\log(b^n)$. Every one of our four target lines therefore holds roughly $20\%$--$30\%$ of the total weight—far below the $50\%$ danger zone of~\eqref{eq:balance}.
+\end{bigpicture}
+
+%------------------------------------------------------------------------------
+\section{The One-Line Contradiction}
+%------------------------------------------------------------------------------
+
+Every hypothesis of Theorem~\ref{thm:spectral} is verified. Write $\operatorname{score}_3(S; c, d) = e^{-S/2}\sqrt{3d(2c - d)} - c$. Because $\operatorname{score}_3$ is homogeneous of degree~$1$ in $(c, d)$ and increasing in $d \in (0, c]$, we get uniform per-unit lower bounds valid for every $n \ge 7$.
+
+\begin{lemma}[Per-unit score rates and the $2 \mid c$ surplus]\label{lem:unit-rates}
+For $n \ge 7$, the normalized local gain $\frac{\psi_{F_v}(I) - w_v S_v}{2/3}$ at an active place $v \mid p$ is at least:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $r_c\, m_c \log p$ at odd $p \mid c$, where $r_c = e^{-0.0015}\cdot\frac{12}{7} - 1 > 0.7117$;
+  \item $\frac{r_b}{2}\, m_b \log p$ at $p \mid b$, where $r_b = 2^{-1/4}\frac{3\sqrt{15}}{7} - 1 > 0.3951$;
+  \item $\frac{r_a}{2}\, m_a \log p$ at $p \mid a$, where $r_a = e^{-0.0015} 2^{-1/4}\frac{3\sqrt{15}}{7} - 1 > 0.3930$;
+  \item $r_c\, m_c \log 2 - 1.51\log 2$ at $p = 2 \mid c$, leaving a strictly positive net bonus ($> 0.33$) after adding $+2\log 2$ from~\eqref{eq:delta-sum}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Substitute the worst-case $n = 7$ ratio $d_v/c_v$ into Lemma~\ref{lem:score3} for~(i)--(iii); for~(iv), differentiate the $2$-adic shortfall $f(m)$ to show it peaks at $m = 7$, where $f(7) < 1.51 < 2$.
+
+By Lemmas~\ref{lem:score3} and~\ref{lem:interior}, the normalized gain is at least $\operatorname{score}_3(S_v^*; c_v, d_v)$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Odd $p \mid c$ ($d_v/c_v \ge 6/7$):} the radical simplifies to the exact rational $\sqrt{3 \cdot \frac{6}{7} \cdot \frac{8}{7}} = \sqrt{\frac{144}{49}} = \frac{12}{7}$, giving $r_c = e^{-0.0015}\cdot\frac{12}{7} - 1 > 0.7117$.
+  \item \emph{$p \mid b$ and $p \mid a$ ($d_v/c_v \ge 5/7$):} here $c_v = \frac{m}{2}\log p$ and $\sqrt{3 \cdot \frac{5}{7} \cdot \frac{9}{7}} = \frac{3\sqrt{15}}{7}$. Multiplying by $2^{-1/4}$ (for $p \mid b$) or $e^{-0.0015}2^{-1/4}$ (for $p \mid a$) gives $r_b > 0.3951$ and $r_a > 0.3930$.
+  \item \emph{$p = 2 \mid c$ ($m = m_c \ge 7$):} Lemma~\ref{lem:jet-c} gives $c_2 = (m - 2)\log 2$, $d_2 = (m - 3)\log 2$, and $3d_2(2c_2 - d_2) = 3((m - 2)^2 - 1)(\log 2)^2$. Measure the shortfall relative to~$r_c$ by
+  \begin{align*}
+    f(m) &= m r_c + (m - 2) \\
+         &\quad - e^{-0.0015}\sqrt{3\bigl((m - 2)^2 - 1\bigr)}.
+  \end{align*}
+  Differentiating for $m \ge 7$ gives
+  \begin{align*}
+    f'(m) &= r_c + 1 - \frac{e^{-0.0015}\sqrt{3}\,(m - 2)}{\sqrt{(m - 2)^2 - 1}} \\
+          &< e^{-0.0015}\!\left(\frac{12}{7} - \sqrt{3}\right) < 0
+  \end{align*}
+  (since $144/49 < 147/49 = 3$). Thus $f(m)$ decreases on $[7, \infty)$, peaking at $m = 7$:
+  \[
+    f(m) \le f(7) = e^{-0.0015}(12 - 6\sqrt{2}) - 2 < 1.51.
+  \]
+  Adding the $+2\log 2$ refund from~\eqref{eq:delta-sum} leaves $(2 - 1.51)\log 2 > 0.33 > 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+Table~\ref{tab:ledger} collects every term of Theorem~\ref{thm:spectral} (divided by $\operatorname{width}(I) = \frac{2}{3}$) side by side. Now we close the proof.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{ll}
+\hline
+Term (divided by $2/3$) & Bound / Value \\
+\hline
+Harvest at $p \mid c$ & $\ge r_c \log(c^n)$ ($- 1.51\log 2$ if $2 \mid c$) \\
+Harvest at $p \mid b$ & $\ge \frac{1}{2}r_b \log(b^n)$ \\
+Harvest at $p \mid a$ & $\ge \frac{1}{2}r_a \log(a^n)$ \\
+Refund $2\sum_v n_v \delta_v$ & $= \log(b^n)$ ($+ 2\log 2$ if $2 \mid c$) \\
+\hline
+Height ceiling $j$ & $\le 2\log(b^n) + 2\log 2 + 0.006$ \\
+Sensor constant & $2\log 3 + 4\theta(3) < -0.7234$ \\
+\hline
+\end{tabular}
+\caption{Complete ledger for Theorem~\ref{thm:spectral} at $I = [1, 3)$, divided by $\operatorname{width}(I) = \frac{2}{3}$.}\label{tab:ledger}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flt-ge7}]
+\emph{Game plan.} Substitute our metric, refund, and per-unit score bounds into Theorem~\ref{thm:spectral} at $I = [1, 3)$, cancel one copy of $\log(b^n)$, and eliminate $\log(c^n)$ and $\log(a^n)$ via the height lock. The remaining inequality forces $\log(b^n) < 3.70$, colliding head-on with $7\log 2 > 4.852$.
+
+Feed our point~$x$ from~\eqref{eq:flt-point}, padded matrix~$L$, band $I = [1, 3)$, and flags~$F_v$ from Proposition~\ref{prop:flags} and Lemma~\ref{lem:interior} into Theorem~\ref{thm:spectral} (balance holds by Lemma~\ref{lem:balance-ge7}), and divide~\eqref{eq:spectral} by $\operatorname{width}(I) = \frac{2}{3}$. Substituting Lemma~\ref{lem:unit-rates}, \eqref{eq:delta-sum} (dropping the positive $2 \mid c$ surplus), and Lemma~\ref{lem:metric}(i), and cancelling $\log(b^n)$ from both sides yields
+\begin{align*}
+  r_c\log(c^n) &+ \frac{r_b}{2}\log(b^n) + \frac{r_a}{2}\log(a^n) \\
   &\le\; \log(b^n) + 2\log 2 + 0.006 + 2\log 3 + 4\theta(3).
 \end{align*}
-Direct numerical evaluation of~\eqref{eq:theta} at $q = 3$ gives
+From~\eqref{eq:theta} (Chapter~2),
 \begin{align*}
   2\log 3 + 4\theta(3)
   &= 2\log 3 + 2\Bigl(1 - \gamma + \tfrac{3}{2}\log 3 \\
   &\qquad\qquad\quad - \log 2 - \log(2\pi e)\Bigr) \\
-  &< -0.7234,
+  &<\; -0.7234,
 \end{align*}
-so the constant on the right is at most $2\log 2 + 0.006 - 0.7234 < 0.6690$. On the left, use $\log(c^n) > \log(b^n)$ and Lemma~\ref{lem:height-lock} ($\log(a^n) > \frac{6}{7}\log(b^n) + \log 7$):
+so the right-hand constant is at most $2\log 2 + 0.006 - 0.7234 < 0.6690$. On the left, apply $\log(c^n) > \log(b^n)$ and Lemma~\ref{lem:height-lock} ($\log(a^n) > \frac{6}{7}\log(b^n) + \log 7$):
 \[
-  \left(r_c + \frac{r_b}{2} + \frac{3}{7} r_a - 1\right)\log(b^n)
+  \left(r_c + \frac{r_b}{2} + \frac{3}{7}r_a - 1\right)\log(b^n)
   \;<\;
   0.6690 - \frac{r_a}{2}\log 7.
 \]
-Plugging in our lower bounds $r_c > 0.7117$, $r_b > 0.3951$, and $r_a > 0.3930$ gives
+Plugging in $r_c > 0.7117$, $r_b > 0.3951$, and $r_a > 0.3930$ gives
 \[
   0.0776\,\log(b^n) \;<\; 0.6690 - 0.3823 \;=\; 0.2867,
 \]
-and therefore
-\[
-  \log(b^n) \;<\; 3.70.
-\]
-Yet $b \ge 2$ and $n \ge 7$ imply $\log(b^n) \ge 7\log 2 > 4.85$, contradiction! \hfill $\square$
+and hence $\log(b^n) < 3.70$. Yet $b \ge 2$ and $n \ge 7$ already force $\log(b^n) \ge 7\log 2 > 4.852$ (and Lemma~\ref{lem:height-lock} forces $\log(b^n) \ge 7\log 8 > 14.55$)—contradiction!
+\end{proof}
+
+\begin{bigpicture}[Where does $q = 3$ stop—and what comes next?]
+At $n = 7$, the winning coefficient $r_c + \frac{1}{2}r_b + \frac{n - 1}{2n}r_a - 1$ is a comfortable $+0.078$, and grows with~$n$. Drop to $n = 5$, however, and the second-layer ratio $d/c = (n - 2)/n$ falls to $3/5$, nudging that coefficient slightly negative ($-0.005$): our single fixed band $I = [1, 3)$ runs out of steam right below $n = 6$. Chapter~4 closes the four remaining small exponents $n \in \{3, 4, 5, 6\}$, completing Fermat's Last Theorem before Part~II opens the black box and proves Theorem~\ref{thm:spectral} from scratch.
+\end{bigpicture}
