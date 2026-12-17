@@ -1,0 +1,156 @@
+\documentclass[10.5pt,twoside,openany]{book}
+
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{Reforma 1969}[
+  UprightFont = Reforma1969-Blanca.ttf,
+  ItalicFont = Reforma1969-BlancaItalica.ttf,
+  BoldFont = Reforma1969-Negra.ttf,
+  BoldItalicFont = Reforma1969-NegraItalica.ttf,
+  Path = /Users/ruben/Library/Fonts/
+]
+\newfontfamily\nunitofont{Nunito-Regular.otf}[
+  BoldFont = Nunito-Bold.otf
+]
+\setmathfont{LibertinusMath-Regular.otf}[Scale=MatchLowercase]
+
+\usepackage[
+  paperwidth=5.25in,
+  paperheight=8.0in,
+  inner=0.75in,
+  outer=0.60in,
+  top=0.72in,
+  bottom=0.78in,
+  headheight=23pt
+]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+
+\linespread{1.08}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\nunitofont\small\thepage}
+\fancyhead[LO]{\nunitofont\small\color{black!60}\nouppercase{\rightmark}}
+\fancyhead[RE]{\nunitofont\small\color{black!60}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+
+\titleformat{\part}[display]
+  {\centering\nunitofont\bfseries\LARGE}
+  {\Large\nunitofont\color{black!55}\partname\ \thepart}
+  {0.6em}{}
+\titleformat{\chapter}[display]
+  {\nunitofont\bfseries\huge}
+  {\Large\nunitofont\color{black!55}Chapter \thechapter}
+  {0.3em}{}
+\titleformat{\section}
+  {\nunitofont\bfseries\large}
+  {\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\nunitofont\bfseries\normalsize}
+  {\thesubsection}{0.5em}{}
+
+\tcbset{
+  calloutbase/.style={
+    enhanced,
+    breakable,
+    boxrule=0pt,
+    leftrule=3pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=7pt,
+    bottom=7pt,
+    before skip=10pt,
+    after skip=10pt,
+    fonttitle=\nunitofont\bfseries\small,
+    coltitle=black!85,
+  }
+}
+
+\newtcolorbox{eyeon}[1][Keep your eye on this]{
+  calloutbase,
+  colback=orange!7!white,
+  colframe=orange!75!black,
+  title={#1}
+}
+
+\newtcolorbox{bigpicture}[1][Why this matters]{
+  calloutbase,
+  colback=blue!5!white,
+  colframe=blue!55!black,
+  title={#1}
+}
+
+\newtcolorbox{intuition}[1][The intuition]{
+  calloutbase,
+  colback=teal!6!white,
+  colframe=teal!65!black,
+  title={#1}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qpbar}{\overline{\mathbb{Q}}_p}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\detop}{det}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Mat}{Mat}
+\providecommand{\square}{\qedsymbol}
+
+\title{{\nunitofont\bfseries Fermat's Last Theorem via Arithmetic Tensor Geometry}\\[0.5em]
+{\nunitofont\large A Self-Contained, Modularity-Free Exposition}}
+\author{Ruben Berenguel \quad with \quad Gemini Neon\\[0.6em]
+\small\textit{Building on the Arithmetic Tensor Geometry formalism of OpenAI}}
+\date{December 2026}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\mainmatter
+
+\part{The Punchline: Fermat's Last Theorem from One Spectral Inequality}
+\input{part1_flt}
+
+\part{Placed Tensors and Simultaneous Adelic Comparison}
+\input{part2_atg}
+
+\part{Frequency Windows, Two-Layer Jets, and the Spectral Inequality}
+\input{part3_spectral}
+
+\end{document}

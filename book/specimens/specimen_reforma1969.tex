@@ -1,0 +1,53 @@
+\documentclass[10.5pt,twoside,openany]{book}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Reforma 1969}[
+  UprightFont = Reforma1969-Blanca.ttf,
+  ItalicFont = Reforma1969-BlancaItalica.ttf,
+  BoldFont = Reforma1969-Negra.ttf,
+  BoldItalicFont = Reforma1969-NegraItalica.ttf,
+  Path = /Users/ruben/Library/Fonts/
+]
+\setmathfont{LibertinusMath-Regular.otf}[Scale=MatchLowercase]
+\usepackage[paperwidth=5.25in,paperheight=8.0in,inner=0.75in,outer=0.60in,top=0.72in,bottom=0.78in,headheight=23pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\linespread{1.08}
+\newtcolorbox{intuition}[1][The intuition]{enhanced,breakable,boxrule=0pt,leftrule=3pt,arc=2pt,left=10pt,right=10pt,top=7pt,bottom=7pt,colback=teal!6!white,colframe=teal!65!black,fonttitle=\bfseries\small,coltitle=black!85,title={#1}}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}[chapter]\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}
+\begin{document}
+\setcounter{chapter}{2}
+\chapter{All Exponents $n \ge 7$ in One Shot}
+Suppose, for the sake of contradiction, that $a^n + b^n = c^n$ has a solution in pairwise coprime positive integers with $1 \le a < b < c$ and $n \ge 7$. Before touching any $p$-adic numbers, we squeeze one immediate piece of mileage out of the binomial theorem.
+
+\begin{lemma}[Height lock]
+If $0 < a < b < c$ satisfy $a^n + b^n = c^n$ with $n \ge 2$, then $a^n > n b^{n-1}$ and $b > n$.
+\end{lemma}
+\begin{proof}
+Since $c \ge b + 1$, expanding $(b + 1)^n$ gives $c^n \ge (b + 1)^n > b^n + n b^{n-1}$, so $a^n = c^n - b^n > n b^{n-1}$. Because $b^n > a^n$, dividing by $b^{n-1}$ yields $b > n$.
+\end{proof}
+
+Now we build our single imaginary quadratic point. Set $K = \Q(\sqrt{-a^n b^n})$ and write $\alpha = \sqrt{-a^n b^n}$. Define the pair of algebraic integers
+\[
+  x_0 = \alpha - b^n, \qquad x_1 = \alpha + b^n.
+\]
+Three algebraic identities encode the entire Fermat equation at once:
+\begin{align*}
+  x_0 x_1 &= -b^n c^n, \\
+  x_1 + x_0 &= 2\alpha, \\
+  x_1 - x_0 &= 2b^n.
+\end{align*}
+
+\begin{intuition}[Why one quadratic point sees all three terms]
+Over $\Q$, the equation $a^n + b^n = c^n$ looks like a sum of three powers. Inside $K = \Q(\sqrt{-a^n b^n})$, it becomes a \emph{factorization} of $x_0 x_1 = -b^n c^n$, while $x_1 + x_0 = 2\alpha$ isolates $a$ and $x_1 - x_0 = 2b^n$ isolates $b$. Every prime dividing $a$, $b$, or $c$ now pushes $(x_0, x_1)$ onto one of four fixed rational lines.
+\end{intuition}
+
+At the fixed band $I = [1, 3)$ of width $\tfrac{2}{3}$, our closed-form local score gives $r_c > 0.7117$, $r_b > 0.3951$, and $r_a > 0.3930$. Substituting into the spectral height bound yields
+\[
+  0.0776\,\log(b^n) < 0.6690 - 0.3823 = 0.2867,
+\]
+and therefore $\log(b^n) < 3.70$, contradicting $b \ge 8$ and $n \ge 7$ ($\log(b^n) \ge 7\log 8 > 14.55$).
+\end{document}

@@ -1,0 +1,311 @@
+%==============================================================================
+\chapter{Placed Tensors, Wires, and Planar Mean Width}
+%==============================================================================
+
+In Part~I, we took one theorem on trust—the balanced height bound on the projective line (Theorem~\ref{thm:spectral})—and watched Fermat's Last Theorem fall out in just a few pages. Now it is time to open the hood and prove that theorem from scratch.
+
+Before we dive into definitions, pause to appreciate the puzzle. For any nonzero rational number, the product formula says that its ordinary size at infinity equals the exact product of its $p$-adic sizes across all primes: a perfect zero-sum balance. To rule out $a^n + b^n = c^n$, you have to break that zero-sum balance and get a \emph{strict} upper bound on the height. Wiles broke it by attaching an elliptic curve and a modular form to $(a, b, c)$. Arithmetic Tensor Geometry takes a completely different path: it packs our algebraic point into a high-dimensional grid of integers—a \emph{tensor}—and compares its ordinary Euclidean size against its $p$-adic divisibility at every prime at once.
+
+Everything starts with a single, striking inequality about ordinary integer matrices.
+
+\section{The Opening Matrix Inequality}
+
+Take any nonzero integer matrix $T$ of rank $q > 0$. Recall from undergraduate linear algebra over $\Z$ that by multiplying $T$ on the left and right by unimodular integer matrices ($\det = \pm 1$), we can put $T$ into \emph{Smith normal form}: a diagonal matrix with positive integer entries $d_1, \ldots, d_q$ satisfying $d_1 \mid d_2 \mid \cdots \mid d_q$ (and zeros elsewhere). Let $\|T\|_F = \bigl(\sum_{i,j} T_{ij}^2\bigr)^{1/2}$ be its ordinary Euclidean (Frobenius) norm.
+
+\begin{proposition}[Matrix comparison at scale $\lambda$]\label{prop:smith}
+For every nonzero integer matrix $T$ of rank $q > 0$ with Smith normal form entries $d_1, \ldots, d_q$, and every real scale $\lambda > 0$,
+\begin{equation}\label{eq:smith}
+  \sum_p \log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}
+  \;\le\;
+  \lambda \log \|T\|_F,
+\end{equation}
+where the sum runs over all rational primes $p$.
+\end{proposition}
+
+\begin{proof}
+Fix a prime $p$. Applying the AM--GM inequality to the $q$ positive numbers $|d_1|_p^\lambda, \ldots, |d_q|_p^\lambda$ gives
+\[
+  \frac{1}{q}\sum_{j=1}^q |d_j|_p^\lambda
+  \;\ge\;
+  \left(\prod_{j=1}^q |d_j|_p\right)^{\lambda/q}
+  \;=\;
+  |d_1 \cdots d_q|_p^{\lambda/q}.
+\]
+Take $-\log$ of both sides and sum over all primes $p$:
+\begin{align*}
+  \sum_p \log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}
+  &\le \frac{\lambda}{q}\sum_p \log |d_1 \cdots d_q|_p^{-1} \\
+  &= \frac{\lambda}{q}\log(d_1 \cdots d_q),
+\end{align*}
+where the last equality is just prime factorization of the positive integer $d_1 \cdots d_q$.
+
+Now recall that $d_1 \cdots d_q$ equals the greatest common divisor of all $q \times q$ minors of $T$. Since $\operatorname{rank} T = q$, we can pick a $q \times q$ submatrix $T_0$ of $T$ with $\det T_0 \ne 0$, giving $d_1 \cdots d_q \le |\det T_0|$. By Hadamard's inequality (the volume of a parallelepiped is at most the product of its column lengths) and AM--GM on the squared column norms,
+\begin{align*}
+  |\det T_0|
+  &\le \prod_{j=1}^q \|T_0 e_j\|_2
+  \le \left(\frac{1}{q}\sum_{j=1}^q \|T_0 e_j\|_2^2\right)^{q/2} \\
+  &= \left(\frac{\|T_0\|_F^2}{q}\right)^{q/2}
+  \le \|T\|_F^q.
+\end{align*}
+Taking logarithms gives $\frac{1}{q}\log(d_1 \cdots d_q) \le \log \|T\|_F$. Multiplying by $\lambda$ finishes the proof.
+\end{proof}
+
+\begin{bigpicture}[What Proposition~\ref{prop:smith} is really saying]
+Look at two special cases of~\eqref{eq:smith}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item For a $1 \times 1$ integer $c \ne 0$, we have $q = 1$, $d_1 = |c|$, and~\eqref{eq:smith} is literally the product formula $\sum_p \lambda \log |c|_p^{-1} = \lambda \log |c|$.
+  \item For the $2 \times 2$ diagonal matrix $T = \operatorname{diag}(1, p^m)$, the entries are relatively prime—so the ordinary gcd sees nothing at all! Yet~\eqref{eq:smith} still detects a positive loss $\log\bigl(2 / (1 + p^{-m\lambda})\bigr)$ at $p$, because $T$ drops from rank $2$ to rank $1$ modulo $p^m$.
+\end{itemize}
+Arithmetic Tensor Geometry (ATG) extends this exact trade-off—\emph{geometric size minus $p$-adic drop $\le \lambda \cdot$ archimedean height}—from $2$-index matrices to arbitrary multidimensional tensors.
+\end{bigpicture}
+
+\section{Placed Tensors and Why Geometry Enters}
+
+A matrix has two indices (rows and columns). A $3$-tensor $T_{ijk}$ has three indices; in general, a tensor is a finite multidimensional array $T \in \bigotimes_e V_e$. Unlike matrices, tensors with three or more indices have no Smith normal form. To measure their size cleanly, ATG assigns each index (or \emph{leg}) a location in the Euclidean plane $\R^2$.
+
+\begin{definition}[Placed tensor]\label{def:placed-tensor}
+A \emph{placed tensor} over a field $k$ is a finite array $T \in \bigotimes_e V_e$ together with a point $x_e \in \R^2$ assigned to each leg $e$. We group legs sitting at the same point into a single vector space via tensor product, and we freely insert or remove $1$-dimensional legs. A scalar has no legs. The \emph{tensor product} $T_1 \otimes T_2$ keeps all leg placements.
+\end{definition}
+
+Why does the planar position matter? Because we only allow \emph{local} linear maps—maps acting independently at each point of $\R^2$:
+
+\begin{definition}[Restriction and direct sum]\label{def:restriction}
+Let $S \subset \R^2$ be a finite nonempty set containing all nontrivial leg positions of a tensor $T \in \bigotimes_{x \in S} V_x$.
+\begin{itemize}[leftmargin=1.5em]
+  \item A \emph{restriction} of $T$ applies an independent linear map $f_x \colon V_x \to W_x$ at each point $x \in S$, producing $(\bigotimes_{x \in S} f_x) T$. When $k$ carries a nonarchimedean valuation $\mathrm{val}$, we call the restriction \emph{integral} if every matrix entry of every $f_x$ satisfies $\mathrm{val} \ge 0$.
+  \item The \emph{direct sum on $S$} of tensors $T_1, \ldots, T_m$ places each summand in disjoint coordinate blocks at \emph{every} point $x \in S$, yielding $\bigoplus_{j=1}^m T_j \in \bigotimes_{x \in S} \bigl(\bigoplus_{j=1}^m V_{x,j}\bigr)$.
+\end{itemize}
+\end{definition}
+
+Think of two legs $e_i \otimes e_j$: if they sit at the \emph{same} point of $\R^2$, a local linear map can contract them ($e_i \otimes e_j \mapsto \delta_{ij}$). If they sit at \emph{distinct} points, a local map to scalars has the factored form $a_i b_j$ (rank $1$), so it can never perform the contraction in dimension $\ge 2$.
+
+\section{Mean Width and Half-Perimeters in the Plane}
+
+Now we bring in one classical piece of planar convex geometry. For any finite nonempty set $S \subset \R^2$ and unit direction $u = (\cos\theta, \sin\theta)$, let $h_S(u) = \max_{x \in S} (u \cdot x)$ be the furthest extent of $S$ in direction $u$. Define the \emph{normalized mean width} of $S$ by
+\begin{equation}\label{eq:mean-width}
+  W(S) = \frac{1}{2}\int_0^{2\pi} h_S(\cos\theta, \sin\theta)\,d\theta.
+\end{equation}
+
+\begin{lemma}[Cauchy's perimeter formula in $\R^2$]\label{lem:mean-width}
+For every finite nonempty set $S \subset \R^2$, $W(S)$ equals \emph{half the perimeter of the convex hull of $S$} (counting a line segment twice). In particular:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item if $S = \{x\}$ is a single point, $W(S) = 0$;
+  \item if $S = \{x, y\}$ is a pair of points, $W(S) = \|x - y\|_2$;
+  \item if $S$ is a unit equilateral triangle, $W(S) = \frac{3}{2}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Notice first that translating $S$ by a vector $v$ adds $u \cdot v$ to $h_S(u)$, whose integral over $\theta \in [0, 2\pi]$ is $0$; so $W(S)$ is translation-invariant. Also $h_S(u)$ depends only on the convex hull $\operatorname{conv}(S)$.
+
+If $S = \{x\}$, translating to the origin gives $h_S \equiv 0$, so $W(S) = 0$. If $S = \{x, y\}$ is a segment of length $\ell$, translate its midpoint to the origin and align it with the horizontal axis: then $h_S(\cos\theta, \sin\theta) = \frac{\ell}{2}|\cos\theta|$, and
+\[
+  W(S) = \frac{1}{2}\int_0^{2\pi} \frac{\ell}{2}|\cos\theta|\,d\theta = \frac{\ell}{4}\cdot 4 = \ell.
+\]
+For a general convex polygon with boundary edges $e_1, \ldots, e_r$ of lengths $\ell_1, \ldots, \ell_r$, projecting the polygon onto the line through $u = (\cos\theta, \sin\theta)$ gives a segment of length $h_S(u) + h_S(-u)$. On the other hand, for every direction $\theta$ not perpendicular to any edge (all but finitely many angles), walking around the boundary once covers every interior point of that projected segment exactly twice, so
+\[
+  2\bigl(h_S(u) + h_S(-u)\bigr) = \sum_{j=1}^r \ell_j\,|\cos(\theta - \phi_j)|,
+\]
+where $\phi_j$ is the angle of edge $e_j$ (so its projection length is $\ell_j |u \cdot (\cos\phi_j, \sin\phi_j)| = \ell_j |\cos(\theta - \phi_j)|$). Integrating over $\theta \in [0, 2\pi]$ uses $\int_0^{2\pi} h_S(-u)\,d\theta = \int_0^{2\pi} h_S(u)\,d\theta$ on the left and $\int_0^{2\pi} |\cos(\theta - \phi_j)|\,d\theta = 4$ on the right, giving $4 \int_0^{2\pi} h_S(u)\,d\theta = 4\sum_j \ell_j$, hence $W(S) = \frac{1}{2}\sum_j \ell_j$.
+\end{proof}
+
+\begin{intuition}[Sharing a bit across two points vs. three points]
+Compare the two simplest bilinear/trilinear forms carrying a single shared bit $j \in \{1, 2\}$:
+\begin{center}
+\setlength{\unitlength}{0.85pt}
+\begin{picture}(240,86)(0,-14)
+  \put(55,64){\makebox(0,0){\small $x_1 y_1 + x_2 y_2$}}
+  \put(185,64){\makebox(0,0){\small $x_1 w_1 y_1 + x_2 w_2 y_2$}}
+  \linethickness{0.7pt}
+  \put(30,2){\line(1,0){50}}
+  \put(160,2){\line(1,0){50}}
+  \put(160,2){\line(3,5){25}}
+  \put(210,2){\line(-3,5){25}}
+  \put(30,2){\circle*{4}}
+  \put(80,2){\circle*{4}}
+  \put(160,2){\circle*{4}}
+  \put(210,2){\circle*{4}}
+  \put(185,44){\circle*{4}}
+  \put(30,-9){\makebox(0,0){\footnotesize $x$}}
+  \put(80,-9){\makebox(0,0){\footnotesize $y$}}
+  \put(160,-9){\makebox(0,0){\footnotesize $x$}}
+  \put(210,-9){\makebox(0,0){\footnotesize $y$}}
+  \put(185,53){\makebox(0,0){\footnotesize $w$}}
+  \put(55,11){\makebox(0,0){\footnotesize $W = 1$}}
+  \put(185,15){\makebox(0,0){\footnotesize $W = 3/2$}}
+\end{picture}
+\end{center}
+On the left, two points at distance $1$ share $j$: half-perimeter is $1$. On the right, a third vertex $w$ joins the unit equilateral triangle: half-perimeter jumps to $3/2$. Under tensor powers, that gap of $1/2$ per shared bit compounds linearly—and no local linear maps at $x, y, w$ can ever shrink it!
+\end{intuition}
+
+\section{Tensor Functionals and Their Four Workhorse Rules}
+
+For $w > 0$, define the smooth maximum (log-sum-exp) aggregation (with the conventions $e^{-\infty} = 0$ and $\log 0 = -\infty$):
+\begin{align*}
+  \operatorname{soft}_w(a_1, \ldots, a_m) &= w \log \sum_{j=1}^m e^{a_j / w}, \\
+  \operatorname{soft}_0(a_1, \ldots, a_m) &= \max_j a_j.
+\end{align*}
+When all $m$ arguments equal $a$, we get $\operatorname{soft}_w(a, \ldots, a) = a + w\log m$.
+
+\begin{definition}[Tensor functional]\label{def:tensor-functional}
+Let $k$ be a field with a real additive nonarchimedean valuation $\mathrm{val}$ (possibly trivial, with $\mathrm{val}(0) = +\infty$). A \emph{tensor functional} $\Pi$ assigns a real number to every nonzero placed tensor over $k$ (and $-\infty$ to zero) obeying three rules:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Additivity \& scalar normalization:} $\Pi(T_1 \otimes T_2) = \Pi(T_1) + \Pi(T_2)$, and $\Pi(c) = -\mathrm{val}(c)$ for every nonzero scalar $c \in k \setminus \{0\}$.
+  \item \emph{Monotonicity:} An integral restriction cannot increase $\Pi$.
+  \item \emph{Direct-sum law:} For any direct sum on $S \subset \R^2$,
+  \[
+    \Pi\Bigl(\bigoplus_{j=1}^m T_j\Bigr) = \operatorname{soft}_{W(S)}\bigl(\Pi(T_1), \ldots, \Pi(T_m)\bigr).
+  \]
+\end{enumerate}
+\end{definition}
+
+Check how cleanly these three rules recover Proposition~\ref{prop:smith}! Place the two indices of an integer matrix $T$ at distance $1$ ($W(S) = 1$). Unimodular row and column operations are integral with integral inverses, so rule~(ii) forces $\Pi(T)$ to stay invariant under Smith diagonalization $T \sim \bigoplus_{j=1}^q d_j$. Rule~(iii) with $W(S) = 1$ then gives:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item for the trivial valuation ($\mathrm{val} = 0$): $\Pi(T) = \operatorname{soft}_1(0, \ldots, 0) = \log q$;
+  \item for the scaled $p$-adic valuation $\mathrm{val}(c) = -\lambda \log |c|_p$: $\Pi(T) = \log \sum_{j=1}^q |d_j|_p^\lambda$.
+\end{itemize}
+
+Even better, the three axioms alone immediately force four workhorse inequalities that drive everything in Parts~II and~III:
+
+\begin{proposition}[Four consequences of Definition~\ref{def:tensor-functional}]\label{prop:workhorse}
+Let $\Pi$ be any tensor functional on $k$, and let $S \subset \R^2$ be a finite nonempty set.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textbf{Shared labels and wires:} For any integer $q \ge 1$, the \emph{shared label} $D_S(q) = \sum_{j=1}^q \bigotimes_{x \in S} e_j$ satisfies
+  \[
+    \Pi\bigl(D_S(q)\bigr) = W(S)\log q.
+  \]
+  When $S = \{x, y\}$ has two points, we call $D_{\{x,y\}}(q)$ a \emph{wire} of value $\|x - y\|_2 \log q$.
+  \item \textbf{Moving a leg (Lipschitz continuity):} For any nonzero tensor $T$ and any $q$-dimensional leg ($q \ge 1$), moving that leg from $x$ to $y$ changes $\Pi(T)$ by at most $\|x - y\|_2 \log q$. In particular, $\Pi(T; \mathbf{x})$ is Lipschitz continuous in the leg placements.
+  \item \textbf{Ordinary sum and entry bounds:} For any tensors $T_1, \ldots, T_m$ sharing a format on $S$,
+  \begin{align*}
+    \Pi(T_1 + \cdots + T_m)
+    &\le \operatorname{soft}_{W(S)}\bigl(\Pi(T_1), \ldots, \Pi(T_m)\bigr) \\
+    &\le \max_j \Pi(T_j) + W(S)\log m.
+  \end{align*}
+  In particular, expanding a nonzero tensor $T$ into its $N \ge 1$ nonzero scalar entries $T_j$ gives $\max_j \Pi(T_j) \le \Pi(T) \le \max_j \Pi(T_j) + W(S)\log N$.
+  \item \textbf{Nonnegativity of recording a function:} Given a nonzero tensor $T = \sum_x S(x)$ (with $x$ ranging over a finite set and $S(x)$ sharing a common format) and a function $f(x)$, appending a new leg $[f(x)]_a$ at point $a$ to form $T' = \sum_x S(x) \otimes [f(x)]_a$ satisfies
+  \[
+    c_\Pi := \Pi(T') - \Pi(T) \;\ge\; 0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $D_S(q)$ is literally the direct sum on $S$ of $q$ copies of the scalar $1$, and $\Pi(1) = 0$. Rule~(iii) gives $\operatorname{soft}_{W(S)}(0, \ldots, 0) = W(S)\log q$.
+
+(2) Let $T'$ be obtained from $T$ by moving a $q$-dimensional leg from $x$ to $y$. Form the tensor product $T \otimes D_{\{x,y\}}(q)$ and contract the original leg at $x$ with the $x$-end of the wire via $e_i \otimes e_j \mapsto \delta_{ij}$ (an integral local map at $x$!). The result is $T'$. By rules~(i)--(ii) and (1), $\Pi(T') \le \Pi(T) + \|x - y\|_2 \log q$. Moving the leg back from $y$ to $x$ gives the reverse bound.
+
+(3) The ordinary sum $T_1 + \cdots + T_m$ is obtained from the direct sum $\bigoplus_{j=1}^m T_j$ by applying, at each point $x \in S$, the integral "folding" map $(v_1, \ldots, v_m) \mapsto v_1 + \cdots + v_m$. Rules~(ii)--(iii) immediately give $\Pi(\sum T_j) \le \operatorname{soft}_{W(S)}(\Pi(T_j))$. For the lower bound $\max_j \Pi(T_j) \le \Pi(T)$ in the entry expansion, project onto a single entry $T_j$ using coordinate projections (all integral!).
+
+(4) Summing over the new leg at $a$ via the all-ones linear functional $[y]_a \mapsto 1$ is an integral local map at $a$ that sends $T'$ back to $T$. By rule~(ii), $\Pi(T) \le \Pi(T')$.
+\end{proof}
+
+%==============================================================================
+\chapter{Strassen's Spectrum and Simultaneous Adelic Comparison}
+%==============================================================================
+
+Proposition~\ref{prop:workhorse} shows how clean tensor functionals are—provided they actually \emph{exist} and obey a global inequality generalizing~\eqref{eq:smith}. That is the role of Strassen's asymptotic spectrum and OpenAI's simultaneous adelic comparison theorem.
+
+\section{What Is Strassen's Asymptotic Spectrum?}
+
+In the 1980s, Volker Strassen studied how fast two $N \times N$ matrices can be multiplied—which is equivalent to asking when a large tensor power $U^{\otimes n}$ can be obtained as a restriction of a small direct sum of copies of $T^{\otimes n}$.
+
+Fix a field $k$ and a finite set $S \subset \R^2$ of at least two points. A \emph{spectral point} on $S$ is a nonnegative real invariant $F$ of placed tensors on $S$ such that:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $F(0) = 0$ and $F(1) = 1$;
+  \item $F(T_1 \oplus T_2) = F(T_1) + F(T_2)$ on $S$, and $F(T_1 \otimes T_2) = F(T_1)\,F(T_2)$;
+  \item $F$ cannot increase under restrictions.
+\end{itemize}
+Compare this with Definition~\ref{def:tensor-functional}: if $\Pi$ is a tensor functional with the trivial valuation ($\mathrm{val} = 0$), then
+\[
+  F(T) = \exp\!\left(\frac{\Pi(T)}{W(S)}\right)
+\]
+turns $\operatorname{soft}_{W(S)}$ into ordinary addition $F(T_1) + F(T_2)$ and turns additivity into multiplicativity $F(T_1)F(T_2)$! So a geometric tensor functional is simply a compatible family of logarithms of Strassen spectral points across the entire plane $\R^2$.
+
+Strassen's fundamental duality theorem says that $F(U) \le F(T)$ holds for every spectral point $F$ if and only if $U^{\otimes n}$ is a restriction of $m_n$ copies of $T^{\otimes n}$ for some subexponential multiplicity $m_n = e^{o(n)}$. In particular, to prove a geometric tensor functional exists, one proves a lower bound on asymptotic wire lengths and invokes Strassen's theorem (a Hahn--Banach separation argument on the semiring of tensors).
+
+\section{Simultaneous Adelic Comparison}
+
+Call a tensor functional over $\Qbar$ \emph{geometric} if it uses the trivial valuation and is homogeneous of degree $1$ under positive dilation of the leg positions ($\Pi(T; t\mathbf{x}) = t\,\Pi(T; \mathbf{x})$ for $t > 0$). Call a tensor functional at a finite place $v \mid p$ \emph{local of scale $\lambda > 0$} if it uses the valuation $-\lambda\log|\cdot|_v$ (normalized by $|p|_v = p^{-1}$).
+
+For any nonzero placed tensor $T$ over a number field $K$, define its archimedean height by
+\[
+  h_\infty(T) = \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \log \|\sigma T\|_F,
+\]
+where $\|\sigma T\|_F$ is the Euclidean norm of the array of complex entries.
+
+\begin{theorem}[Simultaneous adelic comparison]\label{thm:simultaneous}
+There exist a geometric tensor functional $H$ over $\Qbar$ and, for each prime $p$, a Borel probability law on pairs $(v, P_1)$ consisting of a place $v \mid p$ of $\Qbar$ and a local tensor functional $P_1$ at $v$ of scale $1$ (whose marginal on places $w \mid p$ of any number field $K$ has weights $n_w = [K_w : \Qp]/[K:\Q]$), such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item For every $(v, P_1)$ in the support and every $\lambda > 0$, the rescaled functional
+  \[
+    P_\lambda(T; \mathbf{x}) = \lambda\, P_1(T; \mathbf{x} / \lambda)
+  \]
+  is a local tensor functional at $v$ of scale $\lambda$, continuous in $\lambda$ for pointwise convergence.
+  \item For every nonzero algebraic-integer placed tensor $T$ and every $\lambda > 0$,
+  \begin{equation}\label{eq:adelic-comparison}
+    \begin{aligned}
+    P_\lambda(T) &\le H(T), \\
+    \sum_p \mathbb{E}_{\lambda, p}\bigl[H(T) - P_\lambda(T)\bigr] &\le \lambda\, h_\infty(T),
+    \end{aligned}
+  \end{equation}
+  where $\mathbb{E}_{\lambda, p}$ denotes expectation under the induced law of $(v, P_\lambda)$ at prime $p$, and the first inequality holds on the entire support of the law at every prime.
+\end{enumerate}
+\end{theorem}
+
+\begin{eyeon}[Why "simultaneous" is the game-changer]
+Because one random draw $(v, P_1)$ works for \emph{all} tensors $T, T'$ and \emph{all} scales $\lambda > 0$ at once, we can compare two nonzero algebraic-integer tensors \emph{before} taking expectations! Specifically, for recording a function $T \mapsto T'$ (Proposition~\ref{prop:workhorse}(4)) with $T, T'$ integral and nonzero, let $c_H = H(T') - H(T)$ and $c_{P_\lambda} = P_\lambda(T') - P_\lambda(T)$. Since $c_{P_\lambda} - c_H = (H(T) - P_\lambda(T)) - (H(T') - P_\lambda(T'))$ and both terms are nonnegative by~\eqref{eq:adelic-comparison}, the triangle inequality gives immediately:
+\[
+  \sum_p \mathbb{E}_{\lambda,p}\bigl|c_{P_\lambda} - c_H\bigr|
+  \;\le\;
+  \lambda\bigl(h_\infty(T) + h_\infty(T')\bigr).
+\]
+If $T$ already distinguishes all assignments $x$, then adding the record $[f(x)]_a$ just rearranges the entries without changing their Euclidean norm—so $h_\infty(T') = h_\infty(T)$! We get to measure the cost of a computation across all primes without blowing up its archimedean height.
+\end{eyeon}
+
+\paragraph{How Theorem~\ref{thm:simultaneous} is built (three-stage blueprint).}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Existence of planar geometric functionals:} Construct compatible spectral points on $\R^2$ satisfying $H(D_S(q)) = W(S)\log q$ via Strassen's asymptotic spectrum and Euclidean convex-hull geometry (using the stability of wire lengths under simultaneous archimedean and $2$-adic errors).
+  \item \emph{Fixed-field adelic comparison:} Over a fixed totally complex number field $K$ and fixed scale $\lambda$, pack a finite list of target tensors into one large algebraic-integer tensor, apply Minkowski / Siegel-lemma lattice-point counting at infinity (yielding $\lambda h_\infty(T)$), and extract local $p$-adic functionals via a convex-duality minimax step.
+  \item \emph{Upgrading to a single universal law over $\Qbar$:} Compactness of the space of tensor functionals (in the product topology of pointwise convergence) and Kolmogorov extension across finite towers of number fields assemble the finite-list laws into a single Borel probability law at each prime $p$. The scaling law $P_\lambda(T; \mathbf{x}) = \lambda P_1(T; \mathbf{x}/\lambda)$ follows directly from the degree-$1$ homogeneity of $W(S)$.
+\end{enumerate}
+
+%==============================================================================
+\chapter{Angular Sectors, Cone Costs, and Shannon Entropy}
+%==============================================================================
+
+Working directly with raw placed tensors feels like writing assembly code. To turn Theorem~\ref{thm:simultaneous} into a clean analytic engine for Diophantine approximation, we pass from \emph{tensors} to \emph{reading costs} of functions on a finite set $X$.
+
+\section{Making Downward Copying Free: Angular Sectors}
+
+There is one geometric quirk with full-plane wires: a wire from $x$ to $y$ costs the same in both directions ($\|x - y\|_2 \log q$). In our applications we want a hierarchy of reading precisions where copying \emph{downward} (from a high-precision reading to a lower-precision reading) is completely \emph{free}, while copying \emph{upward} has a clean linear cost.
+
+Fix a vertical unit vector $e = (0, 1)$ and an \emph{angular sector} $I$—a closed arc of positive length inside the open upper semicircle $\{u \in S^1 : u \cdot e > 0\}$. Place a large "backing" copy of our sample space $X$ far away in the directions of $I$, and take the asymptotic increment in $\Pi$ as the backing strength $r \to \infty$. This restricts the mean-width integral~\eqref{eq:mean-width} to directions in $I$, giving the sector-restricted width $W_I(S) = \frac{1}{2}\int_I h_S(\cos\theta, \sin\theta)\,d\theta$.
+
+Look what happens to a point at height $h e$ above the origin:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item If $h \le 0$ (downward), then $u \cdot (h e) \le 0$ for every $u \in I$, so adding $h e$ does not increase $\max(0, u \cdot h e)$—copying downward costs \emph{zero}!
+  \item If $h > 0$ (upward), then copying a $q$-valued label from the origin to $h e$ costs $h\,\omega(I)\log q$, where $\omega(I) = \frac{1}{2}\int_I (u \cdot e)\,d\theta$.
+\end{itemize}
+
+\section{The Cone-Cost Rules and Shannon Entropy}
+
+More generally, a \emph{body} $b$ on a finite nonempty set $X$ attaches a finite family of linear observables of $x \in X$ to points of $\R^2$, and sums the resulting rank-$1$ tensors over $x \in X$. Subtracting the backing baseline as $r \to \infty$ gives the \emph{cone cost} $\operatorname{cost}_A(b)$ (evaluated with either the cold functional $H$ or a warm local functional $P_\lambda$).
+
+In our formalization, this cone cost obeys four clean information-theoretic laws (for separating bodies $b, b_1, b_2$ and finite nonempty sets $S \subset \R^2$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Additivity on independent products:} Pulling $b_1$ and $b_2$ back along the two projections of $A \times B$ gives $\operatorname{cost}_{A \times B}(b_1 + b_2) = \operatorname{cost}_A(b_1) + \operatorname{cost}_B(b_2)$.
+  \item \emph{Atomic tap cost:} In the atomic environment $A = \mathrm{atom}(I, X)$ backed in sector $I$, reading the identity on $X$ at $S$ costs
+  \[
+    \operatorname{cost}_{\mathrm{atom}(I, X)}\bigl(\mathrm{tap}_S(\mathrm{id})\bigr) = W_I(S)\,\log|X|.
+  \]
+  \item \emph{Cross-entropy rule for copying:} Suppose $f \colon X \to Y$ depends only on variables backed within subsectors of $I$, and $f$ is already tapped at $S$ inside $b$. Then adding extra taps of $f$ at $T$ costs at most
+  \[
+    \bigl(W_I(S \cup T) - W_I(S)\bigr)\,\frac{1}{|X|}\sum_{x \in X} c\bigl(f(x)\bigr)
+  \]
+  for any code-length function $c \colon Y \to \R$ obeying Kraft's inequality $\sum_{y \in \operatorname{im} f} e^{-c(y)} \le 1$. Choosing the optimal Kraft code $c(y) = -\log \Pr[f(x) = y]$ replaces $\log|Y|$ by the \emph{Shannon entropy} of $f$!
+  \item \emph{Free copies inside the sector hull:} Under the same typing and tapping hypotheses on $f$ and $S$, if $T$ does not enlarge $h_S(u)$ for any $u \in I$, then tapping $f$ at $T$ costs \emph{zero}.
+\end{enumerate}
+
+\begin{bigpicture}[Geometry becomes information theory]
+Pause and appreciate the bridge we just crossed. In Chapter~5, we started with matrices and convex hulls in $\R^2$. By Chapter~7, planar convex hulls measure the \emph{Shannon entropy cost} of copying functions of a random input $x$ to different heights, with downward copies free—and Theorem~\ref{thm:simultaneous} guarantees that the total $p$-adic discount across all primes is bounded by the archimedean height. In Part~III, we take $X$ to be larger and larger finite rings $\OO_v / \mathfrak{p}_v^N$ and pass to the continuous frequency limit!
+\end{bigpicture}

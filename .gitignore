@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+._*
+
+# Lean 4 build artifacts & fetched dependencies (reproducible via lake)
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Upstream reference clone (separate repo)
+math/
+
+# LaTeX build artifacts (keep .tex sources and main.pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb

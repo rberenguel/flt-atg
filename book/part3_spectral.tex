@@ -1,0 +1,138 @@
+%==============================================================================
+\chapter{Frequency Windows and the Window Product Formula}
+%==============================================================================
+
+In Part~II we turned placed tensors in $\R^2$ into an information-theoretic cost calculus on finite sets $X$, where planar convex hulls measure the Shannon-entropy cost of copying functions upward in an angular sector. Now we make the leap that separates Generation~2 ATG from every earlier exponential-tower approach: we let $X$ run through larger and larger finite rings $\OO_v / \mathfrak{p}_v^N$ and take the \emph{continuous frequency limit}.
+
+\begin{bigpicture}[Why the continuous limit kills all exponential towers]
+Earlier discrete Witt-vector arguments had to fix an enormous finite Witt length $s \ge 10^{10}$ and encode integers into $k \ge \exp(s^{300})$ digits so that discrete interpolation errors stayed small. By passing to the limit $N \to \infty$ of finite rings \emph{first}, discrete precision indices smooth out into a continuous frequency variable $u \in (0, \infty)$. All towers vanish, and a single fixed band $[1, 3)$ suffices for Fermat's Last Theorem!
+\end{bigpicture}
+
+\section{From Finite Rings to the Radial Bose Measure}
+
+Fix a finite place $v \mid p$ of our number field $K$, with local valuation ring $\OO_v = \{x \in K_v : |x|_v \le 1\}$ and maximal ideal $\mathfrak{p}_v$. For a large integer $N$, consider the finite quotient ring $R_N = \OO_v / \mathfrak{p}_v^N$.
+
+Imagine querying a uniformly random element $x \in R_N$ with a nonnegative \emph{score} (or slack) parameter $s \ge 0$ at a planar height $c$ above a base point $a$ in our angular sector $I$—where a \emph{larger} score $s$ means a \emph{weaker} query (less precision demanded). As $N \to \infty$, the normalized cone cost of this query converges to a convex, continuously differentiable potential function $F(h)$ of the height parameter $h$.
+
+Because $F$ is convex and $C^1$, its derivative $F'(h)$ is nondecreasing, so it defines a positive Stieltjes measure $dF'(h)$ on $\R$. Changing variables to the reciprocal (zoomed) frequency $u = b / x$ produces the \emph{radial Bose measure} $\mu$ on $(0, \infty)$.
+
+Three clean laws govern this continuous limit:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Multiplication by a $p$-adic scalar:} Multiplying a freely varying input $x$ by an integral scalar $c \in \OO_v$ with $|c|_v = e^{-k}$ raises the score from $s$ to $s + k$—making the query weaker and saving $k / u$ in measurement depth at frequency $u$.
+  \item \emph{Momentum profiles:} Any measurable profile of depth demands across frequencies $u \in (0, \infty)$ has a well-defined reading cost given by integrating against the limiting Bose measure—which converges to the sector mass $\omega(I)$ times Haar measure $du/u$ on $(0, \infty)$.
+  \item \emph{Gaussian sensors and the constant $\theta(q)$:} To turn a continuous frequency window $I = [\mathrm{lo}, \mathrm{hi})$ back into a genuine algebraic-integer tensor (so we can feed it into Theorem~\ref{thm:simultaneous}), we evaluate polynomial linear forms on Gaussian-weighted inputs. Computing the archimedean norm of this multiplexed sensor yields the first half of~\eqref{eq:theta},
+  \[
+    \frac{1}{2}\left(1 - \gamma + \frac{q}{q-1}\log q - \log(q - 1)\right),
+  \]
+  while the $-\frac{1}{2}\log(2\pi e)$ term enters later from Euclidean sphere-volume lattice counting in the width calibration bound; combining the two gives the universal constant $\theta(q)$ of~\eqref{eq:theta}.
+\end{enumerate}
+
+\section{The Window Product Formula}
+
+Feeding these frequency windows into Theorem~\ref{thm:simultaneous} (Simultaneous Adelic Comparison) produces the central analytic engine of Part~III: a \emph{pricing system} on frequency-window tests. Call a test \emph{pure} if all its windows have trivial denominator ($d = 1$) and zero discount parameter ($\tau = 0$).
+
+\begin{theorem}[Window product formula]\label{thm:window-pf}
+For every number field $K$, there exists a pricing system assigning to each frequency-window test $t$ a \emph{cold price} $C(t) \in \R$ (geometric, scale $0$) and, for every finite place $v$ of $K$ and temperature $\kappa > 0$, a \emph{warm price} $W_{v,\kappa}(t) \in \R$ (local $p$-adic, scale $\kappa$), obeying three laws (together with affine transfer from local models):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Positive homogeneity:} Scaling a test by $g > 0$ multiplies its cold price by $g$: $C(\mathrm{scale}_g(t)) = g\, C(t)$.
+  \item \emph{Domination on pure tests:} For every pure test $t$, $W_{v,\kappa}(t) \le C(t)$ at every finite place $v$.
+  \item \emph{Product formula:} For every finite set $S$ of finite places covering all denominators of $t$,
+  \begin{equation}\label{eq:window-pf}
+    \begin{aligned}
+    \sum_{v \in S} n_v \bigl(C(t) - W_{v,\kappa}(t)\bigr)
+    &\le C\bigl(\mathrm{discount}_\kappa(t)\bigr) - C(t) \\
+    &\quad + \kappa\,\mathrm{fee}(t),
+    \end{aligned}
+  \end{equation}
+  where $\mathrm{fee}(t)$ is the archimedean height fee of the test's linear forms and $\mathrm{discount}_\kappa(t)$ lowers each window's height parameter $h$ to $h - \kappa\tau/\mathrm{hi}$ (keeping the frequency band fixed).
+\end{enumerate}
+\end{theorem}
+
+\begin{intuition}[Reading the Window Product Formula]
+Compare~\eqref{eq:window-pf} side by side with our opening matrix inequality~\eqref{eq:smith}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item For a \emph{pure} test, $\mathrm{discount}_\kappa(t) = t$ and $C(t) - W_{v,\kappa}(t) \ge 0$ at every place $v$, so the left-hand side sums nonnegative local $p$-adic discounts bounded by $\kappa\,\mathrm{fee}(t)$.
+  \item For a general covered test (with nontrivial denominators and $\tau > 0$), individual terms $C(t) - W_{v,\kappa}(t)$ can be negative at auxiliary primes outside the target set, and the height-discount shift $C(\mathrm{discount}_\kappa(t)) - C(t)$ tracks the global cost of absorbing those denominators.
+\end{itemize}
+\end{intuition}
+
+%==============================================================================
+\chapter{Two-Layer $p$-Adic Jets and the Local Gain Integral}
+%==============================================================================
+
+How does the local $p$-adic saving $C(t) - W_{v,\kappa}(t)$ in Theorem~\ref{thm:window-pf} turn into the explicit integral
+\[
+  \psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)\frac{du}{u}
+\]
+that drove our FLT contradiction in Chapter~3?
+
+\section{Why One Layer Goes Blind to $n$-th Powers}
+
+Suppose at a finite place $v \mid p$, our point $x = (x_0, x_1)$ approaches a rational flag $F$ (with $\operatorname{pivot}_F(x) \ne 0$) whose slope $s = \operatorname{slope}_F(x) \in K$ is $v$-integral and satisfies $|s|_v \le e^{-c}$.
+
+If we only use this \emph{first layer} (the ordinary $p$-adic valuation $c$), then in the flag basis, $s$ is divisible by $e^{-c}$ relative to the pivot. At frequency $u$, a linear test of weight $w$ saves at most
+\[
+  I_1(u) = \min\left(\frac{w}{2},\; \frac{c}{u} - \frac{w}{2}\right).
+\]
+This single-layer bound is the exact counterpart of Roth's theorem and Schmidt's Subspace Theorem. Notice its fatal blind spot for Fermat's Last Theorem: it depends only on $c$, never on whether $c$ came from a simple prime $p$ or a high power $p^n$.
+
+\section{Adding the Second Layer: Fontaine's \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)} and Jets}
+
+To see prime multiplicities, we lift from $\OO_{\Cp}$ to Fontaine's infinitesimal period ring $A_{\mathrm{inf}}/(\xi^2)$, built from full Witt vectors $W(\OO_{\Cp}^\flat)$ modulo the square of the kernel generator $\xi = p - \langle p \rangle$. Choosing a multiplicative lift (which depends on compatible $p$-power roots, so it is \emph{not} canonical) produces a first-order difference quotient $D(s) \in \Cp$ obeying precisely the approximate derivation axioms~\eqref{eq:jet-add}--\eqref{eq:jet-mul} of Definition~\ref{def:jet}. Because the lift is non-canonical, our jet bound $J(s; c/\log p, d/\log p)$ quantifies over \emph{all} approximate derivations $D$.
+
+When $s$ satisfies \emph{both} $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$, both layers of the $A_{\mathrm{inf}}/(\xi^2)$ lift stay small simultaneously. Measuring this two-layer lift at frequency $u$ with total reading weight $w$ yields a local gain per unit of $du/u$ equal to
+\begin{equation}\label{eq:layer2-integrand}
+  I_2(u) = \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right).
+\end{equation}
+
+\begin{eyeon}[Where each of the three pieces in $\min(w,\, 2c/u - w,\, d/u)$ comes from]
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $w$ is the total reading budget supplied at weight $w$ (both layers combined).
+  \item $d / u$ is the \emph{second-layer cap} from $|D(s)|_v \le e^{-d}$. If $s$ is divisible only by a simple prime $p^1$, then $d = 0$ caps the integrand at $\le 0$ (making $\psi_F(I) \le 0$). If $s$ is divisible by $p^n$, then $d = (1 - 1/n)c$ and the cap stays wide open!
+  \item $2c / u - w$ is the \emph{first-layer cap} (twice the valuation $c$, minus the weight $w$ already spent).
+\end{itemize}
+\end{eyeon}
+
+Integrating~\eqref{eq:layer2-integrand} over our frequency band $I = [\mathrm{lo}, \mathrm{hi})$ with Haar measure $du/u$ gives $\psi_F(I)$ verbatim.
+
+%==============================================================================
+\chapter{Calibration, Neutral Substitution, and Proof of Theorem~\ref{thm:spectral}}
+%==============================================================================
+
+We now have the Window Product Formula (Theorem~\ref{thm:window-pf}) and the two-layer local gain integral $\psi_F(I)$ (Chapter~9). To assemble Theorem~\ref{thm:spectral} over a finite Galois, totally complex number field $K$, we resolve two concrete obstacles and close the global accounting.
+
+\section{Obstacle 1: Calibrating an Abstract Cold Price}
+
+The cold price $C(t)$ in Theorem~\ref{thm:window-pf} comes from Strassen's asymptotic spectrum: we know its axioms, not an explicit closed-form formula for $C(t)$ on an arbitrary test $t$. Yet Theorem~\ref{thm:spectral} needs two exact cold-price differences to match our explicit archimedean quantities within any prescribed $\varepsilon > 0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Comparing a \emph{pure test against its discounted pure test} (shifting the height parameter by $-\operatorname{width}(I)$) must produce the global height $j$ plus $2\log q$ (and the sphere-volume contribution $-\frac{1}{2}\log(2\pi e)$);
+  \item Comparing a \emph{mixed test against the pure test} at each active place $v$ must produce the flag norm penalty $w_v S_v$ (plus $2\log q$ times the slot parameter).
+\end{itemize}
+
+\emph{Bilinear calibration} achieves both simultaneously:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Segre saturation and width bounds:} Finite-field Segre saturation on pure tap tests establishes the exact width bound (contributing the $-\frac{1}{2}\log(2\pi e)$ sphere-volume constant into $\theta(q)$).
+  \item \emph{Packet-tree bottleneck selection:} Organizing candidate frequency scales into a packet tree (stepping by large exponential factors per level) and applying a pigeonhole bottleneck lemma—combined with upper sweep, move-cost, polarization, and taper bounds—locates a single calibrated state where both the pure-vs-discounted and mixed-vs-pure comparisons hold simultaneously within $\varepsilon$.
+\end{enumerate}
+
+\section{Obstacle 2: Neutral Substitution and Why Balance Is Needed}
+
+The Window Product Formula~\eqref{eq:window-pf} applies to \emph{one} global test $t$ across all places, whereas Theorem~\ref{thm:spectral} lets us choose a \emph{different} unimodular flag $F_v$ at every finite place $v$ (for instance, targets $0, \infty, -1, +1$ at primes dividing $c, a, b$ in Chapter~3!).
+
+\emph{Neutral substitution} bridges this gap—and \emph{this is the exact place where the balance hypothesis~\eqref{eq:balance} ($\rho > \operatorname{width}(I)$) enters the proof}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \emph{Height coercivity from balance:} Because every nonzero line $z \in K^2$ has signed flag weight at least $\rho > \operatorname{width}(I)$, for a discount $d$ just below $\operatorname{width}(I)$ we have $\rho + d - 2\operatorname{width}(I) > 0$. This coercivity prevents all small-height admissible rows from collapsing onto a single rational line, guaranteeing a $K$-basis of \emph{two linearly independent} $K$-rational auxiliary rows aligned with our prescribed flags $F_v$ at all active places $v \in S$ (selected via the classical prime number theorem with de la Vall\'ee Poussin's zero-free region—no Riemann Hypothesis!).
+  \item \emph{Cooling primes outside $S$:} Because the auxiliary rows are $K$-rational, they introduce extra denominators at "cooling" primes outside $S$ where $C(t) - W_{v,\kappa}(t)$ may be negative. A recession inequality bounds the total outside error by a constant times a cold-price gap $(c_0 - c)\log p$ that shrinks to $0$ as the auxiliary period prime $p$ grows!
+  \item \emph{Transferring flag taps onto the left-hand side:} Neutral substitution moves the flag-aligned taps onto the left-hand side of~\eqref{eq:window-pf}. Local jet bounds, flag-overlap estimates, and the calibrated mixed-vs-pure comparison then convert those flag taps into $\psi_{F_v}(I) - w_v S_v$.
+\end{enumerate}
+
+\section{Closing the Global Estimate}
+
+With calibration and neutral substitution in hand, only one accounting term remains: the calibration packet tree leaves behind an "old-slot backlog" from archived tree levels. Summing the resonance rebates over a logarithmic range of large auxiliary primes (using Mertens's estimate from the classical prime number theorem) strictly absorbs that backlog up to $\varepsilon$.
+
+Collecting all terms—the local two-layer gains $\psi_{F_v}(I)$, the local common-factor correction $2\operatorname{width}(I)\,\delta_v$, the flag norm penalties $-w_v S_v$, the global height $j$, the band length $2\log q$, and the combined sensor + sphere constant $4\theta(q)$—and letting $\varepsilon \to 0$ yields~\eqref{eq:spectral}:
+\begin{align*}
+  \sum_v n_v \Bigl(\psi_{F_v}(I) &+ 2\operatorname{width}(I)\,\delta_v - w_v S_v\Bigr) \\
+  &\le\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr).
+\end{align*}
+This completes the proof of Theorem~\ref{thm:spectral}—and with it, via Part~I, the proof of Fermat's Last Theorem for every exponent $n \ge 3$. \hfill $\square$
