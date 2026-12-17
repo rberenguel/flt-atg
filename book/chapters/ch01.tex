@@ -2,19 +2,240 @@
 \chapter{A Different Road to Fermat's Last Theorem}
 %==============================================================================
 
-Wiles's proof of Fermat's Last Theorem is one of the great monuments of twentieth-century mathematics, but it asks the reader to climb a formidable tower of modern arithmetic geometry: elliptic curves, Frey--Hellegouarch curves, Galois representations, Ribet's level-lowering, Mazur's Eisenstein ideal, modularity lifting ($R = \mathbb{T}$), and Langlands--Tunnell.
+Every mathematician keeps a short list of theorems whose statements fit on a postcard yet whose proofs feel like expedition climbs. At the top sits Fermat's Last Theorem: for every integer $n \ge 3$, the equation
+\begin{equation*}
+  a^n + b^n = c^n
+\end{equation*}
+has no solution in positive integers $a, b, c$.
 
-In December 2026, a completely different Diophantine engine emerged in OpenAI's \emph{Arithmetic Tensor Geometry} (ATG) program. Rather than attaching an elliptic curve to a hypothetical solution $a^n + b^n = c^n$, ATG works directly with linear algebra, planar convex geometry, and $p$-adic approximations:
-\begin{itemize}[leftmargin=1.5em]
-  \item Numbers and linear relations are encoded into \emph{placed tensors} whose indices sit at points of the Euclidean plane $\R^2$.
-  \item A Strassen-type geometric tensor functional (governed by convex-hull perimeters in $\R^2$) is compared simultaneously against local $p$-adic tensor functionals across all primes and all continuous frequency scales.
-  \item Integrating over a short frequency interval $[1, q)$ turns that comparison into an explicit \emph{spectral height inequality} on the projective line $\PP^1$ that sees not only ordinary $p$-adic valuations, but also a \emph{second layer}—a $p$-adic approximate derivative (Witt / Fontaine-$A_{\mathrm{inf}}$ jet) that distinguishes high prime powers $p^n$ from simple primes $p$.
+Andrew Wiles's proof—completed with Richard Taylor in 1995—is one of the monuments of twentieth-century mathematics, ascending through elliptic curves, Galois representations, Ribet's level-lowering, Mazur's Eisenstein ideal, modularity lifting ($R = \mathbb{T}$), and Langlands--Tunnell.
+
+This book walks a different road. Building on the \emph{Arithmetic Tensor Geometry} (ATG) program introduced by OpenAI in December~2026, we give a self-contained, modularity-free proof of Fermat's Last Theorem for all $n \ge 3$—with zero elliptic curves, zero modular forms, and zero computer search. Instead, we use linear algebra, planar convex geometry, and $p$-adic congruences across all primes at once. Let us get our bearings: why a conceptually lower road is worth exploring, why classical Diophantine tools stall, and three pocket-sized examples that will guide us through the entire book.
+
+\section{The Margin Note and the Mountain}
+
+Around 1637, reading Diophantus's \emph{Arithmetica}, Pierre de Fermat wrote in the margin beside the problem of splitting a square into two squares that no cube splits into two cubes, nor any higher power into two like powers—adding his famous remark that the margin was too narrow for his proof. For $n = 4$, Fermat left a complete proof elsewhere via \emph{infinite descent}: any positive integer solution to $a^4 + b^4 = c^2$ produces a strictly smaller one, which is impossible. That settles every exponent divisible by~$4$, leaving only odd prime exponents $n = p \ge 3$.
+
+For two centuries, progress moved one prime at a time. Euler settled $n = 3$ in 1770 (using numbers $u + v\sqrt{-3}$, a factorization gap later closed cleanly by Gauss); Legendre and Dirichlet proved $n = 5$ in 1825; Lam\'e settled $n = 7$ in 1839. In 1847, Lam\'e announced a general proof by factoring $a^p + b^p$ in the cyclotomic ring $\Z[\zeta_p]$ (where $\zeta_p = e^{2\pi i/p}$ is a primitive $p$-th root of unity), only for Ernst Kummer to show that unique factorization fails in $\Z[\zeta_p]$ as soon as $p = 23$. Kummer salvaged the idea by inventing \emph{ideal numbers}—launching modern algebraic number theory—and proved Fermat's Last Theorem for every \emph{regular} prime, yet infinitely many irregular primes stayed out of reach.
+
+The modern breakthrough came from an unexpected world. In the 1980s, Gerhard Frey attached to a hypothetical solution $a^p + b^p = c^p$ the elliptic curve
+\[
+  E_{a,b} \colon \quad y^2 = x(x - a^p)(x + b^p),
+\]
+whose discriminant carries $(abc)^{2p}$. Serre conjectured and Ribet proved in 1986 that $E_{a,b}$ could not be modular; Wiles and Taylor then proved modularity for semistable elliptic curves, sealing the contradiction.
+
+Wiles's cathedral transformed number theory, bridging Galois groups and automorphic forms. Even so, a natural question lingers: \emph{is there a conceptually lower road?} Must an equation in three integers really summon the modularity of elliptic curves, or can linear algebra, planar geometry, and $p$-adic congruences bring it down directly?
+
+Arithmetic Tensor Geometry answers yes. Rather than attaching an elliptic curve to $(a, b, c)$, ATG encodes numbers and linear relations into multidimensional arrays—\emph{placed tensors}—whose indices sit at points of the plane $\R^2$. A geometric functional governed by convex-hull perimeters in $\R^2$ is compared simultaneously against local $p$-adic functionals across every prime~$p$ and a continuous band of frequency scales. Integrating over a short interval $[1, q)$ yields a single explicit \emph{balanced spectral height inequality} on the projective line $\PP^1$—that is, for ratios $x_0/x_1$, including $\infty$ (Theorem~\ref{thm:spectral}).
+
+\begin{bigpicture}[The punchline in one sentence]
+Given Theorem~\ref{thm:spectral}, Fermat's Last Theorem for every $n \ge 7$ follows in just a few pages of concrete algebra by plugging in \emph{one} imaginary quadratic number,
+\[
+  z = \frac{\sqrt{-a^n / b^n} - 1}{\sqrt{-a^n / b^n} + 1},
+\]
+with zero modular forms and zero computer search. The exact same bound even forces $c \le 7414$ for $n = 5$, where classical factorization finishes the job.
+\end{bigpicture}
+
+If Part~I is that short, why did older Diophantine tools miss it? To see what ATG actually invents, we need to understand where classical methods hit a wall.
+
+\section{Why Classical Tools Stall (and Why \emph{abc} Towers Aren't Enough)}
+
+Every Diophantine inequality fights the same conservation law: the \emph{product formula}. Take any nonzero integer, say $60 = 2^2 \cdot 3 \cdot 5$. Its ordinary size is $|60|_\infty = 60$. To measure prime divisibility on the same multiplicative scale, we define the \emph{$p$-adic absolute value} $|r|_p$ of $r \in \Q \setminus \{0\}$ so that high powers of $p$ count as \emph{small}: writing $r = p^k(u/v)$ with $p \nmid uv$, we set $|r|_p = p^{-k}$. For $r = 60$,
+\[
+  |60|_2 = \frac{1}{4}, \qquad
+  |60|_3 = \frac{1}{3}, \qquad
+  |60|_5 = \frac{1}{5},
+\]
+and $|60|_p = 1$ for all $p \ge 7$. Multiplying all sizes together gives
+\begin{align*}
+  |60|_\infty \cdot |60|_2 \cdot |60|_3 \cdot |60|_5
+  &= 60 \cdot \frac{1}{4} \cdot \frac{1}{3} \cdot \frac{1}{5} \\
+  &= 1.
+\end{align*}
+For every $r \in \Q \setminus \{0\}$, unique factorization takes this exact logarithmic form—a zero-sum balance between ordinary size and prime divisibility:
+\[
+  \sum_p \log |r|_p^{-1} \;=\; \log |r|_\infty.
+\]
+(Do not worry if $p$-adic numbers are rusty or new: Chapter~2 opens with a self-contained refresher on $p$-adic completions, number fields, rings of integers, and places before anything uses them formally.)
+
+Because the product formula is an \emph{equality}, it cannot rule out $a^n + b^n = c^n$ by itself. To get a contradiction, we must \emph{break} that zero-sum balance and bound $\log(c^n)$ strictly from above using the prime structure of $a^n, b^n, c^n$.
+
+\subsection{Why Roth and Schmidt go blind to \texorpdfstring{$n$}{n}-th powers}
+
+Roth's theorem and Wolfgang Schmidt's Subspace Theorem break the product formula when linear forms become $p$-adically small at a \emph{fixed} finite set of primes $S$. Yet both stall on $a^n + b^n = c^n$ for two reasons.
+
+First, the primes dividing $a, b, c$ move with the unknown solution. Second—and far deeper—classical bounds have a structural blind spot: \emph{they see only the size of a prime power, never its exponent.} Compare two numbers near $10^{100}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $M_1 = p$, a single giant prime around $10^{100}$;
+  \item $M_2 = 2^{332}$, a high power of $2$, also around $10^{100}$.
+\end{itemize}
+Both have $\sum_p \log |M|_p^{-1} \approx 230$. Any bound listening only to ordinary $p$-adic valuations cannot tell $p$ apart from $p^n$!
+
+For Fermat's Last Theorem, multiplicity is everything: coprime solutions to $A + B = C$ abound ($3 + 5 = 8$, $7 + 11 = 18$), whereas $a^n + b^n = c^n$ forces every prime factor to enter with exponent at least~$n$. To hear that exponent, we need a \emph{second $p$-adic layer}—a $p$-adic approximate derivative $D$ (built in Chapter~9 via Fontaine's ring $A_{\mathrm{inf}}/(\xi^2)$). On a simple prime $p^1$, differentiating drops $p^1$ to $p^0 = 1$, leaving zero second-layer saving. On an $n$-th power $p^n$, the rule $D(p^n) \approx n p^{n-1} D(p)$ leaves $p^{n-1}$ intact—retaining a $(1 - 1/n)$ fraction of the valuation. That contrast between $0$ and $1 - 1/n$ is the signal ATG detects.
+
+\subsection{Why generic \emph{abc} towers aren't enough}
+
+Recall that the \emph{radical} $\operatorname{rad}(N)$ of a positive integer $N$ is the product of its distinct prime factors. The Masser--Oesterl\'e \emph{abc} conjecture predicts $C \le K_\varepsilon \operatorname{rad}(ABC)^{1+\varepsilon}$ for coprime positive integers $A + B = C$. Applied to $a^n + b^n = c^n$, we have $\operatorname{rad}(a^n b^n c^n) = \operatorname{rad}(abc) < c^3$, so an explicit \emph{abc} bound implies Fermat's Last Theorem for all $n \ge N_0$.
+
+Why, then, do we \emph{not} pass through a generic effective \emph{abc} theorem? Because generic effective \emph{abc} bounds suffer two crushing penalties that inflate $N_0$ into astronomical exponential towers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Unbalanced triples.} A generic \emph{abc} bound must handle triples like $A = 1$, $B = c^n - 1$, $C = c^n$, where $\log A = 0$ starves you of primes.
+  \item \textbf{Discrete precision towers.} Earlier discrete Witt-vector constructions (which lift arithmetic modulo~$p$ to finite $p$-adic digit strings) had to pick an enormous finite precision length~$s$ and pack integers into exponentially many digits to keep rounding errors tiny, creating exponential towers for $N_0$ far beyond any computer check.
+\end{enumerate}
+
+Our proof escapes both traps. First, Part~III passes to the \emph{continuous frequency limit} over finite rings before making any global comparison, turning discrete precision levels into a continuous frequency $u \in (0, \infty)$ so a single modest band $[1, 3)$ suffices. Second, we specialize Theorem~\ref{thm:spectral} directly to $a^n + b^n = c^n$ ($1 \le a < b < c$). Because $c$ and $b$ are integers with $c > b$, we have $c \ge b + 1$, and the binomial expansion gives in one line
+\begin{align*}
+  b^n > a^n &= c^n - b^n \\
+  &\ge (b + 1)^n - b^n > n b^{n-1}.
+\end{align*}
+Dividing $b^n > n b^{n-1}$ by $b^{n-1}$ forces $b > n$, and taking logarithms gives $\log(a^n) > (1 - 1/n)\log(b^n) + \log n$ (Lemma~\ref{lem:height-lock} in Chapter~3). Unlike a generic \emph{abc} triple, a Fermat triple can never have a tiny summand: all three terms $a^n, b^n, c^n$ are locked to nearly the same log-height!
+
+\begin{eyeon}[Collapsing the cutoff straight to $n \ge 7$]
+Combining continuous frequency windows with the one-line Fermat height lock $a^n > n b^{n-1}$ drops the exponent cutoff from astronomical exponential towers straight down to $n \ge 7$ with \emph{zero computer search}. Running the exact same quadratic bound at $q = 2.45$ for $n = 5$ forces $c \le 7414$, where classical factorization leaves a single candidate triple $(391, 633, 634)$ that fails on sight.
+\end{eyeon}
+
+Only $n = 4$ and $n = 3$ remain, and Chapter~4 settles both by short classical descents.
+
+\section{Three Anchor Examples to Keep in Your Pocket}
+
+Abstract definitions stay transparent when you test each one on concrete numbers. We will revisit the following three pocket examples throughout Parts~I, II, and~III.
+
+\subsection{Anchor 1: The \texorpdfstring{$2 \times 2$}{2x2} diagonal matrix \texorpdfstring{$\operatorname{diag}(1, p^m)$}{diag(1, p\^{}m)}}
+
+Take the simplest nontrivial integer matrix, $T = \operatorname{diag}(1, p^m)$. To put numbers on the board, set $p = 5$ and $m = 3$ ($5^3 = 125$):
+\[
+  T = \begin{pmatrix} 1 & 0 \\ 0 & 125 \end{pmatrix}.
+\]
+Notice the paradox: $\gcd(1, 125) = 1$, so an ordinary divisibility test on the entries of $T$ sees nothing at all. Yet modulo $125$,
+\[
+  T \equiv \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \pmod{125}
+\]
+drops from rank~$2$ to rank~$1$! The matrix collapses onto a line modulo $5^3$ even though its entries are coprime.
+
+In Chapter~5, Proposition~\ref{prop:smith} turns this rank drop into a crisp inequality for every nonzero integer matrix $T$ of rank~$q$ with Smith normal form entries $d_1, \ldots, d_q$ (the diagonal entries after invertible integer row and column operations) and Frobenius norm $\|T\|_F = \bigl(\sum_{i,j} T_{ij}^2\bigr)^{1/2}$: for every real scale $\lambda > 0$,
+\[
+  \sum_p \log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}
+  \;\le\;
+  \lambda \log \|T\|_F.
+\]
+Plug in $T = \operatorname{diag}(1, 125)$, where $q = 2$, $d_1 = 1$, $d_2 = 125$, and $\|T\|_F = \sqrt{1^2 + 125^2} = \sqrt{15{,}626}$. At every prime $p \ne 5$, both $|1|_p$ and $|125|_p$ equal~$1$, so the summand vanishes. Only $p = 5$ survives, giving
+\[
+  \log \frac{2}{1 + 125^{-\lambda}}
+  \;\le\;
+  \lambda \log \sqrt{15{,}626}.
+\]
+Watch how $\lambda$ tunes the bound: at $\lambda = 1$, the left-hand side is $\log\tfrac{125}{63} \approx 0.685$—nearly the full $\log 2 \approx 0.693$ drop from rank~$2$ to rank~$1$—while the right-hand side is $\log\sqrt{15{,}626} \approx 4.828$. As $\lambda \to 0^+$, the left-hand side behaves like $\frac{\lambda}{2}\log 125$, half of the right-hand side $\approx \lambda\log 125$. Picture $\operatorname{diag}(1, 125)$ throughout Part~II: it is our prototype for extracting $p$-adic savings from rank collapse even when the gcd is~$1$.
+
+\subsection{Anchor 2: The imaginary quadratic point \texorpdfstring{$x = (\alpha - b^n, \alpha + b^n)$}{x = (alpha - b\^{}n, alpha + b\^{}n)}}
+
+Our second anchor powers Part~I. Given $a, b$ and an exponent $n$, set
+\begin{gather*}
+  \alpha = \sqrt{-a^n b^n}, \\
+  x = (x_0, x_1) = (\alpha - b^n,\; \alpha + b^n).
+\end{gather*}
+Why adjoin a single imaginary square root instead of plugging $(a^n, b^n)$ directly into Theorem~\ref{thm:spectral}? Because we want to turn an \emph{additive} sum $a^n + b^n$ into a \emph{multiplicative} factorization—and we need complex conjugation to split primes $50/50$ so the balance condition on $\PP^1$ holds automatically.
+
+Since Fermat's Last Theorem is true, let us test this point on a concrete \emph{non-solution}: take $(a, b) = (2, 3)$ and $n = 3$, where
+\begin{gather*}
+  a^3 = 8, \qquad b^3 = 27, \\
+  a^3 + b^3 = 35 = 5 \cdot 7.
+\end{gather*}
+Then $-a^3 b^3 = -8 \cdot 27 = -216$, so $\alpha = \sqrt{-216}$ and $x = (\sqrt{-216} - 27,\, \sqrt{-216} + 27)$. Computing three simple combinations by hand gives
+\begin{align*}
+  x_0 x_1 &= (\sqrt{-216})^2 - 27^2 \\
+  &= -216 - 729 = -27 \cdot 35, \\
+  x_1 + x_0 &= 2\sqrt{-216}, \\
+  x_1 - x_0 &= 54 = 2 \cdot 27.
+\end{align*}
+Feel what just happened: one quadratic point turned the additive equation $2^3 + 3^3 = 35$ into a pure product $x_0 x_1 = -27 \cdot 35$! Check $p = 5$ (dividing $35$): since $-216 \equiv 4 \equiv (\pm 2)^2 \pmod{5}$ and $27 \equiv 2 \pmod{5}$, the square root $\alpha$ splits into two opposite branches modulo~$5$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item on $\alpha \equiv +2 \pmod{5}$, we get $x_0 = \alpha - 27 \equiv 0 \pmod{5}$ while $x_1 \equiv 4 \not\equiv 0$, sending $z = x_0 / x_1$ to~$0$;
+  \item on $\alpha \equiv -2 \pmod{5}$, we get $x_1 = \alpha + 27 \equiv 0 \pmod{5}$ while $x_0 \equiv -4 \not\equiv 0$, sending $z = x_0 / x_1$ to~$\infty$.
+\end{itemize}
+The exact same split occurs at $p = 7$, where $-216 \equiv (\pm 1)^2 \pmod{7}$ and $27 \equiv -1 \pmod{7}$.
+
+Now replace $35$ by a hypothetical $n$-th power $c^n = a^n + b^n$. Our three identities become
+\begin{gather*}
+  x_0 x_1 = -b^n c^n, \\
+  x_1 + x_0 = 2\alpha, \qquad
+  x_1 - x_0 = 2b^n,
+\end{gather*}
+and the ratio $z = x_0/x_1 = (\sqrt{-a^n/b^n} - 1)/(\sqrt{-a^n/b^n} + 1)$ sorts every prime onto one of four rational targets: primes $p \mid c$ split $50/50$ onto $0$ and $\infty$ (carrying the full $n$-th power $c^n$, up to a factor of~$4$ when $p = 2$), primes $p \mid a$ pull $z$ toward $-1$, and primes $p \mid b$ pull $z$ toward $+1$. Meanwhile, in $\C$, $\alpha$ is purely imaginary, so $|x_0|^2 = |x_1|^2 = b^n c^n$ places $z$ squarely on the unit circle $|z| = 1$. In Chapter~3, those four balanced targets produce our contradiction for every $n \ge 7$.
+
+\subsection{Anchor 3: The two-point wire \texorpdfstring{$D_{\{x,y\}}(q)$}{D\_\{x,y\}(q)} and planar mean width}
+
+Anchor~1 worked because $2$-index matrices have Smith normal form. To compare multiple linear forms across frequency scales, ATG needs $3$-index and $k$-index \emph{tensors}, which have no Smith normal form at all. ATG tames them by placing each index (or \emph{leg}) at a point on a sheet of paper—the Euclidean plane $\R^2$—and permitting only \emph{local} linear maps acting independently at each point.
+
+The simplest nontrivial placed tensor is the \emph{two-point wire} of capacity~$q$ between two points $x, y \in \R^2$:
+\[
+  D_{\{x,y\}}(q) = \sum_{j=1}^q e_j \otimes e_j,
+\]
+where the first basis vector $e_j$ sits at $x$ and the second sits at $y$. Algebraically, this is the $q \times q$ identity matrix with its row leg pinned at $x$ and its column leg at $y$; physically, it is a cable from $x$ to $y$ carrying one of $q$ shared labels ($\log q$ nats of information).
+
+In Chapter~5, we define \emph{tensor functionals} $\Pi$ obeying scalar normalization ($\Pi(1) = 0$), tensor additivity, local monotonicity, and a direct-sum law calibrated by the planar geometry of $\R^2$. Under every such functional, a wire's cost is its Euclidean length times $\log q$:
+\[
+  \Pi\bigl(D_{\{x,y\}}(q)\bigr) \;=\; \|x - y\|_2 \log q.
+\]
+What if we share the same label $j \in \{1, \ldots, q\}$ simultaneously across a finite set $S \subset \R^2$ of points, forming $D_S(q) = \sum_{j=1}^q \bigotimes_{v \in S} e_j$? Then Euclidean distance is replaced by the \emph{normalized mean width} $W(S)$, which by Cauchy's perimeter formula (Lemma~\ref{lem:mean-width}) equals \emph{half the perimeter of the convex hull of~$S$}: $W(\{x\}) = 0$ for one point, $W(\{x,y\}) = \|x - y\|_2$ for a pair (counting the segment back and forth), and $W(S) = 3/2$ for a unit equilateral triangle.
+
+\begin{center}
+\setlength{\unitlength}{0.88pt}
+\begin{picture}(248,90)(0,-14)
+  \put(58,68){\makebox(0,0){\small Two-point wire $D_{\{x,y\}}(q)$}}
+  \put(190,68){\makebox(0,0){\small Convex hull of $S$}}
+  \linethickness{0.8pt}
+  \put(24,18){\line(1,0){68}}
+  \put(24,18){\circle*{4}}
+  \put(92,18){\circle*{4}}
+  \put(24,6){\makebox(0,0){\footnotesize $x$}}
+  \put(92,6){\makebox(0,0){\footnotesize $y$}}
+  \put(58,28){\makebox(0,0){\footnotesize $\|x - y\|_2$}}
+  \put(58,-9){\makebox(0,0){\footnotesize $\Pi = \|x - y\|_2 \log q$}}
+  \put(156,6){\line(1,0){66}}
+  \put(156,6){\line(1,3){12}}
+  \put(168,42){\line(5,-1){45}}
+  \put(213,33){\line(1,-3){9}}
+  \put(156,6){\circle*{4}}
+  \put(222,6){\circle*{4}}
+  \put(168,42){\circle*{4}}
+  \put(213,33){\circle*{4}}
+  \put(190,22){\makebox(0,0){\footnotesize $\frac{1}{2}\operatorname{perim}$}}
+  \put(190,-9){\makebox(0,0){\footnotesize $\Pi = W(S)\log q$}}
+\end{picture}
+\end{center}
+
+\begin{intuition}[Teleporting a leg with a wire]
+Because $D_{\{x,y\}}(q)$ costs $\|x - y\|_2 \log q$, we can move any $q$-dimensional leg of any tensor $T$ from $x$ to $y$ by tensoring $T$ with $D_{\{x,y\}}(q)$ and contracting the two legs locally at~$x$. Since local contraction cannot increase $\Pi$, moving a leg changes $\Pi(T)$ by at most $\|x - y\|_2 \log q$. Pinning indices to $\R^2$ hands us Lipschitz continuity, perimeter inequalities, and—inside an angular sector in Chapter~7—Shannon entropy!
+\end{intuition}
+
+Keep these three anchors handy—$\operatorname{diag}(1, p^m)$, the quadratic point $(\alpha - b^n, \alpha + b^n)$, and the wire $D_{\{x,y\}}(q)$—and every abstract step ahead will feel concrete.
+
+\section{How to Read This Book (The Three-Part Map)}
+
+We present the proof \emph{punchline first}, so you watch Fermat's Last Theorem fall before opening the engine underneath.
+
+\paragraph{Part~I: The Punchline (Chapters~2--4).}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Chapter~2} gives a self-contained refresher on $p$-adic numbers, completions ($\Qp, \Qpbar, \Cp$), number fields, rings of integers, and places, defines two-layer jets and unimodular flags, and states the balanced spectral height inequality on $\PP^1$ (Theorem~\ref{thm:spectral}).
+  \item \textbf{Chapter~3} takes Theorem~\ref{thm:spectral} as a black box and proves FLT for all $n \ge 7$ (Theorem~\ref{thm:flt-ge7}) via the height lock, Anchor~2, a near-scalar Gram matrix, and the band $[1, 3)$—including the wild prime $p = 2$.
+  \item \textbf{Chapter~4} closes $n = 5, 4, 3$. For $n = 5$ (Theorem~\ref{thm:flt-5}), the same quadratic bound at $q = 2.45$ forces $c \le 7414$, where Abel's factorization leaves one candidate $(391, 633, 634)$ that fails by size (no $\Z[\sqrt{5}]$ descent needed). Classical descents finish $n = 4$ and $n = 3$.
 \end{itemize}
 
-This book aims to give a completely self-contained, readable, modularity-free proof of Fermat's Last Theorem using this pure-ATG mechanism—without passing through Beal's conjecture, without generic \emph{abc} exponential towers, and without any computer search.
+\paragraph{Part~II: Placed Tensors and Simultaneous Adelic Comparison (Chapters~5--7).}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Chapter~5} proves the Smith matrix inequality (Anchor~1), defines placed tensors and Cauchy's perimeter formula for mean width (Anchor~3), and derives the four workhorse consequences of tensor functionals.
+  \item \textbf{Chapter~6} introduces Strassen's \emph{asymptotic spectrum} and proves \emph{Simultaneous Adelic Comparison} (Theorem~\ref{thm:simultaneous}), comparing one planar geometric functional against $p$-adic functionals at all primes simultaneously.
+  \item \textbf{Chapter~7} confines legs to an angular sector of $\R^2$, where downward copying is free and upward copying incurs a \emph{cone cost} governed by Shannon entropy.
+\end{itemize}
 
-We start with the punchline. In this first part, we state the single balanced $\PP^1$ spectral height inequality produced by ATG (Theorem~\ref{thm:spectral}), and we show in just a few pages of elementary algebra that applying it to \emph{one imaginary quadratic number}
-\[
-  z = \frac{\sqrt{-a^n / b^n} - 1}{\sqrt{-a^n / b^n} + 1}
-\]
-immediately eliminates every exponent $n \ge 7$—leaving only the classical nineteenth-century cases $n = 3, 4, 5$. Parts~II and~III will then unpack and prove Theorem~\ref{thm:spectral} from scratch.
+\paragraph{Part~III: Frequency Windows, Two-Layer Jets, and the Spectral Inequality (Chapters~8--10).}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Chapter~8} takes the continuous frequency limit over finite quotient rings (generalizing $\Z/p^N\Z$ as $N \to \infty$), builds the radial Bose measure, and proves the \emph{Window Product Formula} (Theorem~\ref{thm:window-pf}), banishing exponential towers.
+  \item \textbf{Chapter~9} lifts from one $p$-adic layer to two via Fontaine's infinitesimal period ring $A_{\mathrm{inf}}/(\xi^2)$, deriving the three-piece local gain integral $\psi_F(I)$.
+  \item \textbf{Chapter~10} clears the last two hurdles: \emph{bilinear calibration} (taming an abstract Strassen cold price via packet trees) and \emph{neutral substitution} (moving local flags at each prime to the left-hand side, where balance enters via the classical prime number theorem with de la Vall\'ee Poussin's zero-free region), completing the proof of Theorem~\ref{thm:spectral}.
+\end{itemize}
+
+\paragraph{A note on formal verification.}
+Every step of the complete proof—both Part~I's quadratic-ATG proof of Fermat's Last Theorem for all $n \ge 3$ and Parts~II--III's underlying spectral inequality—is formally verified end-to-end in our companion Lean~4 repository. The entire proof compiles under only Lean's standard foundational axioms (propositional extensionality, classical choice, and quotients), with zero unfinished placeholders and zero modular forms. You will find zero raw Lean code in this book: the formalization serves quietly behind the scenes as an airtight safety net for every constant, sign, and $p = 2$ edge case.
+
+Turn the page to Chapter~2 for our $p$-adic refresher and the exact statement of Theorem~\ref{thm:spectral}.
