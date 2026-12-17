@@ -1,109 +1,547 @@
 %==============================================================================
-\chapter{Closing the Small Exponents $n = 5, 4, 3$}
+\chapter{Closing the Small Exponents \texorpdfstring{$n = 5, 4, 3$}{n = 5, 4, 3}}
 %==============================================================================
 
-Every integer $n \ge 3$ is divisible by $4$ or by an odd prime $p$. Chapter~3 eliminated every odd prime $p \ge 7$ (and every multiple thereof) in one shot. Only three exponents remain: $n = 5$, $n = 4$, and $n = 3$.
+Chapter~3 eliminated every exponent $n \ge 7$ in one shot using a single imaginary quadratic field and the frequency band $I = [1, 3)$. Since every integer $n \ge 3$ is divisible by~$4$ or by an odd prime~$p$—and $a^{km} + b^{km} = c^{km}$ immediately yields $(a^k)^m + (b^k)^m = (c^k)^m$—only three exponents remain: $n = 5$, $n = 4$, and $n = 3$ (with $n = 6$ falling at once as a multiple of~$3$).
 
-Amazingly, we do \emph{not} even need Dirichlet and Legendre's 1825 descent in $\Z[\sqrt{5}]$ for $n = 5$: our exact same quadratic ATG bound from Chapter~3 already forces $c \le 7414$, and a short high-school-algebra factorization eliminates every triple below $7414$ down to a single candidate! For $n = 4$ and $n = 3$, we give clean, self-contained versions of Fermat's and Euler's classic descents.
+At $n = 5$, a surprise awaits: we do \emph{not} need Dirichlet and Legendre's 1825 descent in $\Z\bigl[\frac{1+\sqrt{5}}{2}\bigr]$. Simply tightening our Chapter~3 band from $[1, 3)$ to $[1, 2.45)$ lets the \emph{exact same} quadratic point force $c \le 7414$, and Abel's elementary fifth-power factorization collapses all of $c \le 7414$ into nine triples and one lone arithmetic ghost, $(391, 633, 634)$, that dies on sight. For $n = 4$ and $n = 3$, we give clean, completely self-contained proofs of Fermat's and Euler's classic descents, then assemble all four cases into Fermat's Last Theorem for every $n \ge 3$.
 
-\section{The Exponent $n = 5$ via Quadratic ATG and Abel's Factorization}
+%------------------------------------------------------------------------------
+\section{Why \texorpdfstring{$q = 3$}{q = 3} Stalls at \texorpdfstring{$n = 5$}{n = 5}, and the Two-Piece Score}
+%------------------------------------------------------------------------------
+
+Suppose $1 \le a < b < c$ are pairwise coprime positive integers with $a^5 + b^5 = c^5$. Every local jet calculation of Section~\ref{sec:jets}—including the $p = 2$ cancellation and the splitting of every $p \mid c$ in $K = \Q(\sqrt{-a^5 b^5})$—still holds verbatim at $n = 5$, because $m_c - 1 - 2e_2 \ge 2 > 0$ (at $2 \mid c$), $m_{a,b}/2 - 1 - e_2 \ge \frac{1}{2} > 0$ (at $p \mid ab$), and $2^5 \equiv 0 \pmod 8$ for Hensel's lemma.
+
+What breaks at $n = 5$ is the depth of the second jet layer $t = d_v/c_v$, which drops from $6/7$ to $4/5$ at odd $p \mid c$ and from $5/7$ to $3/5$ at $p \mid ab$. Plugging $t = 3/5$ and $S \ge \frac{1}{2}\log 2$ into Chapter~3's $q = 3$ upper breakpoint formula (Lemma~\ref{lem:interior}) gives
+\begin{align*}
+  u_2 = \frac{2c_v - d_v}{w_v}
+      &= e^{S/2}\sqrt{\frac{3(2 - 3/5)}{3/5}} \\
+      &\ge 2^{1/4}\sqrt{7} \;\approx\; 3.146 \;>\; 3.
+\end{align*}
+The third piece $2c_v/u - w_v$ has slid past the upper edge of $[1, 3)$! Even switching $p \mid ab$ to a two-piece weight at $q = 3$ yields $r_c \approx 0.6971$ and $r_a, r_b \approx 0.3364$, so the leading coefficient on $\log(b^5)$ comes out to
+\begin{align*}
+  r_c + \frac{r_b}{2} + \frac{2}{5}r_a - 1
+  &\approx 0.69706 + 0.16820 + 0.13456 - 1 \\
+  &\approx -0.0002 \;<\; 0,
+\end{align*}
+missing victory by two parts in ten thousand!
+
+Tightening the band from $q = 3$ down to $q = 2.45 = 49/20$ cures this at once. At $p \mid c$, trimming the steeply decaying tail $[2.45, 3)$ boosts the normalized rate $r_c$ from $0.6971$ to $0.7360$ ($+0.0389$); at $p \mid ab$, the two-piece rate slips only from $0.3364$ to $0.3031$ (costing $\frac{9}{10} \cdot 0.0333 \approx 0.0300$). The leading coefficient swings from $-0.0002$ to a solid $+0.0088 > 0$!
+
+\begin{center}
+\setlength{\unitlength}{0.78pt}
+\begin{picture}(266,104)(-12,-12)
+  % Left: 3-piece (p | c)
+  \linethickness{0.7pt}
+  \put(0,14){\vector(1,0){110}}
+  \put(0,0){\vector(0,1){82}}
+  \put(113,14){\makebox(0,0)[l]{\footnotesize $u$}}
+  \put(0,86){\makebox(0,0)[b]{\footnotesize $g(u)$}}
+  \put(18,11){\line(0,1){6}}
+  \put(18,3){\makebox(0,0){\footnotesize $1$}}
+  \put(44,11){\line(0,1){6}}
+  \put(44,3){\makebox(0,0){\footnotesize $u_1$}}
+  \put(72,11){\line(0,1){6}}
+  \put(72,3){\makebox(0,0){\footnotesize $u_2$}}
+  \put(94,11){\line(0,1){6}}
+  \put(94,3){\makebox(0,0){\footnotesize $q$}}
+  \multiput(18,18)(0,6){8}{\line(0,1){3}}
+  \multiput(44,18)(0,6){8}{\line(0,1){3}}
+  \multiput(72,18)(0,6){5}{\line(0,1){3}}
+  \multiput(94,18)(0,6){3}{\line(0,1){3}}
+  \linethickness{1.4pt}
+  \put(18,66){\line(1,0){26}}
+  \qbezier(44,66)(57,57)(72,49)
+  \qbezier(72,49)(83,41)(94,33)
+  \put(31,74){\makebox(0,0){\scriptsize $w$}}
+  \put(59,64){\makebox(0,0){\scriptsize $d/u$}}
+  \put(56,-9){\makebox(0,0){\footnotesize $p \mid c$: 3-piece ($u_2 \le q$)}}
+  % Right: 2-piece (p | ab)
+  \linethickness{0.7pt}
+  \put(142,14){\vector(1,0){110}}
+  \put(142,0){\vector(0,1){82}}
+  \put(255,14){\makebox(0,0)[l]{\footnotesize $u$}}
+  \put(142,86){\makebox(0,0)[b]{\footnotesize $g(u)$}}
+  \put(160,11){\line(0,1){6}}
+  \put(160,3){\makebox(0,0){\footnotesize $1$}}
+  \put(194,11){\line(0,1){6}}
+  \put(194,3){\makebox(0,0){\footnotesize $e^S$}}
+  \put(236,11){\line(0,1){6}}
+  \put(236,3){\makebox(0,0){\footnotesize $q$}}
+  \multiput(160,18)(0,6){7}{\line(0,1){3}}
+  \multiput(194,18)(0,6){7}{\line(0,1){3}}
+  \multiput(236,18)(0,6){5}{\line(0,1){3}}
+  \linethickness{1.4pt}
+  \put(160,60){\line(1,0){34}}
+  \qbezier(194,60)(214,50)(236,42)
+  \put(177,68){\makebox(0,0){\scriptsize $w$}}
+  \put(216,58){\makebox(0,0){\scriptsize $d'/u$}}
+  \put(198,-9){\makebox(0,0){\footnotesize $p \mid ab$: 2-piece ($q < u_2$)}}
+\end{picture}
+\end{center}
+
+\begin{intuition}[Why tightening the band helps $n = 5$]
+Think of $I = [1, q)$ as an averaging window. Primes $p \mid c$ carry the richest harvest ($d/c \ge 4/5$, near-zero fee), and their integrand drops sharply once the third piece $2c/u - w$ takes over near~$q$. Trimming the window from $q = 3$ to $q = 2.45$ concentrates more budget on the high plateau at $p \mid c$ while keeping $p \mid ab$ cleanly in the two-piece regime.
+\end{intuition}
+
+We record both local score formulas for an arbitrary band $I = [1, q)$ ($q > 1$).
+
+\begin{lemma}[General three-piece score on {$[1, q)$}]\label{lem:score-3piece-q}
+Let $q > 1$, let $F$ be a flag with $c \ge d > 0$, and let $S \ge 0$. Set $w = e^{-S/2}\sqrt{d(2c - d)/q}$. If $1 \le d/w$ and $(2c - d)/w \le q$, then
+\begin{equation}\label{eq:score-3piece-q}
+  \frac{\psi_F([1, q)) - w S}{1 - 1/q}
+  \;=\;
+  \frac{2e^{-S/2}\sqrt{qd(2c - d)} - 2c}{q - 1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Repeat Lemma~\ref{lem:score3} with~$q$ in place of~$3$: writing $u_1 = d/w$ and $u_2 = (2c - d)/w$ (so $1 \le u_1 \le u_2 \le q$), integrating $w$, $d/u$, and $2c/u - w$ across $[1, u_1]$, $[u_1, u_2]$, and $[u_2, q)$ yields
+\begin{align*}
+  \psi_F([1, q)) - wS
+  &= w(\log u_1 + \log u_2 - \log q - S) \\
+  &\quad + 2w - \frac{2c}{q}.
+\end{align*}
+Because $u_1 u_2 = d(2c - d)/w^2 = q e^S$, the log bracket vanishes identically. Dividing $2w - 2c/q$ by $\operatorname{width}([1, q)) = (q - 1)/q$ yields~\eqref{eq:score-3piece-q}.
+\end{proof}
+
+At $p \mid ab$, one subtlety deserves care: if $p$ divides $a$ to a high power ($v_p(a)$ large), then $d_v/c_v = 1 - 2/(5v_p(a))$ nears~$1$, which would pull $(2c_v - d_v)/w$ back inside $[1, 2.45)$ if we used $d_v$ directly. Replacing $d_v$ by the \emph{uniform floor} $d' = \frac{3}{5}c_v \le d_v$ avoids this completely: it only lowers the integrand, keeps $(2c_v - d')/w > 2.45$ uniformly for every prime power $p^k \mid ab$, and makes $w_v = \frac{3}{5}c_v e^{-S}$ linear in $\log a, \log b$.
+
+\begin{lemma}[Two-piece proxy score on {$[1, q)$}]\label{lem:score-2piece-q}
+Let $q > 1$, let $F$ be a flag with $c \ge d \ge d' > 0$, and let $S \ge 0$ satisfy $e^S \le q$. Set $w = d' e^{-S}$. If $wq \le 2c - d'$, then
+\begin{equation}\label{eq:score-2piece-q}
+  \frac{\psi_F([1, q)) - w S}{1 - 1/q}
+  \;\ge\;
+  \frac{q}{q - 1}\,d'\!\left(e^{-S} - \frac{1}{q}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $1 \le e^S = d'/w \le q$, we bound the integrand $g(u)$ from below on $[1, e^S]$ and $[e^S, q)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item For $u \in [1, e^S]$: $w \le d'/u \le d/u \le c/u$, so $2w \le 2c/u$ and $g(u) \ge w$.
+  \item For $u \in [e^S, q)$: $d'/u \le w$, $d'/u \le d/u$, and $wu \le wq \le 2c - d'$ gives $d'/u \le 2c/u - w$, so $g(u) \ge d'/u$.
+\end{itemize}
+Integrating against $du/u$ gives $\psi_F([1, q)) \ge wS + d'(e^{-S} - 1/q)$. Subtracting $wS$ cancels the fee identically, and dividing by $(q - 1)/q$ gives~\eqref{eq:score-2piece-q}.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\section{Quadratic ATG Clamps \texorpdfstring{$n = 5$}{n = 5} to \texorpdfstring{$c \le 7414$}{c <= 7414}}
+%------------------------------------------------------------------------------
+
+We now run Chapter~3's quadratic construction on $I = [1, 49/20)$ to trap any hypothetical fifth-power solution below $7414$.
+
+\begin{proposition}[Height ceiling for $n = 5$]\label{prop:flt5-ceiling}
+Let $1 \le a < b < c$ be pairwise coprime positive integers with $a^5 + b^5 = c^5$. Then $c \le 7414$ (and hence $b \le 7413$).
+\end{proposition}
+
+Assume $c \ge 7415$. Keep Chapter~3's setup at $n = 5$ ($K = \Q(\sqrt{-a^5 b^5})$, $x = (\alpha - b^5, \alpha + b^5)$, padded matrix~$L$, and flags $F_v$ of Table~\ref{tab:flags}), and fix $I = [1, q)$ with $q = 49/20 = 2.45$, $\operatorname{width}(I) = \frac{29}{49}$. Writing $\varepsilon = \log(\lambda_+/\lambda_-)$, the eigenbasis formulas in the proof of Lemma~\ref{lem:metric} (which hold for every $n \ge 1$) give fee bounds $S_c^* = \frac{\varepsilon}{4}$, $S_a^* = \frac{1}{2}\log 2 + \frac{\varepsilon}{4}$, and $S_b^* = \frac{1}{2}\log 2$. Choose active weights
+\begin{align}
+  w_v &= e^{-S_c^*/2}\sqrt{\frac{d_v(2c_v - d_v)}{49/20}}
+         && (p \mid c), \label{eq:w5-c} \\
+  w_v &= \frac{3}{5}\,c_v\,e^{-S_v^*}
+         && (p \mid a \text{ or } p \mid b), \label{eq:w5-ab}
+\end{align}
+with $w_v = 0$ outside $p \mid abc$.
+
+\begin{lemma}[Metric precision and balance for $n = 5$]\label{lem:flt5-metric-balance}
+If $c \ge 7415$, then $b^5 > 10^{19}$, $b > 512$, and $\varepsilon \le 10^{-8}$. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $j = \frac{1}{2}\log(\lambda_+ \lambda_-) \le 10\log b + 2\log 2 + 10^{-8}$;
+  \item every $p \mid c$ splits equally between $(0, 1)$ and $(1, 0)$, and balance~\eqref{eq:balance} holds on $I = [1, 49/20)$ with $\rho = 3 > \frac{29}{49} = \operatorname{width}(I)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} From $c \ge 7415$ we deduce $b^5 > 10^{19}$, crushing $\varepsilon$ below $10^{-8}$ and giving~(i); then we sum~\eqref{eq:w5-c}--\eqref{eq:w5-ab} over $p \mid abc$ to verify $\frac{W}{2} - W(\ell) > 3$ for all four target lines.
+
+Since $2b^5 > c^5 \ge 7415^5 > 2 \cdot 10^{19}$, we have $b^5 > 10^{19}$, hence $b > 512$ ($512^5 < 3.6 \cdot 10^{13}$), $\log b > 9\log 2 > 6$, and $\log c > \log 7414 > 8.9107$. By the general padding bounds in the proof of Lemma~\ref{lem:metric}, $\varepsilon < \frac{\sqrt{2}}{b^5} + \frac{1}{2b^{10}} < 10^{-8}$, and $j \le 2\log(b^5) + 2\log 2 + \frac{1}{4b^{10}} + \frac{\varepsilon}{2} \le 10\log b + 2\log 2 + 10^{-8}$, giving~(i). Note $e^{-S_b^*} = 2^{-1/2} \in (0.7071, 0.71)$, $e^{-S_a^*} \le 0.71$, and $e^{-S_c^*/2} \ge 1 - \frac{1}{8}\cdot 10^{-8}$.
+
+For~(ii), every $p \mid c$ splits into two conjugate places targeting $(0, 1)$ and $(1, 0)$ with equal weight $W_0 = \frac{1}{2}W_c$, by the splitting proof of Lemma~\ref{lem:balance-ge7} (at $p = 2$, $2^5 \mid c^5$ gives $-a^5 b^5 \equiv 1 \pmod 8$). Summing~\eqref{eq:w5-ab} with $c_v = \frac{5}{2}v_p(\cdot)\log p$ gives exact closed forms:
+\begin{align*}
+  W_a &= \frac{3}{2}\,e^{-S_a^*}\log a \;\le\; 1.1\log c, \\
+  W_b &= \frac{3}{2}\,e^{-S_b^*}\log b \;\in\; \bigl[1.05\log b,\; 1.1\log c\bigr].
+\end{align*}
+At $p \mid c$ ($m = 5v_p(c) \ge 5$): for odd~$p$, $(m - 1)(m + 1) \ge \frac{24}{25}m^2$ and $\sqrt{96/245} > 0.625$ give $w_v \ge 0.62\,m\log p = 3.1\,v_p(c)\log p$; for $p = 2$, $(m - 3)(m - 1) - (m - \frac{11}{5})^2 = \frac{2}{5}m - \frac{46}{25} \ge \frac{4}{25} > 0$ and $\sqrt{20/49} > 0.63$ give $w_2 \ge 0.62(m - \frac{11}{5})\log 2 > 3.1\,v_2(c)\log 2 - 1$. Summing gives $W_c \ge 3.1\log c - 1$, so $W_0 \ge 1.55\log c - 0.5$. Checking all four target lines ($\log b > 6$, $\log c > 8.91$; any untargeted line has $W(\ell) = 0$, giving $\frac{W}{2} > \frac{W}{2} - W_0$):
+\begin{align*}
+  \frac{W}{2} - W_0 &= \frac{W_a + W_b}{2} \ge \frac{W_b}{2} > 3.15, \\
+  \frac{W}{2} - W_a &\ge W_0 - \frac{W_a}{2} > 8.41, \\
+  \frac{W}{2} - W_b &\ge W_0 - \frac{W_b}{2} > 8.41,
+\end{align*}
+all exceeding $\rho = 3 > \frac{29}{49} = \operatorname{width}(I)$.
+\end{proof}
+
+\begin{lemma}[Per-unit score rates and the $2 \mid c$ surplus at $q = 2.45$]\label{lem:flt5-rates}
+Under $c \ge 7415$, set $r_c = 0.73603$ and $r_{ab} = 0.303066$. At every active place $v \mid p$, the normalized gain $\frac{\psi_{F_v}(I) - w_v S_v}{29/49}$ is at least:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $r_c\,m_c\log p$ at odd $p \mid c$, and $(r_c\,m_c - 2)\log 2$ at $p = 2 \mid c$ (fully paid by the $+2\log 2$ refund in~\eqref{eq:delta-sum});
+  \item $\frac{1}{2}r_{ab}\,m_a\log p$ at $p \mid a$ and $\frac{1}{2}r_{ab}\,m_b\log p$ at $p \mid b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Check the 3-piece breakpoints at $p \mid c$ and the 2-piece proxy inequalities at $p \mid ab$, then evaluate~\eqref{eq:score-3piece-q} and~\eqref{eq:score-2piece-q} using elementary quadratic lower bounds.
+
+\emph{Primes $p \mid c$ (3-piece).}
+Here $m_c \ge 5$, so $\tau = d_v/c_v \in [2/3, 1)$, giving
+\begin{align*}
+  \frac{d_v}{w_v} &= e^{S_c^*/2}\sqrt{\frac{2.45\,\tau}{2 - \tau}} \\
+                  &\ge\; \sqrt{\frac{2.45}{2}} \;>\; 1.10 \;>\; 1, \\
+  \frac{2c_v - d_v}{w_v} &= e^{S_c^*/2}\sqrt{\frac{2.45(2 - \tau)}{\tau}} \\
+                         &\le\; e^{10^{-8}/8}\sqrt{4.90} \;<\; 2.22 \;<\; 2.45.
+\end{align*}
+Thus Lemma~\ref{lem:score-3piece-q} applies with $S = S_c^*$ ($e^{-S_c^*/2} \ge 1 - \frac{1}{8}\cdot 10^{-8}$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Odd $p \mid c$:} $d_v(2c_v - d_v) = (m_c^2 - 1)(\log p)^2 \ge \frac{24}{25}m_c^2(\log p)^2$. Since $e^{-S_c^*/2}\sqrt{2.45 \cdot \frac{24}{25}} > 1.533622$, \eqref{eq:score-3piece-q} yields a normalized gain $\ge \frac{2(1.533622) - 2}{1.45}\,m_c\log p > 0.73603\,m_c\log p$.
+  \item \emph{$p = 2 \mid c$:} set $u = m_c - 2 \ge 3$, so $c_2 = u\log 2$ and $d_2 = (u - 1)\log 2$. For all $u \ge 3$, $(u - 1)(u + 1) - (u - \frac{1}{5})^2 = \frac{2}{5}u - \frac{26}{25} > 0$, whence $\sqrt{d_2(2c_2 - d_2)} \ge (u - \frac{1}{5})\log 2$. Using $e^{-S_c^*/2}\sqrt{2.45} > 1.565246$, \eqref{eq:score-3piece-q} gives
+  \begin{align*}
+    \frac{2\bigl(1.565246(u - \frac{1}{5}) - u\bigr)}{1.45}\log 2
+    &> (0.7796\,u - 0.4318)\log 2 \\
+    &> \bigl(0.73603(u + 2) - 2\bigr)\log 2,
+  \end{align*}
+  since $0.7796 > 0.73603$ and $-0.4318 > -0.52794 = 2r_c - 2$.
+\end{itemize}
+
+\emph{Primes $p \mid a$ or $p \mid b$ (2-piece proxy).}
+Here $c_v = \frac{m}{2}\log p$ and $d_v = (\frac{m}{2} - 1)\log p \ge \frac{3}{5}c_v = d'$. Since $e^{S_v^*} \le \sqrt{2}\,e^{10^{-8}/4} < 1.42 < 2.45$ and $w_v q \le \frac{3}{5}(0.71)(2.45)\,c_v < 1.05\,c_v < \frac{7}{5}c_v = 2c_v - d'$, Lemma~\ref{lem:score-2piece-q} applies. Using $e^{-S_v^*} > 0.7071067$, \eqref{eq:score-2piece-q} gives
+\begin{align*}
+  \frac{49}{29}\cdot\frac{3}{5}\!\left(0.7071067 - \frac{20}{49}\right)\!c_v
+  &>\; 0.303066\,c_v \\
+  &=\; \frac{r_{ab}}{2}\,m\log p. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{ll}
+\hline
+Term (divided by $29/49$) & Bound / Value at $n = 5$ \\
+\hline
+Harvest at $p \mid c$ & $\ge 0.73603\log(c^5)$ ($- 2\log 2$ if $2 \mid c$) \\
+Harvest at $p \mid a, b$ & $\ge \frac{1}{2}(0.303066)\log(a^5 b^5)$ \\
+Refund $2\sum_v n_v \delta_v$ & $= \log(b^5)$ ($+ 2\log 2$ if $2 \mid c$) \\
+\hline
+Height ceiling $j$ & $\le 2\log(b^5) + 2\log 2 + 10^{-8}$ \\
+Sensor constant & $2\log(2.45) + 4\theta(2.45) < -0.75297$ \\
+\hline
+\end{tabular}
+\caption{Ledger for Theorem~\ref{thm:spectral} at $n = 5$ and $I = [1, 2.45)$, divided by $\frac{29}{49}$.}\label{tab:ledger-n5}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flt5-ceiling}]
+\emph{Game plan.} Plug Table~\ref{tab:ledger-n5} into Theorem~\ref{thm:spectral}, cancel the $2 \mid c$ terms and $5\log b$, and bound $a, b, c$ uniformly by $c - 1$; the result fails for $c - 1 \ge 7414$.
+
+Apply Theorem~\ref{thm:spectral} on $I = [1, 49/20)$ (balance holds by Lemma~\ref{lem:flt5-metric-balance}(ii)) and divide by $\frac{29}{49}$. By Lemma~\ref{lem:flt5-rates} and~\eqref{eq:delta-sum}, the $-2\log 2$ deficit when $2 \mid c$ cancels the $+2\log 2$ refund identically. Cancelling $5\log b$ against Lemma~\ref{lem:flt5-metric-balance}(i) gives
+\begin{align}
+  r_c\cdot 5\log c &+ \frac{r_{ab}}{2}\cdot 5\log a
+                     + \left(\frac{r_{ab}}{2} - 1\right)\cdot 5\log b \nonumber \\
+                   &\le\; 2\log 2 + 10^{-8}
+                     + 2\log\frac{49}{20} + 4\theta\!\left(\frac{49}{20}\right).
+                     \label{eq:n5-master}
+\end{align}
+By~\eqref{eq:theta} at $q = 49/20$, $2\log\frac{49}{20} + 4\theta(\frac{49}{20}) = 2(1 - \gamma + \frac{78}{29}\log\frac{49}{20} - \log\frac{29}{20} - \log(2\pi e)) < -0.75297$, so the right-hand side of~\eqref{eq:n5-master} is $< 2\log 2 + 10^{-8} - 0.75297 < 0.63525$.
+
+Now eliminate $a$ and $b$ using $b \le c - 1 < c$: since $r_c > 0$ and $\frac{r_{ab}}{2} - 1 < 0$, we have $r_c\cdot 5\log c > r_c\cdot 5\log(c - 1)$ and $(\frac{r_{ab}}{2} - 1)\cdot 5\log b \ge (\frac{r_{ab}}{2} - 1)\cdot 5\log(c - 1)$; meanwhile, $a^5 = c^5 - b^5 \ge c^5 - (c - 1)^5 > 5(c - 1)^4$ (by the binomial theorem), so $5\log a > \log 5 + 4\log(c - 1)$. Substituting into~\eqref{eq:n5-master} with $r_c = 0.73603$ and $r_{ab} = 0.303066$ gives
+\[
+  0.043947\,\log(c - 1) + 0.151533\,\log 5 \;<\; 0.63525.
+\]
+Yet $c - 1 \ge 7414$ implies $\log(c - 1) > 8.9107$ and $\log 5 > 1.6094$, giving $0.043947(8.9107) + 0.151533(1.6094) > 0.39159 + 0.24387 = 0.63546 > 0.63525$—contradiction! Hence $c \le 7414$.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\section{Abel's Fifth-Power Sieve for \texorpdfstring{$n = 5$}{n = 5}}
+%------------------------------------------------------------------------------
+
+Proposition~\ref{prop:flt5-ceiling} traps any solution inside $1 \le a < b < c \le 7414$. Checking all $27.5$ million pairs $(a, b)$ by hand is out of the question—and unnecessary! In 1823, a twenty-year-old Niels Henrik Abel noticed that rewriting $a^5 + b^5 = c^5$ as
+\begin{align}
+  a^5 &= (c - b)\,\Phi(c, b), \nonumber \\
+  b^5 &= (c - a)\,\Phi(c, a), \label{eq:abel-factors} \\
+  c^5 &= (a + b)\,\Phi(a, -b), \nonumber
+\end{align}
+with $\Phi(x, y) = x^4 + x^3 y + x^2 y^2 + x y^3 + y^4$, forces the three combinations $A = c - b$, $B = c - a$, and $C = a + b$ to be exact fifth powers (or $625$ times a fifth power). Below $14{,}828$, barely half a dozen such integers exist.
+
+\begin{eyeon}[Abel's fifth-power bottleneck]
+Quadratic ATG traps $c \le 7414$; Abel's factorization traps $A, B, C$ inside the six-element list $\{1,\allowbreak 32,\allowbreak 243,\allowbreak 625,\allowbreak 1024,\allowbreak 7776\}$. Together they collapse $27.5$ million pairs into just \emph{nine} candidate triples—checkable with a pencil in thirty seconds.
+\end{eyeon}
+
+\begin{lemma}[Abel's fifth-power dichotomy]\label{lem:abel-dichotomy}
+Let $x, y \in \Z$ be coprime with $d = x - y > 0$ and $x^5 - y^5 = z^5$ for some $z \in \Z_{>0}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item $\Phi(x, y)$ is positive and odd, and $\gcd(d, \Phi(x, y))$ divides~$5$;
+  \item if $5 \nmid d$, then $d = u^5$ for some positive integer~$u$ with $5 \nmid u$;
+  \item if $5 \mid d$, then $v_5(\Phi(x, y)) = 1$ and $d = 5^4 u^5 = 625 u^5$ for some $u \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Write $\Phi(x, y) \equiv 5y^4 \pmod{x - y}$ to pin $\gcd(d, \Phi(x, y)) \mid 5$, check parity directly, and expand $x = y + 5m$ modulo~$25$ when $5 \mid d$ to strip the single factor of~$5$ off $\Phi(x, y)$.
+
+Since $d\Phi(x, y) = z^5 > 0$ and $d > 0$, we have $\Phi(x, y) > 0$. Because $\gcd(x, y) = 1$, $x$ and $y$ are either both odd ($\Phi$ sums five odd integers) or of opposite parity (one odd fourth power plus four even terms); either way $\Phi(x, y)$ is odd. Direct expansion confirms
+\begin{align*}
+  \Phi(x, y)
+  &= (x - y)\bigl(x^3 + 2x^2 y + 3x y^2 + 4y^3\bigr) \\
+  &\quad + 5y^4.
+\end{align*}
+Let $g = \gcd(d, \Phi(x, y))$. Then $g \mid 5y^4$, yet $\gcd(g, y) = 1$ (a prime dividing $g$ and~$y$ also divides $x = (x - y) + y$, contradicting $\gcd(x, y) = 1$), so $g \mid 5$, proving~(i).
+
+If $5 \nmid d$, then $g = 1$. Since $d\Phi(x, y) = z^5$ with coprime positive factors, unique factorization in~$\Z$ gives $d = u^5$ ($5 \nmid u$), proving~(ii).
+
+If $5 \mid d$, write $x = y + 5m$ ($m \in \Z$). Expanding gives
+\begin{align*}
+  \Phi(y + 5m, y)
+  &= 5y^4 + 25\bigl(2y^3 m + 10y^2 m^2 \\
+  &\qquad\quad + 25y m^3 + 25m^4\bigr).
+\end{align*}
+Since $5 \mid (x - y)$ and $\gcd(x, y) = 1$, we have $5 \nmid y$, so $v_5(\Phi(x, y)) = 1$. Writing $\Phi(x, y) = 5q'$ ($5 \nmid q'$) and $z = 5z'$, dividing $d(5q') = (5z')^5$ by~$5$ yields $dq' = 625(z')^5$. Because $\gcd(d, q') \mid 5$ and $5 \nmid q'$, we have $\gcd(d, q') = \gcd(625, q') = 1$; thus $625 \mid d$ and $(d/625)q' = (z')^5$ forces $d = 625 u^5$, proving~(iii).
+\end{proof}
 
 \begin{theorem}[FLT for $n = 5$]\label{thm:flt-5}
 There are no positive integers $a, b, c$ with $a^5 + b^5 = c^5$.
 \end{theorem}
 
 \begin{proof}
-Suppose $a^5 + b^5 = c^5$ with pairwise coprime positive integers $1 \le a < b < c$. By Lemma~\ref{lem:height-lock}, $b > 5$ (so $b \ge 6$ and $b^5 \ge 7776$).
+\emph{Game plan.} Reduce to pairwise coprime $1 \le a < b < c \le 7414$, restrict $(A, B, C)$ via Lemma~\ref{lem:abel-dichotomy}, sieve by parity and $20 \mid (C - A - B)$ down to the sole ghost $(391, 633, 634)$, and refute it by size.
 
-\paragraph{Step 1: Quadratic ATG forces $c \le 7414$.}
-Run the exact same imaginary quadratic construction of Chapter~3 ($K = \Q(\sqrt{-a^5 b^5})$, $x = (\sqrt{-a^5 b^5} - b^5, \sqrt{-a^5 b^5} + b^5)$, scalar-padded Gram matrix $\Xi$), choosing the band $I = [1, q)$ with $q = 2.45$ ($\operatorname{width}(I) = 1 - 1/q \approx 0.5918$). Since $b \ge 6$ ($b^5 \ge 7776$), the padding error satisfies $\varepsilon \le \frac{\sqrt{2}}{7776} + \frac{1}{2\cdot 7776^2} < 0.000182$, giving $S_c^* = 0.000046$, $S_a^* = \frac{1}{2}\log 2 + 0.000046$, $S_b^* = \frac{1}{2}\log 2$, and $j$-error $< 0.000091$.
+Dividing by $\gcd(a, b)$ and swapping if needed, assume $1 \le a < b < c$ are pairwise coprime with $a^5 + b^5 = c^5$ (so exactly one of $a, b, c$ is even). Proposition~\ref{prop:flt5-ceiling} gives $c \le 7414$.
 
-At $p \mid c$ ($d/c \ge 4/5$), the 3-piece interior formula applies and yields $r_c > 0.73598$ (with the $p = 2$ net bonus still strictly positive when $2 \mid c$). At $p \mid a, b$ ($d/c \ge 3/5$), we use the simpler \emph{2-piece} weight $w = d e^{-S}$, where $u_1 = d/w = e^S \in [1, q]$ and $(2c - d)/w > q$: integrating $w$ on $[1, e^S]$ and $d/u$ on $[e^S, q)$ gives
-\[
-  \frac{\psi_F([1, q)) - wS}{1 - 1/q}
-  \;=\; \frac{q}{q - 1}\,d\left(e^{-S} - \frac{1}{q}\right),
-\]
-which yields $r_a, r_b > 0.30303$ (and balance~\eqref{eq:balance} holds with signed sum $\ge 1.14 > 0.592 = \operatorname{width}(I)$). Meanwhile, the RHS constant satisfies $2\log 2 + 0.000091 + 2\log(2.45) + 4\theta(2.45) < 0.63341$.
-
-For fixed $c$, the function $g(b) = r_c\log(c^5) + \frac{r_a}{2}\log(c^5 - b^5) + (\frac{r_b}{2} - 1)\log(b^5)$ has $g'(b) < 0$, so it is minimized at the largest possible $b$, namely $b = c - 1$. Substituting $b = c - 1$ gives
+Set $A = c - b$, $B = c - a$, $C = a + b$, and apply Lemma~\ref{lem:abel-dichotomy} to $(c, b)$, $(c, a)$, and $(a, -b)$ in~\eqref{eq:abel-factors}. Since $A < B < c \le 7414$, $C < 2c \le 14{,}828$, $6^5 = 7776$, $7^5 = 16{,}807$, $625 \cdot 2^5 = 20{,}000$, and $5^5$ is excluded ($5 \mid d$ forces $625 u^5$), we get
 \begin{align*}
-  0.73598\,\log(c^5) &+ 0.151515\,\log\bigl(c^5 - (c-1)^5\bigr) \\
-  &+ 0.151515\,\log\bigl((c-1)^5\bigr) \\
-  &\le\; \log\bigl((c-1)^5\bigr) + 0.63341,
+  A, B &\in \{1, 32, 243, 625, 1024\}, \\
+  C &\in \{1, 32, 243, 625, 1024, 7776\}.
 \end{align*}
-which fails for every integer $c \ge 7415$. Hence $c \le 7414$.
-
-\paragraph{Step 2: Abel's factorization leaves one single candidate.}
-Rewrite $a^5 + b^5 = c^5$ in three factored forms:
+Three constraints cut this down immediately: (1)~$A < B < C$ and $C - A - B = 2(a + b - c) > 0$ (since $(a + b)^5 > a^5 + b^5 = c^5$); (2)~all three cofactors~$\Phi$ are odd (Lemma~\ref{lem:abel-dichotomy}(i)), so $A, B, C$ share the parities of $a, b, c$—hence \emph{exactly one} of $A, B, C$ is even and $2 \mid (a + b - c)$; and (3)~Fermat's Little Theorem ($x^5 \equiv x \pmod 5$) gives $a + b \equiv c \pmod 5$, so $10 \mid (a + b - c)$ and therefore $20 \mid (C - A - B)$.
+Separating odd $\{1, 243, 625\}$ from even $\{32, 1024, 7776\}$, there are only \emph{nine} triples $(A, B, C)$ with $A < B < C$, $A + B < C$, and exactly one even entry:
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\footnotesize
+\begin{tabular}{rrrrl}
+\hline
+$A$ & $B$ & $C$ & $C - A - B$ & $\bmod\, 20$ \\
+\hline
+$1$ & $32$ & $243$ & $210$ & $10$ \\
+$1$ & $32$ & $625$ & $592$ & $12$ \\
+$\mathbf{1}$ & $\mathbf{243}$ & $\mathbf{1024}$ & $\mathbf{780}$ & $\mathbf{0}$ \;$\leftarrow$ survivor! \\
+$1$ & $243$ & $7776$ & $7532$ & $12$ \\
+$1$ & $625$ & $1024$ & $398$ & $18$ \\
+$1$ & $625$ & $7776$ & $7150$ & $10$ \\
+$32$ & $243$ & $625$ & $350$ & $10$ \\
+$243$ & $625$ & $1024$ & $156$ & $16$ \\
+$243$ & $625$ & $7776$ & $6908$ & $8$ \\
+\hline
+\end{tabular}
+\end{center}
+Eight fail $20 \mid (C - A - B)$ immediately! Inverting $a = \frac{C + A - B}{2}$, $b = \frac{C + B - A}{2}$, $c = \frac{C + A + B}{2}$ on the sole survivor $(1, 243, 1024)$ produces the haunting near-miss
+\[
+  (a, b, c) = (391,\, 633,\, 634),
+\]
+where $c - b = 1^5$, $c - a = 3^5$, $a + b = 4^5$, and even the last digits agree ($1 + 3 = 4$). Yet it fails by a factor of eleven in size:
 \begin{align*}
-  a^5 &= (c - b)\,\Phi(c, b), \\
-  b^5 &= (c - a)\,\Phi(c, a), \\
-  c^5 &= (a + b)\,\Phi(a, -b),
+  391^5 &> 390^5 > 9 \times 10^{12}, \\
+  634^5 - 633^5 &< 5 \cdot 634^4 < 9 \times 10^{11}. \qedhere
 \end{align*}
-where $\Phi(x, y) = x^4 + x^3 y + x^2 y^2 + x y^3 + y^4$. For any coprime integers $x, y$, notice that $\Phi(x, y) \equiv 5y^4 \pmod{x - y}$, so $\gcd(x - y, \Phi(x, y))$ divides $5$. Moreover, if $5 \mid (x - y)$, writing $x = y + 5m$ gives $\Phi(x, y) \equiv 5y^4 \pmod{25}$, so $v_5(\Phi(x, y)) = 1$.
-
-Applying this to our three factorizations with $A = c - b$, $B = c - a$, and $C = a + b$:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item If $5 \nmid a$, then $A = u^5$ for some positive integer $u$ not divisible by $5$; if $5 \mid a$, then $A = 5^4 u^5 = 625 u^5$ for some $u \ge 1$.
-  \item The exact same dichotomy holds for $B$ (relative to $5 \mid b$) and $C$ (relative to $5 \mid c$). Since $a, b, c$ are pairwise coprime, \emph{at most one} of $A, B, C$ is divisible by $5$.
-\end{itemize}
-Now bound the sizes of $A, B, C$ using $c \le 7414$:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item Since $a^5 = c^5 - b^5 > 5b^4(c - b) > 5a^4 A$, we have $A < a/5 < c/5 < 1483$. As $625 \cdot 2^5 = 20{,}000 > 1483$ and $5^5$ is excluded, the only possible values are $A \in \{1, 32, 243, 625, 1024\}$.
-  \item Since $B = c - a < c \le 7414$ and $6^5 = 7776 > 7414$ (and $5^5 = 3125$ is excluded because $5 \mid B$ forces $B = 625 v^5$), we also have $B \in \{1, 32, 243, 625, 1024\}$.
-  \item Since $C = a + b < 2c \le 14{,}828$ and $7^5 = 16{,}807 > 14{,}828$, we have $C \in \{1, 32, 243, 625, 1024, 7776\}$.
-\end{itemize}
-Recovering $(a, b, c)$ from $(A, B, C)$ gives
-\[
-  a = \frac{C + A - B}{2}, \qquad
-  b = \frac{C + B - A}{2}, \qquad
-  c = \frac{C + A + B}{2},
-\]
-with $A < B < C$ and $C - A - B = 2(a + b - c) > 0$. By Fermat's Little Theorem, $a + b \equiv a^5 + b^5 = c^5 \equiv c \pmod 5$, so $5 \mid (a + b - c)$, and hence $10 \mid (C - A - B)$! In addition, because $\Phi(x, y)$ is always odd for coprime $x, y$, the integers $a, b, c$ have the same parities as $A, B, C$ respectively, and $\gcd(a, b) = 1$.
-
-Checking the last digits of $\{1, 32, 243, 625, 1024, 7776\}$ for $C \equiv A + B \pmod{10}$ with $A < B < C$, $A + B < C$, at most one equal to $625$, matching parities, and $\gcd(a, b) = 1$ leaves \emph{exactly one} triple:
-\[
-  (A, B, C) = (1, 243, 1024) \quad\Longrightarrow\quad (a, b, c) = (391, 633, 634).
-\]
-This sole survivor fails immediately by size: $391^5 > 9 \times 10^{12}$, whereas $634^5 - 633^5 < 5 \cdot 634^4 < 10^{12}$.
 \end{proof}
 
-\section{The Exponent $n = 4$ (Fermat's Infinite Descent)}
+%------------------------------------------------------------------------------
+\section{The Exponent \texorpdfstring{$n = 4$}{n = 4}: Fermat's Infinite Descent}
+%------------------------------------------------------------------------------
+
+At $n = 4$, the second-layer ratio $d_v/c_v$ at $p \mid ab$ falls to $1/2$, too shallow to pay the $\frac{1}{2}\log 2$ flag fee. Fortunately, $n = 4$ is the one exponent Fermat himself proved (around 1640) via \emph{infinite descent}. Replacing $c^4$ by an arbitrary square $z^2$ strengthens the claim so that the descent lands back inside the same family of equations.
+
+\begin{lemma}[Primitive Pythagorean triples]\label{lem:pyth-param}
+Let $X, Y, Z$ be pairwise coprime positive integers with $X^2 + Y^2 = Z^2$ and $Y$ even. Then there exist coprime positive integers $u > v$ of opposite parity with
+\[
+  X = u^2 - v^2, \qquad Y = 2uv, \qquad Z = u^2 + v^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $Y$ is even and $\gcd(X, Y) = 1$, both $X$ and $Z$ are odd, so
+\[
+  \left(\frac{Y}{2}\right)^2
+  = \left(\frac{Z + X}{2}\right)\!\left(\frac{Z - X}{2}\right).
+\]
+Any common divisor of $\frac{Z + X}{2}$ and $\frac{Z - X}{2}$ divides both their sum~$Z$ and their difference~$X$, hence divides $\gcd(X, Z) = 1$. Because two coprime positive integers with square product are each squares, $\frac{Z + X}{2} = u^2$ and $\frac{Z - X}{2} = v^2$ for coprime positive integers $u > v$. Solving gives $Z = u^2 + v^2$, $X = u^2 - v^2$, and $Y = 2uv$; since $X$ is odd, $u$ and $v$ have opposite parity.
+\end{proof}
 
 \begin{theorem}[Fermat, 1640]\label{thm:flt-4}
 There are no positive integers $x, y, z$ with $x^4 + y^4 = z^2$. In particular, $a^4 + b^4 = c^4$ has no positive integer solutions.
 \end{theorem}
 
 \begin{proof}
-Suppose a solution exists, and pick one with $z > 0$ as small as possible. Then $\gcd(x, y) = 1$ (otherwise dividing out $d^4$ shrinks $z$ by $d^2$). Since squares are $0$ or $1 \pmod 4$, $x$ and $y$ cannot both be odd; swap them if needed so $x$ is odd and $y$ is even.
+\emph{Game plan.} Choose a solution with minimal $z > 0$, apply Lemma~\ref{lem:pyth-param} first to $(x^2, y^2, z)$ and then to $(x, v, u)$, and extract a smaller solution $X^4 + Y^4 = Z^2$ from $y^2 = 2uv$.
 
-Now $(x^2, y^2, z)$ is a primitive Pythagorean triple with $y^2$ even, so there exist coprime positive integers $u > v$ of opposite parity such that
+Suppose a solution exists, and pick one with $z > 0$ minimal. Then $\gcd(x, y) = 1$ (if a prime~$p$ divided both, $p^2 \mid z$ and $(x/p, y/p, z/p^2)$ would shrink~$z$), so $x^2, y^2, z$ are pairwise coprime. Since squares are $0$ or $1 \pmod 4$, $x$ and $y$ cannot both be odd; swap them if needed so $x$ is odd and $y$ is even.
+
+By Lemma~\ref{lem:pyth-param} applied to $(x^2, y^2, z)$, there exist coprime positive integers $u > v$ of opposite parity with
 \[
   x^2 = u^2 - v^2, \qquad y^2 = 2uv, \qquad z = u^2 + v^2.
 \]
-Since $x^2 + v^2 = u^2$ with $x$ odd, $v$ must be even and $u$ odd. Applying the primitive Pythagorean parametrization a second time to $(x, v, u)$ gives coprime positive integers $r > s$ with
+Since $x^2 + v^2 = u^2$ with $\gcd(u, v) = 1$ and $x$ odd, the triple $(x, v, u)$ is pairwise coprime with $v$ even (again mod~$4$) and $u$ odd. Applying Lemma~\ref{lem:pyth-param} a second time to $(x, v, u)$ gives coprime positive integers $r > s$ with $v = 2rs$ and $u = r^2 + s^2$. Substituting into $y^2 = 2uv$ yields
 \[
-  v = 2rs, \qquad u = r^2 + s^2.
+  \left(\frac{y}{2}\right)^2 = r \cdot s \cdot (r^2 + s^2).
 \]
-Substitute into $y^2 = 2uv = 4rs(r^2 + s^2)$, so $(y/2)^2 = r \cdot s \cdot (r^2 + s^2)$. Because $r$, $s$, and $r^2 + s^2$ are pairwise coprime, each must itself be a square: $r = X^2$, $s = Y^2$, and $r^2 + s^2 = Z^2$ for positive integers $X, Y, Z$. Thus $X^4 + Y^4 = Z^2$, with $Z \le Z^2 = u < u^2 + v^2 = z$—contradicting the minimality of $z$!
+Because $\gcd(r, s) = 1$, no prime dividing $r$ or $s$ can divide $r^2 + s^2$, so the three factors are pairwise coprime and each must be a square: $r = X^2$, $s = Y^2$, and $r^2 + s^2 = Z^2$ for positive integers $X, Y, Z$. Thus $X^4 + Y^4 = Z^2$ with $Z \le Z^2 = u < u^2 + v^2 = z$—contradicting the minimality of~$z$! Setting $z = c^2$ rules out $a^4 + b^4 = c^4$.
 \end{proof}
 
-\section{The Exponent $n = 3$ (Euler--Gauss Descent)}
+\begin{bigpicture}[Strengthening to win]
+Replacing $c^4$ by $z^2$ widened the family of forbidden equations so the descent step could close back on itself. Watch Euler make the exact same move next: to close $a^3 + b^3 = c^3$, we widen the equation to $\alpha^3 + \beta^3 = u\pi^{3k}\gamma^3$ with an arbitrary unit~$u$ and descend on~$k$.
+\end{bigpicture}
+
+%------------------------------------------------------------------------------
+\section{The Exponent \texorpdfstring{$n = 3$}{n = 3}: Euler's Descent in \texorpdfstring{$\Z[\omega]$}{Z[omega]}}
+%------------------------------------------------------------------------------
+
+Over~$\Z$, $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ stops halfway. Adjoining $\omega = e^{2\pi i/3} = \frac{-1 + i\sqrt{3}}{2}$ ($\omega^2 + \omega + 1 = 0$) splits it into three symmetric linear factors, $a^3 + b^3 = (a + b)(a + \omega b)(a + \omega^2 b)$. Working directly in the \emph{Eisenstein integers} $\Z[\omega] = \{r + s\omega : r, s \in \Z\} \subset \C$—the regular triangular lattice in~$\C$, with multiplicative norm $N(r + s\omega) = |r + s\omega|^2 = r^2 - rs + s^2 \in \Z_{\ge 0}$—makes Euler's 1770 descent completely self-contained.
+
+\begin{center}
+\setlength{\unitlength}{0.74pt}
+\begin{picture}(236,112)(-118,-56)
+  \linethickness{0.4pt}
+  \put(-100,0){\vector(1,0){200}}
+  \put(0,-50){\vector(0,1){100}}
+  \put(103,0){\makebox(0,0)[l]{\footnotesize $\operatorname{Re}$}}
+  \put(0,53){\makebox(0,0)[b]{\footnotesize $\operatorname{Im}$}}
+  % Regular hexagon of the six units (radius 36)
+  \linethickness{0.6pt}
+  \put(36,0){\line(-3,5){18}}
+  \put(18,30){\line(-1,0){36}}
+  \put(-18,30){\line(-3,-5){18}}
+  \put(-36,0){\line(3,-5){18}}
+  \put(-18,-30){\line(1,0){36}}
+  \put(18,-30){\line(3,5){18}}
+  % Segment to pi = 1 - omega (slope 5:-3 matches 3:-sqrt(3) to within 2%)
+  \linethickness{1.2pt}
+  \put(0,0){\line(5,-3){55}}
+  \put(55,-33){\circle*{4}}
+  \put(61,-35){\makebox(0,0)[l]{\footnotesize $\pi = 1 - \omega$}}
+  \put(0,0){\circle*{3}}
+  \put(36,0){\circle*{4}}
+  \put(-36,0){\circle*{4}}
+  \put(18,30){\circle*{4}}
+  \put(-18,30){\circle*{4}}
+  \put(-18,-30){\circle*{4}}
+  \put(18,-30){\circle*{4}}
+  \put(40,7){\makebox(0,0)[l]{\footnotesize $1$}}
+  \put(-41,7){\makebox(0,0)[r]{\footnotesize $-1$}}
+  \put(-22,36){\makebox(0,0)[r]{\footnotesize $\omega$}}
+  \put(22,36){\makebox(0,0)[l]{\footnotesize $-\omega^2$}}
+  \put(-22,-38){\makebox(0,0)[r]{\footnotesize $\omega^2$}}
+  \put(22,-38){\makebox(0,0)[l]{\footnotesize $-\omega$}}
+\end{picture}
+\end{center}
+
+\begin{lemma}[Arithmetic of {$\Z[\omega]$} and the prime $\pi = 1 - \omega$]\label{lem:eisenstein-ufd}
+In the ring $\Z[\omega]$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item For any $\alpha, \beta \in \Z[\omega]$ with $\beta \ne 0$, there exist $q, \rho \in \Z[\omega]$ with $\alpha = q\beta + \rho$ and $N(\rho) \le \frac{3}{4}N(\beta) < N(\beta)$. Hence $\Z[\omega]$ has unique factorization into primes (up to order and units).
+  \item An element $u \in \Z[\omega]$ is a unit if and only if $N(u) = 1$; there are exactly six units, namely $\pm 1, \pm \omega, \pm \omega^2$.
+  \item The element $\pi = 1 - \omega$ has norm $N(\pi) = 3$, is prime, and satisfies $3 = -\omega^2\pi^2$. Every $\alpha \in \Z[\omega]$ is congruent to $0, 1$, or $-1 \pmod{\pi}$; thus $\pi \nmid \alpha \iff \alpha \equiv \pm 1 \pmod{\pi}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{For~(i):} write $\alpha/\beta = x + y\omega$ ($x, y \in \Q$) and choose nearest integers $m, n \in \Z$ with $|\delta_1| = |x - m| \le \frac{1}{2}$ and $|\delta_2| = |y - n| \le \frac{1}{2}$. Setting $q = m + n\omega$ and $\rho = \alpha - q\beta$ gives $N(\alpha/\beta - q) = \delta_1^2 - \delta_1\delta_2 + \delta_2^2 \le \frac{3}{4}$, so $N(\rho) \le \frac{3}{4}N(\beta) < N(\beta)$. As in~$\Z$, Euclidean division implies principal ideals, B\'ezout's identity, and unique factorization.
+
+\emph{For~(ii):} $u$ is a unit if and only if $N(u) = 1$ (since $N$ is multiplicative in $\Z_{\ge 0}$ and $N(u) = u\overline{u}$ with $\overline{u} \in \Z[\omega]$). Writing $4N(r + s\omega) = (2r - s)^2 + 3s^2 = 4$ forces $s \in \{-1, 0, 1\}$ and yields precisely $(r, s) \in \{(\pm 1, 0),\, (0, \pm 1),\, (1, 1),\, (-1, -1)\}$, i.e., $\pm 1, \pm \omega, \pm \omega^2$.
+
+\emph{For~(iii):} $N(1 - \omega) = 3$ is a rational prime, so any factorization $\pi = \gamma\delta$ forces $N(\gamma) = 1$ or $N(\delta) = 1$; hence $\pi$ is prime (and $\pi \nmid \pm 1$ since $N(\pi) = 3 > 1$). Direct expansion gives $-\omega^2\pi^2 = -\omega^2(1 - 2\omega + \omega^2) = -\omega^2(-3\omega) = 3$. Finally, $r + s\omega = (r + s) - s\pi \equiv r + s \pmod{\pi}$, and reducing $r + s$ modulo~$3 \in (\pi)$ leaves $0, 1$, or $-1$.
+\end{proof}
+
+Because $3 = -\omega^2\pi^2$, $\pi^2$ is a unit multiple of~$3$ and $\pi^4$ is a unit multiple of~$9$. Thus the familiar integer congruence $x^3 \equiv \pm 1 \pmod 9$ generalizes cleanly to all of $\Z[\omega]$:
+
+\begin{lemma}[Eisenstein cubes modulo $\pi^4$]\label{lem:eisenstein-cube}
+If $\alpha \in \Z[\omega]$ satisfies $\pi \nmid \alpha$, then $\alpha^3 \equiv \pm 1 \pmod{\pi^4}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:eisenstein-ufd}(iii), $\alpha \equiv \pm 1 \pmod{\pi}$. Replacing $\alpha$ by $-\alpha$ if needed, write $\alpha = 1 + \pi\tau$ ($\tau \in \Z[\omega]$). Using $3 = -\omega^2\pi^2$,
+\begin{align*}
+  \alpha^3 - 1
+  &= 3\pi\tau + 3\pi^2\tau^2 + \pi^3\tau^3 \\
+  &= \pi^3\,\tau\bigl(-\omega^2 - \omega^2\pi\tau + \tau^2\bigr).
+\end{align*}
+If $\pi \mid \tau$, then $\pi^4 \mid (\alpha^3 - 1)$. Otherwise $\tau \equiv \pm 1 \pmod{\pi}$, so $\tau^2 \equiv 1 \pmod{\pi}$; since $\omega = 1 - \pi \equiv 1 \pmod{\pi}$, we have $-\omega^2 - \omega^2\pi\tau + \tau^2 \equiv -1 + 1 = 0 \pmod{\pi}$, so again $\pi^4 \mid (\alpha^3 - 1)$.
+\end{proof}
+
+\begin{lemma}[Eisenstein descent]\label{lem:eisenstein-descent}
+There exist no pairwise coprime nonzero $\alpha, \beta, \gamma \in \Z[\omega]$, unit $u \in \{\pm 1, \pm \omega, \pm \omega^2\}$, and integer $k \ge 1$ with $\pi \nmid \alpha\beta\gamma$ and
+\begin{equation}\label{eq:eisenstein-eq}
+  \alpha^3 + \beta^3 = u\pi^{3k}\gamma^3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Show Lemma~\ref{lem:eisenstein-cube} forces $k \ge 2$ automatically. Pick a solution with minimal~$k$, factor $\alpha^3 + \beta^3$ into three linear factors, strip off~$\pi$ to extract three cubes, combine them via $1 + \omega + \omega^2 = 0$, and check modulo~$\pi^2$ to descend to $k - 1$.
+
+First, any solution has $k \ge 2$: Lemma~\ref{lem:eisenstein-cube} gives $\alpha^3, \beta^3 \equiv \pm 1 \pmod{\pi^4}$, so $\alpha^3 + \beta^3 \equiv 0, 2$, or $-2 \pmod{\pi^4}$. Since $\pi \mid u\pi^{3k}\gamma^3$ while $\pi \nmid 2$ ($N(\pi) = 3 \nmid 4 = N(2)$), we must have $\alpha^3 + \beta^3 \equiv 0 \pmod{\pi^4}$, forcing $3k \ge 4$ and hence $k \ge 2$.
+
+Suppose a solution exists, and choose one with $k \ge 2$ minimal. Factor~\eqref{eq:eisenstein-eq} as
+\begin{equation}\label{eq:eisenstein-fact}
+  (\alpha + \beta)(\alpha + \omega\beta)(\alpha + \omega^2\beta)
+  = u\pi^{3k}\gamma^3.
+\end{equation}
+The pairwise differences of the three factors are $\pi\beta$, $\omega\pi\beta$, and $(1 + \omega)\pi\beta = -\omega^2\pi\beta$—each a unit times $\pi\beta$. Since $\pi$ divides their product, $\pi$ divides all three factors; since $\pi \nmid \beta$, none of the differences is divisible by~$\pi^2$, so at most one factor is divisible by~$\pi^2$. Because $3k \ge 6$, \emph{exactly one} factor is divisible by $\pi^{3k - 2}$ ($3k - 2 \ge 4$) and the other two by~$\pi$ alone. Multiplying $\beta$ by $\omega$ or $\omega^2$ if needed (preserving $\beta^3$), assume $\pi^{3k - 2} \mid (\alpha + \beta)$, and set $A_0 = (\alpha + \beta)/\pi^{3k - 2}$, $A_1 = (\alpha + \omega\beta)/\pi$, $A_2 = (\alpha + \omega^2\beta)/\pi$. Then $A_0 A_1 A_2 = u\gamma^3$ is coprime to~$\pi$, and $A_0, A_1, A_2$ are pairwise coprime: any prime $q \in \Z[\omega]$ dividing two of them is not a unit multiple of~$\pi$ and divides the corresponding two factors of~\eqref{eq:eisenstein-fact}, hence their difference (a unit times $\pi\beta$), forcing $q \mid \beta$ and then $q \mid \alpha$, contradicting $\gcd(\alpha, \beta) = 1$.
+
+By unique factorization in $\Z[\omega]$ (Lemma~\ref{lem:eisenstein-ufd}(i)), each $A_i$ is a unit times a cube:
+\begin{align*}
+  \alpha + \beta &= u_0 \pi^{3k - 2}\lambda^3, \\
+  \alpha + \omega\beta &= u_1 \pi\mu^3, \\
+  \alpha + \omega^2\beta &= u_2 \pi\nu^3,
+\end{align*}
+with units $u_i$ and pairwise coprime nonzero $\lambda, \mu, \nu$ not divisible by~$\pi$. Substituting into $(\alpha + \beta) + \omega(\alpha + \omega\beta) + \omega^2(\alpha + \omega^2\beta) = 0$ (as $1 + \omega + \omega^2 = 0$) and dividing by $\omega u_1 \pi$ gives
+\begin{equation}\label{eq:eisenstein-next}
+  \mu^3 + v\nu^3 = w\pi^{3(k - 1)}\lambda^3,
+\end{equation}
+where $v = \omega u_2 u_1^{-1}$ and $w = -\omega^{-1}u_0 u_1^{-1}$ are units. Since $k \ge 2$, we have $3(k - 1) \ge 3 \ge 2$, so $\mu^3 + v\nu^3 \equiv 0 \pmod{\pi^2}$. Lemma~\ref{lem:eisenstein-cube} gives $\mu^3, \nu^3 \equiv \pm 1 \pmod{\pi^2}$, forcing $v \equiv \pm 1 \pmod{\pi^2}$ (i.e., modulo~$3$). Among our six units, $1 \pm \omega$ and $1 \pm \omega^2$ have norms $1$ or~$3$ (never divisible by $N(3) = 9$), so $v = \pm 1$. Replacing $\nu$ by $-\nu$ if $v = -1$ turns~\eqref{eq:eisenstein-next} into a solution of~\eqref{eq:eisenstein-eq} with exponent $k - 1 \ge 1$—contradicting the minimality of~$k$!
+\end{proof}
 
 \begin{theorem}[Euler, 1770]\label{thm:flt-3}
 There are no positive integers $a, b, c$ with $a^3 + b^3 = c^3$.
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-Work in the ring of Eisenstein integers $\mathcal{E} = \Z[\zeta]$, where $\zeta = e^{2\pi i/3}$ satisfies $\zeta^2 + \zeta + 1 = 0$. The squared Euclidean norm $N(u + v\zeta) = u^2 - uv + v^2$ makes $\mathcal{E}$ a Euclidean domain (rounding coordinates of a quotient leaves remainder norm at most $3/4 < 1$), so $\mathcal{E}$ has unique factorization with six units $\{\pm 1, \pm \zeta, \pm \zeta^2\}$, and $3 = -\zeta^2 \pi^2$ where $\pi = 1 - \zeta$ is prime of norm $3$.
+\begin{proof}
+\emph{Game plan.} Show modulo~$9$ that exactly one of $a, b, c$ is divisible by~$3$, rewrite $3^m$ in terms of $\pi = 1 - \omega$ inside $\Z[\omega]$, and invoke Lemma~\ref{lem:eisenstein-descent}.
 
-One proves the slightly stronger statement that $\alpha^3 + \beta^3 = \varepsilon \pi^{3k} \gamma^3$ has no solutions in nonzero pairwise coprime $\alpha, \beta, \gamma \in \mathcal{E}$ with $\pi \nmid \alpha\beta\gamma$, $k \ge 1$, and $\varepsilon \in \mathcal{E}$ a unit. (Any integer solution $a^3 + b^3 = c^3$ gives such an equation because every cube not divisible by $3$ is $\pm 1 \pmod 9$, forcing $3 \mid abc$; in fact, for $\pi \nmid \alpha$ one has $\alpha^3 \equiv \pm 1 \pmod{\pi^4}$, which forces $3k \ge 4$ and hence $k \ge 2$ automatically!)
-
-Choosing a solution with minimal $k \ge 2$, factor the left-hand side as
+Divide out $\gcd(a, b)$ so $a, b, c$ are pairwise coprime, and write $a^3 + b^3 + (-c)^3 = 0$. Every integer not divisible by~$3$ satisfies $x^3 \equiv \pm 1 \pmod 9$, and no three choices of $\pm 1$ sum to $0 \pmod 9$; hence \emph{exactly one} of $a, b, -c$ is divisible by~$3$. Relabeling $(a, b, -c)$ as $(x, y, -z)$ with $3 \mid z$ and $3 \nmid xy$, write $z = 3^m z_0$ ($m \ge 1$, $3 \nmid z_0$). Using $3 = -\omega^2\pi^2$ (Lemma~\ref{lem:eisenstein-ufd}(iii)) and $(-\omega^2)^3 = -1$ yields
 \[
-  (\alpha + \beta)(\alpha + \zeta\beta)(\alpha + \zeta^2\beta) = \varepsilon \pi^{3k} \gamma^3.
+  x^3 + y^3 = z^3 = (-1)^m \pi^{3(2m)} z_0^3.
 \]
-Every pair of factors differs by a multiple of $\pi$, and since $\pi^3 \mid (\alpha + \beta)(\alpha + \zeta\beta)(\alpha + \zeta^2\beta)$, all three factors are divisible by $\pi$, with exactly one divisible by $\pi^{3k-2}$ and the other two by $\pi$ alone. Dividing out $\pi$ gives three pairwise coprime Eisenstein integers that are units times cubes: $\alpha + \beta = \varepsilon_1 \pi^{3k-2}\lambda^3$, $\alpha + \zeta\beta = \varepsilon_2 \pi \mu^3$, and $\alpha + \zeta^2\beta = \varepsilon_3 \pi \nu^3$. Substituting into the identity $(\alpha + \beta) + \zeta(\alpha + \zeta\beta) + \zeta^2(\alpha + \zeta^2\beta) = 0$ and checking congruences modulo $\pi^2$ forces $\mu^3 \pm \nu^3 = \varepsilon' \pi^{3(k-1)}\lambda^3$—contradicting the minimality of $k$!
+Here $x, y, z_0$ remain pairwise coprime in $\Z[\omega]$ (any B\'ezout relation in~$\Z$ holds in $\Z[\omega]$), $\pi \nmid x y z_0$ (if $\pi \mid x$, then $3 = N(\pi) \mid N(x) = x^2$, contradicting $3 \nmid x$), $u = (-1)^m$ is a unit, and $k = 2m \ge 2$—contradicting Lemma~\ref{lem:eisenstein-descent}.
 \end{proof}
 
-Combining Theorems~\ref{thm:flt-ge7}, \ref{thm:flt-5}, \ref{thm:flt-4}, and~\ref{thm:flt-3} completes the proof of Fermat's Last Theorem for every integer $n \ge 3$, modulo Theorem~\ref{thm:spectral}, whose ATG proof we build across Parts~II and~III.
+%------------------------------------------------------------------------------
+\section{Grand Assembly: Fermat's Last Theorem for All \texorpdfstring{$n \ge 3$}{n >= 3}}
+%------------------------------------------------------------------------------
+
+Combining Chapters~3 and~4 closes Fermat's Last Theorem across all exponents $n \ge 3$ (summarized in Table~\ref{tab:flt-atlas}).
+
+\begin{theorem}[Fermat's Last Theorem, modulo Theorem~\ref{thm:spectral}]\label{thm:flt-all}
+For every integer $n \ge 3$, there are no positive integers $a, b, c$ with $a^n + b^n = c^n$.
+\end{theorem}
+
+\begin{proof}
+Suppose $a^n + b^n = c^n$ for positive integers $a, b, c$ and $n \ge 3$. If $n$ has an odd prime factor~$p$, write $n = kp$; then $(a^k)^p + (b^k)^p = (c^k)^p$, contradicting Theorem~\ref{thm:flt-3} ($p = 3$), Theorem~\ref{thm:flt-5} ($p = 5$), or Theorem~\ref{thm:flt-ge7} ($p \ge 7$). Otherwise $n \ge 3$ is a power of~$2$, so $n = 4k$ and $(a^k)^4 + (b^k)^4 = (c^k)^4$, contradicting Theorem~\ref{thm:flt-4}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.20}
+\small
+\begin{tabular}{lll}
+\hline
+Exponent & Method & Reference \\
+\hline
+$n \ge 7$ & Quadratic ATG, $I = [1, 3)$ & Thm.~\ref{thm:flt-ge7} \\
+$n = 5$ & ATG on $[1, 2.45)$ $+$ Abel sieve & Thm.~\ref{thm:flt-5} \\
+$n = 4$ & Fermat's descent ($x^4 + y^4 = z^2$) & Thm.~\ref{thm:flt-4} \\
+$n = 3$ & Euler's descent in $\Z[\omega]$ & Thm.~\ref{thm:flt-3} \\
+\hline
+\end{tabular}
+\caption{Complete proof of Fermat's Last Theorem for all $n \ge 3$ (modulo Theorem~\ref{thm:spectral}).}\label{tab:flt-atlas}
+\end{table}
+
+\begin{bigpicture}[End of Part~I: now we open the hood]
+Using nothing beyond undergraduate algebra, $p$-adic jets, and a single global inequality on~$\PP^1$ (Theorem~\ref{thm:spectral}), we have proved Fermat's Last Theorem for every exponent $n \ge 3$—without elliptic curves, modular forms, or computer searches. Only one debt remains: proving Theorem~\ref{thm:spectral} itself from scratch. In Part~II we build the engine of Arithmetic Tensor Geometry—placed tensors, local Smith invariants, moving legs, and planar mean width—and in Part~III we prove the global volume bound that discharges our last black box.
+\end{bigpicture}
