@@ -2,15 +2,88 @@
 \chapter{Placed Tensors, Wires, and Planar Mean Width}
 %==============================================================================
 
-In Part~I, we took one theorem on trust—the balanced height bound on the projective line (Theorem~\ref{thm:spectral})—and watched Fermat's Last Theorem fall out in just a few pages. Now it is time to open the hood and prove that theorem from scratch.
+In Part~I, we took one engine on trust—the balanced spectral height inequality on the projective line (Theorem~\ref{thm:spectral})—and watched Fermat's Last Theorem fall in just a few pages. Now we open the hood and build that engine from scratch.
 
-Before we dive into definitions, pause to appreciate the puzzle. For any nonzero rational number, the product formula says that its ordinary size at infinity equals the exact product of its $p$-adic sizes across all primes: a perfect zero-sum balance. To rule out $a^n + b^n = c^n$, you have to break that zero-sum balance and get a \emph{strict} upper bound on the height. Wiles broke it by attaching an elliptic curve and a modular form to $(a, b, c)$. Arithmetic Tensor Geometry takes a completely different path: it packs our algebraic point into a high-dimensional grid of integers—a \emph{tensor}—and compares its ordinary Euclidean size against its $p$-adic divisibility at every prime at once.
+Pause to appreciate the puzzle. For any nonzero rational number~$r$, unique prime factorization gives the product formula
+\[
+  \sum_p \log |r|_p^{-1} \;=\; \log |r|_\infty,
+\]
+where $|r|_p = p^{-v_p(r)}$ is the $p$-adic absolute value (high powers of~$p$ count as small) and $|r|_\infty$ is the ordinary absolute value. Because this is an \emph{equality} for a single number—a zero-sum conservation law—it can never by itself rule out $a^n + b^n = c^n$. To get a contradiction, we must \emph{break} that balance.
 
-Everything starts with a single, striking inequality about ordinary integer matrices.
+Wiles broke it via elliptic curves and modular forms. Arithmetic Tensor Geometry takes a different road: we pack our algebraic data into a multidimensional array of integers—a \emph{tensor}—pin its indices to points on the Euclidean plane~$\R^2$, and compare its ordinary Euclidean size against its $p$-adic rank collapse across all primes at once. Everything begins with one striking inequality about ordinary integer matrices.
 
+%------------------------------------------------------------------------------
 \section{The Opening Matrix Inequality}
+%------------------------------------------------------------------------------
 
-Take any nonzero integer matrix $T$ of rank $q > 0$. Recall from undergraduate linear algebra over $\Z$ that by multiplying $T$ on the left and right by unimodular integer matrices ($\det = \pm 1$), we can put $T$ into \emph{Smith normal form}: a diagonal matrix with positive integer entries $d_1, \ldots, d_q$ satisfying $d_1 \mid d_2 \mid \cdots \mid d_q$ (and zeros elsewhere). Let $\|T\|_F = \bigl(\sum_{i,j} T_{ij}^2\bigr)^{1/2}$ be its ordinary Euclidean (Frobenius) norm.
+Why move from numbers to matrices? Because a matrix can hide deep $p$-adic structure while looking completely coprime to an ordinary gcd test. Revisit Anchor~1 from Chapter~1 alongside a scrambled, non-diagonal cousin:
+\[
+  T = \begin{pmatrix} 1 & 0 \\ 0 & 125 \end{pmatrix},
+  \qquad
+  M = \begin{pmatrix} 1 & 2 \\ 3 & 131 \end{pmatrix}.
+\]
+Both matrices have coprime entries ($\gcd = 1$), and not a single entry of~$M$ is even divisible by~$5$. Yet $\det T = \det M = 125 = 5^3$, and modulo~$125$ both collapse from rank~$2$ to rank~$1$: $T \equiv \operatorname{diag}(1, 0)$, while row~$2$ of~$M$ satisfies $(3, 131) \equiv (3, 6) = 3(1, 2) \pmod{125}$.
+
+\subsection{Smith normal form and \texorpdfstring{$q \times q$}{q x q} minors}
+
+To measure rank collapse independently of basis, we use \emph{unimodular} integer matrices ($\det U = \pm 1$), whose inverses also have integer entries. Two unimodular operations peel away $M$'s disguise:
+\begin{align*}
+  \begin{pmatrix} 1 & 2 \\ 3 & 131 \end{pmatrix}
+  &\;\xrightarrow{\;R_2 - 3R_1\;}\;
+  \begin{pmatrix} 1 & 2 \\ 0 & 125 \end{pmatrix} \\
+  &\;\xrightarrow{\;C_2 - 2C_1\;}\;
+  \begin{pmatrix} 1 & 0 \\ 0 & 125 \end{pmatrix},
+\end{align*}
+meaning $U M V = \operatorname{diag}(1, 125)$ with $U = \bigl(\begin{smallmatrix} 1 & 0 \\ -3 & 1 \end{smallmatrix}\bigr)$ and $V = \bigl(\begin{smallmatrix} 1 & -2 \\ 0 & 1 \end{smallmatrix}\bigr)$.
+
+In general, the \emph{Smith normal form theorem} states that for every nonzero $m \times n$ integer matrix $T$ of rank $q > 0$, there exist unimodular integer matrices $U$ and $V$ such that $U T V = \operatorname{diag}(d_1, \ldots, d_q, 0, \ldots, 0)$ with positive integers $d_1 \mid d_2 \mid \cdots \mid d_q$. We connect these diagonal entries back to $T$ through its $q \times q$ minors.
+
+\begin{lemma}[Determinant--minor characterization]\label{lem:smith-gcd}
+Let $T$ be a nonzero $m \times n$ integer matrix of rank $q > 0$ with Smith normal form entries $d_1, \ldots, d_q$. Then $d_1 \cdots d_q$ equals the greatest common divisor of all $q \times q$ minors of~$T$.
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Show that unimodular row and column operations leave the ideal generated by all $q \times q$ minors unchanged, then read off the unique nonzero $q \times q$ minor of the diagonal matrix~$D$.
+
+Write $D = U T V$ with $U, V$ unimodular, so $T = U^{-1} D V^{-1}$. By multilinearity of the determinant (or Cauchy--Binet), every $q \times q$ minor of $U T V$ is an integer linear combination of the $q \times q$ minors of~$T$, so any common divisor of the $q \times q$ minors of~$T$ divides every $q \times q$ minor of~$D$. Applying the same reasoning to $T = U^{-1} D V^{-1}$ shows that $T$ and $D$ share the same gcd of $q \times q$ minors. On $D = \operatorname{diag}(d_1, \ldots, d_q, 0, \ldots, 0)$, the sole nonzero $q \times q$ minor is $d_1 \cdots d_q$.
+\end{proof}
+
+Since $\operatorname{rank} T = q$, some $q \times q$ submatrix $T_0$ has $\det T_0 \ne 0$, giving $d_1 \cdots d_q \le |\det T_0|$. Next we bound $|\det T_0|$ by the Euclidean (Frobenius) norm $\|T_0\|_F = \bigl(\sum_{i,j} (T_0)_{ij}^2\bigr)^{1/2}$.
+
+\subsection{The Hadamard--Frobenius bound}
+
+Before the general proof, enjoy the $2 \times 2$ case—a pure sum-of-squares identity! For $T_0 = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$, expanding directly gives
+\begin{align*}
+  &\bigl((a - d)^2 + (b + c)^2\bigr)
+   \bigl((a + d)^2 + (b - c)^2\bigr) \\
+  &\quad = \bigl(\|T_0\|_F^2 - 2\det T_0\bigr)
+           \bigl(\|T_0\|_F^2 + 2\det T_0\bigr) \\
+  &\quad = \|T_0\|_F^4 - 4(\det T_0)^2.
+\end{align*}
+Since the left-hand side is nonnegative, $|\det T_0| \le \|T_0\|_F^2 / 2$, with equality precisely for scaled rotations and reflections ($a = d, b = -c$ or $a = -d, b = c$). The same bound holds for every size~$q$.
+
+\begin{lemma}[Hadamard--Frobenius bound]\label{lem:hadamard-frob}
+For every $q \times q$ real matrix $T_0$ ($q \ge 1$),
+\[
+  |\det T_0|
+  \;\le\; \left(\frac{\|T_0\|_F^2}{q}\right)^{q/2}
+  \;\le\; \|T_0\|_F^q.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Gram--Schmidt orthogonalization on the columns of~$T_0$ gives Hadamard's inequality $|\det T_0| \le \prod_j \|v_j\|_2$, and AM--GM converts the product of squared column lengths into their average $\|T_0\|_F^2 / q$.
+
+Let $v_1, \ldots, v_q \in \R^q$ be the columns of~$T_0$. If they are linearly dependent, $\det T_0 = 0$ and the bound holds. Otherwise, apply Gram--Schmidt orthogonalization to obtain pairwise orthogonal vectors $u_1, \ldots, u_q$. Because each step subtracts a linear combination of earlier columns, $|\det T_0| = |\det(u_1, \ldots, u_q)| = \prod_{j=1}^q \|u_j\|_2$ (since $(u_1, \ldots, u_q)^T(u_1, \ldots, u_q) = \operatorname{diag}(\|u_j\|_2^2)$). By the Pythagorean theorem, $\|u_j\|_2 \le \|v_j\|_2$, so $|\det T_0| \le \prod_{j=1}^q \|v_j\|_2$. Applying AM--GM to $\|v_1\|_2^2, \ldots, \|v_q\|_2^2$ yields
+\[
+  \left(\prod_{j=1}^q \|v_j\|_2^2\right)^{1/q}
+  \;\le\; \frac{1}{q}\sum_{j=1}^q \|v_j\|_2^2
+  \;=\; \frac{\|T_0\|_F^2}{q}.
+\]
+Raising to the power $q/2$ gives $|\det T_0| \le (\|T_0\|_F^2 / q)^{q/2} \le \|T_0\|_F^q$ since $q \ge 1$.
+\end{proof}
+
+\subsection{Matrix comparison at scale \texorpdfstring{$\lambda$}{lambda}}
 
 \begin{proposition}[Matrix comparison at scale $\lambda$]\label{prop:smith}
 For every nonzero integer matrix $T$ of rank $q > 0$ with Smith normal form entries $d_1, \ldots, d_q$, and every real scale $\lambda > 0$,
@@ -19,102 +92,218 @@ For every nonzero integer matrix $T$ of rank $q > 0$ with Smith normal form entr
   \;\le\;
   \lambda \log \|T\|_F,
 \end{equation}
-where the sum runs over all rational primes $p$.
+where the sum runs over all rational primes~$p$.
 \end{proposition}
 
 \begin{proof}
-Fix a prime $p$. Applying the AM--GM inequality to the $q$ positive numbers $|d_1|_p^\lambda, \ldots, |d_q|_p^\lambda$ gives
-\[
+\emph{Game plan.} At each prime~$p$, AM--GM bounds the local rank-drop term by $\frac{\lambda}{q}\log|d_1 \cdots d_q|_p^{-1}$, whose sum over~$p$ equals $\frac{\lambda}{q}\log(d_1 \cdots d_q)$ by unique factorization. Lemmas~\ref{lem:smith-gcd} and~\ref{lem:hadamard-frob} then bound $d_1 \cdots d_q$ by $\|T\|_F^q$.
+
+Fix a prime~$p$. Applying AM--GM to the $q$ positive numbers $|d_1|_p^\lambda, \ldots, |d_q|_p^\lambda$ gives
+\begin{align*}
   \frac{1}{q}\sum_{j=1}^q |d_j|_p^\lambda
-  \;\ge\;
-  \left(\prod_{j=1}^q |d_j|_p\right)^{\lambda/q}
-  \;=\;
-  |d_1 \cdots d_q|_p^{\lambda/q}.
-\]
-Take $-\log$ of both sides and sum over all primes $p$:
+  &\;\ge\; \left(\prod_{j=1}^q |d_j|_p^\lambda\right)^{1/q} \\
+  &\;=\; |d_1 \cdots d_q|_p^{\lambda/q}.
+\end{align*}
+Taking $-\log$ and summing over all primes~$p$ (only finitely many terms are nonzero) yields
 \begin{align*}
   \sum_p \log \frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}
   &\le \frac{\lambda}{q}\sum_p \log |d_1 \cdots d_q|_p^{-1} \\
   &= \frac{\lambda}{q}\log(d_1 \cdots d_q),
 \end{align*}
-where the last equality is just prime factorization of the positive integer $d_1 \cdots d_q$.
-
-Now recall that $d_1 \cdots d_q$ equals the greatest common divisor of all $q \times q$ minors of $T$. Since $\operatorname{rank} T = q$, we can pick a $q \times q$ submatrix $T_0$ of $T$ with $\det T_0 \ne 0$, giving $d_1 \cdots d_q \le |\det T_0|$. By Hadamard's inequality (the volume of a parallelepiped is at most the product of its column lengths) and AM--GM on the squared column norms,
-\begin{align*}
-  |\det T_0|
-  &\le \prod_{j=1}^q \|T_0 e_j\|_2
-  \le \left(\frac{1}{q}\sum_{j=1}^q \|T_0 e_j\|_2^2\right)^{q/2} \\
-  &= \left(\frac{\|T_0\|_F^2}{q}\right)^{q/2}
-  \le \|T\|_F^q.
-\end{align*}
-Taking logarithms gives $\frac{1}{q}\log(d_1 \cdots d_q) \le \log \|T\|_F$. Multiplying by $\lambda$ finishes the proof.
+by prime factorization of $d_1 \cdots d_q$. Choosing a $q \times q$ submatrix $T_0$ with $\det T_0 \ne 0$, Lemmas~\ref{lem:smith-gcd} and~\ref{lem:hadamard-frob} give
+\[
+  d_1 \cdots d_q \;\le\; |\det T_0| \;\le\; \|T_0\|_F^q \;\le\; \|T\|_F^q.
+\]
+Taking logarithms and multiplying by $\lambda / q$ completes the proof.
 \end{proof}
+
+\paragraph{Numerical check on Anchor~1.}
+Plug $T = \operatorname{diag}(1, 125)$ ($q = 2$, $d_1 = 1$, $d_2 = 125$, $\|T\|_F = \sqrt{15{,}626} \approx 125.004$) into~\eqref{eq:smith}. Only $p = 5$ contributes:
+\[
+  \log \frac{2}{1 + 125^{-\lambda}}
+  \;\le\; \lambda \log \sqrt{15{,}626}.
+\]
+Comparing the left-hand side, the intermediate bound $\frac{\lambda}{2}\log 125$, and the right-hand side as $\lambda$ varies:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item At $\lambda = 0.1$: $0.213 \le 0.241 \le 0.483$ (linear regime: LHS $\sim \frac{\lambda}{2}\log 125$).
+  \item At $\lambda = 1$: $\log\frac{125}{63} \approx 0.685 \le 2.414 \le 4.828$ (nearly saturated at $\log 2 \approx 0.693$, the log-ratio of rank~$2$ to rank~$1$).
+  \item On our scrambled matrix $M = \bigl(\begin{smallmatrix} 1 & 2 \\ 3 & 131 \end{smallmatrix}\bigr)$, the Smith entries remain $(1, 125)$, so the left-hand side at $\lambda = 1$ stays $0.685$, while $\|M\|_F^2 = 1 + 4 + 9 + 131^2 = 17{,}175$ gives right-hand side $\log\sqrt{17{,}175} \approx 4.876$.
+  \item Spread the prime power evenly in $B = \operatorname{diag}(5, 25)$: $\|B\|_F = \sqrt{650} \approx 25.495$ ($\log\|B\|_F \approx 3.238$), and at $\lambda = 1$ the left-hand side jumps to $\log\frac{2}{5^{-1} + 25^{-1}} = \log\frac{25}{3} \approx 2.120$, pulling tight against $3.238$.
+\end{itemize}
 
 \begin{bigpicture}[What Proposition~\ref{prop:smith} is really saying]
 Look at two special cases of~\eqref{eq:smith}:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item For a $1 \times 1$ integer $c \ne 0$, we have $q = 1$, $d_1 = |c|$, and~\eqref{eq:smith} is literally the product formula $\sum_p \lambda \log |c|_p^{-1} = \lambda \log |c|$.
-  \item For the $2 \times 2$ diagonal matrix $T = \operatorname{diag}(1, p^m)$, the entries are relatively prime—so the ordinary gcd sees nothing at all! Yet~\eqref{eq:smith} still detects a positive loss $\log\bigl(2 / (1 + p^{-m\lambda})\bigr)$ at $p$, because $T$ drops from rank $2$ to rank $1$ modulo $p^m$.
+  \item For a $1 \times 1$ integer $c \ne 0$, $q = 1$ and $d_1 = |c|$, so~\eqref{eq:smith} reduces to (with equality) the product formula $\sum_p \lambda \log |c|_p^{-1} = \lambda \log |c|$.
+  \item For $T = \operatorname{diag}(1, p^m)$ (or any unimodularly equivalent matrix such as $\bigl(\begin{smallmatrix} 1 & 2 \\ 3 & 131 \end{smallmatrix}\bigr)$), the entries are coprime, yet~\eqref{eq:smith} detects a positive saving $\log\bigl(2 / (1 + p^{-m\lambda})\bigr)$ at~$p$ from the rank drop modulo~$p^m$.
 \end{itemize}
-Arithmetic Tensor Geometry (ATG) extends this exact trade-off—\emph{geometric size minus $p$-adic drop $\le \lambda \cdot$ archimedean height}—from $2$-index matrices to arbitrary multidimensional tensors.
+Arithmetic Tensor Geometry lifts this exact trade-off—\emph{geometric size minus $p$-adic drop bounded by $\lambda$ times archimedean height}—from $2$-index matrices to arbitrary multidimensional tensors.
 \end{bigpicture}
 
+%------------------------------------------------------------------------------
 \section{Placed Tensors and Why Geometry Enters}
+%------------------------------------------------------------------------------
 
-A matrix has two indices (rows and columns). A $3$-tensor $T_{ijk}$ has three indices; in general, a tensor is a finite multidimensional array $T \in \bigotimes_e V_e$. Unlike matrices, tensors with three or more indices have no Smith normal form. To measure their size cleanly, ATG assigns each index (or \emph{leg}) a location in the Euclidean plane $\R^2$.
+A matrix compares \emph{two} linear structures (rows and columns). To prove Theorem~\ref{thm:spectral}, we must compare a point on $\PP^1$ against multiple targets and frequency scales at once, which naturally produces $3$-index and $k$-index arrays—\emph{tensors} $T \in \bigotimes_{e=1}^k V_e$.
+
+Immediately we hit a wall: \emph{tensors with three or more indices have no Smith normal form.} Even over~$\C$, a $2 \times 2 \times 2$ tensor such as $e_1 \otimes e_1 \otimes e_2 + e_1 \otimes e_2 \otimes e_1 + e_2 \otimes e_1 \otimes e_1$ cannot be diagonalized by basis changes on its three legs and lies in the closure of rank-$2$ tensors despite having rank~$3$. Without diagonal entries $d_1, \ldots, d_q$, how do we measure size?
+
+Look closely at what gave matrices their rank in the first place: rows and columns were kept \emph{separate}. If you mixed rows and columns together as a single $mn$-dimensional vector, every nonzero matrix would reduce to a single~$1$ and rank would vanish. Arithmetic Tensor Geometry generalizes that separation rule by pinning each index (or \emph{leg}) of a tensor to a point on the Euclidean plane~$\R^2$ and permitting only \emph{local} linear maps acting independently at each point.
 
 \begin{definition}[Placed tensor]\label{def:placed-tensor}
-A \emph{placed tensor} over a field $k$ is a finite array $T \in \bigotimes_e V_e$ together with a point $x_e \in \R^2$ assigned to each leg $e$. We group legs sitting at the same point into a single vector space via tensor product, and we freely insert or remove $1$-dimensional legs. A scalar has no legs. The \emph{tensor product} $T_1 \otimes T_2$ keeps all leg placements.
+A \emph{placed tensor} over a field~$k$ is a finite multidimensional array $T \in \bigotimes_e V_e$ (with each $V_e$ a finite-dimensional $k$-vector space with a chosen basis) together with a point $x_e \in \R^2$ assigned to each leg~$e$. We group legs sitting at the same point into a single vector space via tensor product, and we freely insert or remove $1$-dimensional legs ($V \otimes k \cong V$). A scalar has no legs. The \emph{tensor product} $T_1 \otimes T_2$ keeps all leg placements, merging legs that land on the same point.
 \end{definition}
 
-Why does the planar position matter? Because we only allow \emph{local} linear maps—maps acting independently at each point of $\R^2$:
+\begin{center}
+\setlength{\unitlength}{0.80pt}
+\begin{picture}(248,96)(0,-12)
+  \put(56,76){\makebox(0,0){\small Placed $3$-tensor $T$}}
+  \linethickness{0.7pt}
+  \put(22,12){\line(1,0){68}}
+  \put(22,12){\line(2,3){34}}
+  \put(90,12){\line(-2,3){34}}
+  \put(22,12){\circle*{4}}
+  \put(90,12){\circle*{4}}
+  \put(56,63){\circle*{4}}
+  \put(14,4){\makebox(0,0){\footnotesize $V_x$}}
+  \put(98,4){\makebox(0,0){\footnotesize $V_y$}}
+  \put(56,48){\makebox(0,0){\footnotesize $V_z$}}
+  \put(56,-8){\makebox(0,0){\footnotesize $f_x \otimes f_y \otimes f_z$ acts locally}}
+  \put(114,34){\vector(1,0){22}}
+  \put(125,43){\makebox(0,0){\footnotesize $y \to x$}}
+  \put(192,76){\makebox(0,0){\small Merging $y$ into $x$}}
+  \put(160,12){\line(2,3){34}}
+  \put(160,12){\circle*{5.5}}
+  \put(194,63){\circle*{4}}
+  \put(160,1){\makebox(0,0){\footnotesize $V_x \otimes V_y$}}
+  \put(206,60){\makebox(0,0){\footnotesize $V_z$}}
+  \put(192,-8){\makebox(0,0){\footnotesize contraction allowed at $x$}}
+\end{picture}
+\end{center}
+
+Quick notation refresher before the next definition: a real additive \emph{nonarchimedean valuation} on~$k$ is a map $\mathrm{val} \colon k \to \R \cup \{+\infty\}$ with $\mathrm{val}(a) = +\infty \iff a = 0$, $\mathrm{val}(ab) = \mathrm{val}(a) + \mathrm{val}(b)$, and $\mathrm{val}(a + b) \ge \min(\mathrm{val}(a), \mathrm{val}(b))$. We use just two examples: the \emph{zero valuation} ($\mathrm{val}(c) = 0$ for all $c \ne 0$) and the \emph{scaled $p$-adic valuation} ($\mathrm{val}(c) = -\lambda \log |c|_p = \lambda v_p(c)\log p$). Always $\mathrm{val}(1) = \mathrm{val}(-1) = 0$, and every ordinary integer satisfies $\mathrm{val}(m) \ge 0$.
 
 \begin{definition}[Restriction and direct sum]\label{def:restriction}
-Let $S \subset \R^2$ be a finite nonempty set containing all nontrivial leg positions of a tensor $T \in \bigotimes_{x \in S} V_x$.
-\begin{itemize}[leftmargin=1.5em]
-  \item A \emph{restriction} of $T$ applies an independent linear map $f_x \colon V_x \to W_x$ at each point $x \in S$, producing $(\bigotimes_{x \in S} f_x) T$. When $k$ carries a nonarchimedean valuation $\mathrm{val}$, we call the restriction \emph{integral} if every matrix entry of every $f_x$ satisfies $\mathrm{val} \ge 0$.
-  \item The \emph{direct sum on $S$} of tensors $T_1, \ldots, T_m$ places each summand in disjoint coordinate blocks at \emph{every} point $x \in S$, yielding $\bigoplus_{j=1}^m T_j \in \bigotimes_{x \in S} \bigl(\bigoplus_{j=1}^m V_{x,j}\bigr)$.
+Let $S \subset \R^2$ be a finite nonempty set containing all positions where a placed tensor $T \in \bigotimes_{x \in S} V_x$ has legs of dimension at least~$2$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item A \emph{restriction} of $T$ applies an independent linear map $f_x \colon V_x \to W_x$ at each point $x \in S$, producing $(\bigotimes_{x \in S} f_x) T$. When $k$ carries a nonarchimedean valuation $\mathrm{val}$, the restriction is \emph{integral} if every matrix entry of every $f_x$ satisfies $\mathrm{val} \ge 0$.
+  \item The \emph{direct sum on $S$} of tensors $T_1, \ldots, T_m$ whose legs of dimension at least~$2$ all lie inside~$S$ (padding each summand with $V_{x,j} = k$ at positions where it has no leg) places each summand in disjoint coordinate blocks at \emph{every} point $x \in S$, yielding $\bigoplus_{j=1}^m T_j \in \bigotimes_{x \in S} \bigl(\bigoplus_{j=1}^m V_{x,j}\bigr)$.
 \end{itemize}
 \end{definition}
 
-Think of two legs $e_i \otimes e_j$: if they sit at the \emph{same} point of $\R^2$, a local linear map can contract them ($e_i \otimes e_j \mapsto \delta_{ij}$). If they sit at \emph{distinct} points, a local map to scalars has the factored form $a_i b_j$ (rank $1$), so it can never perform the contraction in dimension $\ge 2$.
+Three quick checks ground this definition immediately:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Locality blocks contraction across distinct points.} If two $q$-dimensional legs ($q \ge 2$) sit at the \emph{same} point~$x$, the trace contraction $e_i \otimes e_j \mapsto \delta_{ij}$ is a legal integral local map $k^q \otimes k^q \to k$. If they sit at \emph{distinct} points $x \ne y$, any local map to scalars factors as $f_x \otimes f_y$ with matrix $(a_i b_j)$ of rank at most~$1$, so it can never realize the rank-$q$ contraction $(\delta_{ij})$.
+  \item \emph{Smith equivalence is mutual integral restriction.} Placing the row leg of an integer matrix $T$ at~$x$ and its column leg at~$y$, unimodular operations $T \mapsto U T V$ and their inverses are both integral restrictions on $S = \{x, y\}$.
+  \item \emph{Direct sum vs.\ ordinary sum.} On $S = \{x, y\}$, the ordinary sum of scalars $1$ and $125$ is $126$, whereas their direct sum on~$S$ puts them in disjoint blocks at both $x$ and $y$, producing Anchor~1: $1 \oplus 125 = \operatorname{diag}(1, 125)$. Taking the direct sum of $q$ copies of~$1$ on $S = \{x, y\}$ gives the Anchor~3 \emph{wire} $D_{\{x,y\}}(q) = \sum_{j=1}^q e_j \otimes e_j$; doing the same on three points $\{x, y, w\}$ gives the diagonal $3$-tensor $D_{\{x,y,w\}}(q) = \sum_{j=1}^q e_j \otimes e_j \otimes e_j$.
+\end{itemize}
 
+%------------------------------------------------------------------------------
 \section{Mean Width and Half-Perimeters in the Plane}
+%------------------------------------------------------------------------------
 
-Now we bring in one classical piece of planar convex geometry. For any finite nonempty set $S \subset \R^2$ and unit direction $u = (\cos\theta, \sin\theta)$, let $h_S(u) = \max_{x \in S} (u \cdot x)$ be the furthest extent of $S$ in direction $u$. Define the \emph{normalized mean width} of $S$ by
+We want one geometric weight $W(S) \ge 0$ measuring how costly it is to share a label across a finite nonempty set $S \subset \R^2$. Why not area or diameter?
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Area} vanishes on a two-point segment $\{x, y\}$, collapsing all distance between two legs to zero!
+  \item \textbf{Diameter} detects a two-point segment ($\|x - y\|_2$), yet gives the exact same value~$1$ to a unit segment and a unit equilateral triangle—going blind to the third vertex.
+  \item \textbf{Half-perimeter of the convex hull} passes both tests: $0$ on a single point, $\|x - y\|_2$ on a pair (counting the segment out and back), and $3/2$ on a unit equilateral triangle!
+\end{itemize}
+
+\subsection{The support function and normalized mean width}
+
+To define $W(S)$ analytically, project $S$ onto every directed line in~$\R^2$. For any unit vector $u = (\cos\theta, \sin\theta)$, the \emph{support function} $h_S(u) = \max_{x \in S}(u \cdot x)$ records the furthest signed coordinate reached along~$u$. Thus the shadow of $\operatorname{conv}(S)$ on the line through~$u$ is the interval $[-h_S(-u),\, h_S(u)]$ of directional width $h_S(u) + h_S(-u)$.
+
+\begin{center}
+\setlength{\unitlength}{0.80pt}
+\begin{picture}(248,124)(0,-18)
+  \linethickness{0.9pt}
+  \put(82,40){\line(1,0){68}}
+  \put(82,40){\line(1,3){16}}
+  \put(98,88){\line(3,1){36}}
+  \put(134,100){\line(1,-4){15}}
+  \put(149,40){\line(1,0){1}}
+  \put(82,40){\circle*{4}}
+  \put(150,40){\circle*{4}}
+  \put(98,88){\circle*{4}}
+  \put(134,100){\circle*{4}}
+  \put(116,64){\makebox(0,0){\small $\operatorname{conv}(S)$}}
+  \linethickness{0.4pt}
+  \multiput(82,40)(0,-5){7}{\line(0,-1){2.5}}
+  \multiput(150,40)(0,-5){7}{\line(0,-1){2.5}}
+  \multiput(82,40)(0,5){13}{\line(0,1){2.5}}
+  \multiput(150,40)(0,5){13}{\line(0,1){2.5}}
+  \linethickness{0.6pt}
+  \put(36,8){\vector(1,0){176}}
+  \put(220,8){\makebox(0,0){\footnotesize $u$}}
+  \linethickness{1.8pt}
+  \put(82,8){\line(1,0){68}}
+  \put(82,8){\circle*{3}}
+  \put(150,8){\circle*{3}}
+  \put(78,-4){\makebox(0,0)[r]{\footnotesize $-h_S(-u)$}}
+  \put(154,-4){\makebox(0,0)[l]{\footnotesize $h_S(u)$}}
+  \put(116,-14){\makebox(0,0){\footnotesize width $= h_S(u) + h_S(-u)$}}
+  \put(46,84){\makebox(0,0){\footnotesize upper chain}}
+  \put(192,72){\makebox(0,0){\footnotesize each interior}}
+  \put(192,61){\makebox(0,0){\footnotesize shadow point}}
+  \put(192,50){\makebox(0,0){\footnotesize hit twice}}
+\end{picture}
+\end{center}
+
+Averaging $h_S(u) + h_S(-u)$ over $\theta \in [0, 2\pi]$ gives the classical mean width $\bar{w}(S) = \frac{1}{\pi}\int_0^{2\pi} h_S(\cos\theta, \sin\theta)\,d\theta$. Multiplying by $\frac{\pi}{2}$ cancels $\pi$ so that a segment $\{x, y\}$ gets value $\|x - y\|_2$; this defines the \emph{normalized mean width}
 \begin{equation}\label{eq:mean-width}
-  W(S) = \frac{1}{2}\int_0^{2\pi} h_S(\cos\theta, \sin\theta)\,d\theta.
+  W(S) \;=\; \frac{1}{2}\int_0^{2\pi} h_S(\cos\theta, \sin\theta)\,d\theta.
 \end{equation}
 
+\begin{lemma}[Basic properties of normalized mean width]\label{lem:mean-width-props}
+For finite nonempty sets $S, S' \subset \R^2$, any $v \in \R^2$, any $r \ge 0$, and any orthogonal transformation $R \in O(2)$ (rotation or reflection):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item $W(S + v) = W(S)$ and $W(R S) = W(S)$ (rigid-motion invariance);
+  \item $W(S) = W(\operatorname{conv}(S))$ (convex-hull invariance, where~\eqref{eq:mean-width} extends to any compact set);
+  \item if $S \subseteq S'$, then $W(S) \le W(S')$, and $W(rS) = r W(S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Shifting $S$ by $v = (v_1, v_2)$ adds $v_1\cos\theta + v_2\sin\theta$ to $h_S(u)$, whose integral over $[0, 2\pi]$ is~$0$; rotating $S$ by~$\alpha$ shifts $\theta$ to $\theta - \alpha$ in a $2\pi$-periodic integral, proving~(a). For~(b), any convex combination $y = \sum_{x \in S} t_x x$ satisfies $u \cdot y = \sum_x t_x (u \cdot x) \le h_S(u)$, so $h_{\operatorname{conv}(S)} = h_S$. Part~(c) follows directly from $h_S \le h_{S'}$ and $h_{rS} = r h_S$.
+\end{proof}
+
+\subsection{Cauchy's perimeter formula}
+
 \begin{lemma}[Cauchy's perimeter formula in $\R^2$]\label{lem:mean-width}
-For every finite nonempty set $S \subset \R^2$, $W(S)$ equals \emph{half the perimeter of the convex hull of $S$} (counting a line segment twice). In particular:
+For every finite nonempty set $S \subset \R^2$, $W(S)$ equals \emph{half the perimeter of the convex hull of~$S$} (counting a line segment twice). In particular:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item if $S = \{x\}$ is a single point, $W(S) = 0$;
   \item if $S = \{x, y\}$ is a pair of points, $W(S) = \|x - y\|_2$;
   \item if $S$ is a unit equilateral triangle, $W(S) = \frac{3}{2}$.
 \end{itemize}
 \end{lemma}
-\begin{proof}
-Notice first that translating $S$ by a vector $v$ adds $u \cdot v$ to $h_S(u)$, whose integral over $\theta \in [0, 2\pi]$ is $0$; so $W(S)$ is translation-invariant. Also $h_S(u)$ depends only on the convex hull $\operatorname{conv}(S)$.
 
-If $S = \{x\}$, translating to the origin gives $h_S \equiv 0$, so $W(S) = 0$. If $S = \{x, y\}$ is a segment of length $\ell$, translate its midpoint to the origin and align it with the horizontal axis: then $h_S(\cos\theta, \sin\theta) = \frac{\ell}{2}|\cos\theta|$, and
+\begin{proof}
+\emph{Game plan.} By Lemma~\ref{lem:mean-width-props}, we may replace $S$ by $\operatorname{conv}(S)$ and move it rigidly. We compute the point and segment cases directly, then integrate the double-covering of a convex polygon's shadow by its boundary edges.
+
+If $S = \{x\}$, translating $x$ to the origin gives $h_S \equiv 0$, so $W(S) = 0$. If $\operatorname{conv}(S)$ is a segment of length $\ell > 0$, centering it on the horizontal axis at $(\pm \ell/2, 0)$ gives $h_S(\cos\theta, \sin\theta) = \frac{\ell}{2}|\cos\theta|$. Since $\int_0^{2\pi} |\cos\theta|\,d\theta = 4$ (each quadrant contributes~$1$),
 \[
-  W(S) = \frac{1}{2}\int_0^{2\pi} \frac{\ell}{2}|\cos\theta|\,d\theta = \frac{\ell}{4}\cdot 4 = \ell.
+  W(S) \;=\; \frac{1}{2}\int_0^{2\pi} \frac{\ell}{2}|\cos\theta|\,d\theta
+  \;=\; \frac{\ell}{4} \cdot 4 \;=\; \ell.
 \]
-For a general convex polygon with boundary edges $e_1, \ldots, e_r$ of lengths $\ell_1, \ldots, \ell_r$, projecting the polygon onto the line through $u = (\cos\theta, \sin\theta)$ gives a segment of length $h_S(u) + h_S(-u)$. On the other hand, for every direction $\theta$ not perpendicular to any edge (all but finitely many angles), walking around the boundary once covers every interior point of that projected segment exactly twice, so
+
+Now suppose $\operatorname{conv}(S)$ is a convex polygon with boundary edges $e_1, \ldots, e_r$ of lengths $\ell_1, \ldots, \ell_r$ at angles $\phi_1, \ldots, \phi_r$. For every $\theta$ not perpendicular to any edge (all but finitely many angles), the upper and lower boundary chains each project bijectively onto the shadow interval of length $h_S(u) + h_S(-u)$, covering every interior point exactly twice. Edge $e_j$ projects to length $\ell_j |\cos(\theta - \phi_j)|$, so
 \[
-  2\bigl(h_S(u) + h_S(-u)\bigr) = \sum_{j=1}^r \ell_j\,|\cos(\theta - \phi_j)|,
+  2\bigl(h_S(u) + h_S(-u)\bigr)
+  \;=\; \sum_{j=1}^r \ell_j \, |\cos(\theta - \phi_j)|.
 \]
-where $\phi_j$ is the angle of edge $e_j$ (so its projection length is $\ell_j |u \cdot (\cos\phi_j, \sin\phi_j)| = \ell_j |\cos(\theta - \phi_j)|$). Integrating over $\theta \in [0, 2\pi]$ uses $\int_0^{2\pi} h_S(-u)\,d\theta = \int_0^{2\pi} h_S(u)\,d\theta$ on the left and $\int_0^{2\pi} |\cos(\theta - \phi_j)|\,d\theta = 4$ on the right, giving $4 \int_0^{2\pi} h_S(u)\,d\theta = 4\sum_j \ell_j$, hence $W(S) = \frac{1}{2}\sum_j \ell_j$.
+Integrating over $\theta \in [0, 2\pi]$ uses $\int_0^{2\pi} h_S(-u)\,d\theta = \int_0^{2\pi} h_S(u)\,d\theta = 2W(S)$ on the left (yielding $8W(S)$) and $\int_0^{2\pi} |\cos(\theta - \phi_j)|\,d\theta = 4$ on the right (yielding $4\sum_j \ell_j$). Dividing by~$8$ gives $W(S) = \frac{1}{2}\sum_{j=1}^r \ell_j$. For a unit equilateral triangle, $W(S) = \frac{3}{2}$.
 \end{proof}
 
-\begin{intuition}[Sharing a bit across two points vs. three points]
-Compare the two simplest bilinear/trilinear forms carrying a single shared bit $j \in \{1, 2\}$:
+Sanity checks: a unit square has perimeter~$4$ and $W = 2$; in the limit, a circle of radius~$R$ has $h(u) \equiv R$, so $W = \frac{1}{2}\int_0^{2\pi} R\,d\theta = \pi R$, half its circumference.
+
+\begin{intuition}[Sharing a bit across two points vs.\ three points]
+Compare two forms carrying a shared bit $j \in \{1, 2\}$ (Anchor~3 vs.\ a triangle):
 \begin{center}
-\setlength{\unitlength}{0.85pt}
-\begin{picture}(240,86)(0,-14)
-  \put(55,64){\makebox(0,0){\small $x_1 y_1 + x_2 y_2$}}
-  \put(185,64){\makebox(0,0){\small $x_1 w_1 y_1 + x_2 w_2 y_2$}}
+\setlength{\unitlength}{0.78pt}
+\begin{picture}(240,80)(0,-12)
+  \put(55,60){\makebox(0,0){\small $x_1 y_1 + x_2 y_2$}}
+  \put(185,60){\makebox(0,0){\small $x_1 w_1 y_1 + x_2 w_2 y_2$}}
   \linethickness{0.7pt}
   \put(30,2){\line(1,0){50}}
   \put(160,2){\line(1,0){50}}
@@ -129,72 +318,201 @@ Compare the two simplest bilinear/trilinear forms carrying a single shared bit $
   \put(80,-9){\makebox(0,0){\footnotesize $y$}}
   \put(160,-9){\makebox(0,0){\footnotesize $x$}}
   \put(210,-9){\makebox(0,0){\footnotesize $y$}}
-  \put(185,53){\makebox(0,0){\footnotesize $w$}}
+  \put(185,52){\makebox(0,0){\footnotesize $w$}}
   \put(55,11){\makebox(0,0){\footnotesize $W = 1$}}
   \put(185,15){\makebox(0,0){\footnotesize $W = 3/2$}}
 \end{picture}
 \end{center}
-On the left, two points at distance $1$ share $j$: half-perimeter is $1$. On the right, a third vertex $w$ joins the unit equilateral triangle: half-perimeter jumps to $3/2$. Under tensor powers, that gap of $1/2$ per shared bit compounds linearly—and no local linear maps at $x, y, w$ can ever shrink it!
+Two points at distance~$1$ give $W = 1$; a unit equilateral triangle jumps $W$ to~$3/2$. Under $n$-th tensor powers, the gap $3n/2 - n = n/2$ compounds linearly—and no local maps at $x, y, w$ can ever shrink it!
 \end{intuition}
 
-\section{Tensor Functionals and Their Four Workhorse Rules}
+%------------------------------------------------------------------------------
+\section{Soft Maxima and Tensor Functionals}
+%------------------------------------------------------------------------------
 
-For $w > 0$, define the smooth maximum (log-sum-exp) aggregation (with the conventions $e^{-\infty} = 0$ and $\log 0 = -\infty$):
+Now we fuse the $p$-adic Smith sum of Section~1 with the planar mean width $W(S)$ of Section~3. Look back at Proposition~\ref{prop:smith}: for $\mathrm{val}(c) = -\lambda \log |c|_p$, the logarithm of the denominator on the left-hand side is $\log \sum_{j=1}^q e^{-\mathrm{val}(d_j)}$. Generalizing the distance between legs from~$1$ to an arbitrary width $w \ge 0$ produces the smooth maximum (log-sum-exp) at temperature~$w$:
 \begin{align*}
-  \operatorname{soft}_w(a_1, \ldots, a_m) &= w \log \sum_{j=1}^m e^{a_j / w}, \\
-  \operatorname{soft}_0(a_1, \ldots, a_m) &= \max_j a_j.
+  \operatorname{soft}_w(a_1, \ldots, a_m)
+  &= w \log \sum_{j=1}^m e^{a_j / w} \qquad (w > 0), \\
+  \operatorname{soft}_0(a_1, \ldots, a_m)
+  &= \max_{1 \le j \le m} a_j,
 \end{align*}
-When all $m$ arguments equal $a$, we get $\operatorname{soft}_w(a, \ldots, a) = a + w\log m$.
+with the conventions $e^{-\infty} = 0$ and $\log 0 = -\infty$.
+
+\begin{lemma}[Properties of $\operatorname{soft}_w$]\label{lem:soft-props}
+For $w \ge 0$ and $a_1, \ldots, a_m \in \R \cup \{-\infty\}$ (not all $-\infty$):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Max sandwich:} $\max_j a_j \le \operatorname{soft}_w(a_1, \ldots, a_m) \le \max_j a_j + w \log m$, with $\operatorname{soft}_w(a, \ldots, a) = a + w \log m$ for equal arguments and $\lim_{w \to 0^+} \operatorname{soft}_w(a_1, \ldots, a_m) = \max_j a_j$.
+  \item \emph{Shift equivariance:} For every $c \in \R$,
+  \begin{align*}
+    &\operatorname{soft}_w(a_1 + c, \ldots, a_m + c) \\
+    &\quad =\; \operatorname{soft}_w(a_1, \ldots, a_m) + c.
+  \end{align*}
+  \item \emph{Monotonicity:} $\operatorname{soft}_w$ is nondecreasing in each $a_j$, and for $0 \le w_1 \le w_2$, $\operatorname{soft}_{w_1}(a_1, \ldots, a_m) \le \operatorname{soft}_{w_2}(a_1, \ldots, a_m)$.
+  \item \emph{Distributivity:} For any $b_1, \ldots, b_r \in \R \cup \{-\infty\}$ (not all $-\infty$),
+  \begin{align*}
+    &\operatorname{soft}_w\bigl(\{a_i + b_j\}_{i,j}\bigr) \\
+    &\quad =\; \operatorname{soft}_w(a_1, \ldots, a_m)
+             + \operatorname{soft}_w(b_1, \ldots, b_r).
+  \end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game plan.} Parts~(a), (b), and~(d) come straight from bounding or factoring the exponential sum. For monotonicity in~$w$, we normalize weights to probabilities $p_j \in [0, 1]$ and use $p_j^r \le p_j$ for $r \ge 1$.
+
+When $w = 0$, every part is a direct property of $\max$. Assume $w > 0$ and set $M = \max_j a_j$. Since at least one exponential equals $e^{M/w}$ and all $m$ are at most $e^{M/w}$, we have $e^{M/w} \le \sum_j e^{a_j/w} \le m e^{M/w}$; taking $w \log$ yields~(a) and the limit as $w \to 0^+$. Part~(b) follows from factoring out $e^{c/w}$.
+
+For~(c), monotonicity in $a_j$ holds because $\exp$ and $\log$ are increasing. When $w_1 = 0 < w_2$, $\max_j a_j \le \operatorname{soft}_{w_2}(a)$ is already part~(a). For $0 < w_1 \le w_2$, set $r = w_2 / w_1 \ge 1$, $y_j = e^{a_j / w_2}$, $Y = \sum_j y_j > 0$, and $p_j = y_j / Y \in [0, 1]$. Then $p_j^r \le p_j$, so $\sum_j p_j^r \le \sum_j p_j = 1$, i.e.\ $\sum_j y_j^r \le Y^r$. Taking $w_1 \log$ and using $w_1 r = w_2$ gives $\operatorname{soft}_{w_1}(a) \le \operatorname{soft}_{w_2}(a)$.
+
+For~(d), factoring $\sum_{i,j} e^{(a_i + b_j)/w} = (\sum_i e^{a_i/w})(\sum_j e^{b_j/w})$ and taking $w \log$ finishes the proof.
+\end{proof}
+
+Notice why part~(d) is decisive: when we expand a tensor product of direct sums $(T_1 \oplus T_2) \otimes (U_1 \oplus U_2) = \bigoplus_{i,j} (T_i \otimes U_j)$, distributivity of $\operatorname{soft}_{W(S)}$ ensures that tensor additivity and the direct-sum law agree without friction.
 
 \begin{definition}[Tensor functional]\label{def:tensor-functional}
-Let $k$ be a field with a real additive nonarchimedean valuation $\mathrm{val}$ (possibly trivial, with $\mathrm{val}(0) = +\infty$). A \emph{tensor functional} $\Pi$ assigns a real number to every nonzero placed tensor over $k$ (and $-\infty$ to zero) obeying three rules:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+Let $k$ be a field with a real additive nonarchimedean valuation $\mathrm{val}$ (possibly identically zero on $k \setminus \{0\}$, with $\mathrm{val}(0) = +\infty$). A \emph{tensor functional} $\Pi$ assigns a real number to every nonzero placed tensor over~$k$ (and $-\infty$ to zero) obeying three rules:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
   \item \emph{Additivity \& scalar normalization:} $\Pi(T_1 \otimes T_2) = \Pi(T_1) + \Pi(T_2)$, and $\Pi(c) = -\mathrm{val}(c)$ for every nonzero scalar $c \in k \setminus \{0\}$.
-  \item \emph{Monotonicity:} An integral restriction cannot increase $\Pi$.
+  \item \emph{Monotonicity:} An integral restriction cannot increase~$\Pi$.
   \item \emph{Direct-sum law:} For any direct sum on $S \subset \R^2$,
-  \[
-    \Pi\Bigl(\bigoplus_{j=1}^m T_j\Bigr) = \operatorname{soft}_{W(S)}\bigl(\Pi(T_1), \ldots, \Pi(T_m)\bigr).
-  \]
+  \begin{align*}
+    \Pi\Bigl(\bigoplus_{j=1}^m T_j\Bigr)
+    &\;=\; \operatorname{soft}_{W(S)}\bigl(\Pi(T_1), \ldots, \Pi(T_m)\bigr).
+  \end{align*}
 \end{enumerate}
 \end{definition}
 
-Check how cleanly these three rules recover Proposition~\ref{prop:smith}! Place the two indices of an integer matrix $T$ at distance $1$ ($W(S) = 1$). Unimodular row and column operations are integral with integral inverses, so rule~(ii) forces $\Pi(T)$ to stay invariant under Smith diagonalization $T \sim \bigoplus_{j=1}^q d_j$. Rule~(iii) with $W(S) = 1$ then gives:
+Let us test Definition~\ref{def:tensor-functional} on our examples right away:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item for the trivial valuation ($\mathrm{val} = 0$): $\Pi(T) = \operatorname{soft}_1(0, \ldots, 0) = \log q$;
-  \item for the scaled $p$-adic valuation $\mathrm{val}(c) = -\lambda \log |c|_p$: $\Pi(T) = \log \sum_{j=1}^q |d_j|_p^\lambda$.
+  \item \emph{Recovering Proposition~\ref{prop:smith} on matrices.} Place an integer matrix $T$ of rank~$q$ on $S = \{x, y\}$ at distance~$1$ ($W(S) = 1$). Unimodular Smith diagonalization (together with coordinate projection/inclusion dropping any zero rows or columns) makes $T$ and $\bigoplus_{j=1}^q d_j$ a mutual integral restriction in both directions, so rule~(ii) forces $\Pi(T) = \Pi\bigl(\bigoplus_{j=1}^q d_j\bigr)$. Rules~(i) and~(iii) give $\Pi_0(T) = \log q$ for the zero valuation and $\Pi_p(T) = \log \sum_{j=1}^q |d_j|_p^\lambda$ for $\mathrm{val}(c) = -\lambda\log|c|_p$. Their difference $\Pi_0(T) - \Pi_p(T) = \log\bigl(q / \sum_j |d_j|_p^\lambda\bigr)$ is \emph{literally} the $p$-th term of~\eqref{eq:smith}! On Anchor~1 ($T = \operatorname{diag}(1, 125)$ at $\lambda = 1$), $\Pi_0(T) = \log 2 \approx 0.693$, $\Pi_5(T) = \log(1 + 1/125) \approx 0.0080$, and $\Pi_0(T) - \Pi_5(T) = \log\frac{125}{63} \approx 0.685$.
+  \item \emph{Zero-width collapse at one point.} For a vector $v = (c_1, \ldots, c_m)$ at a single point $S = \{x\}$, $W(\{x\}) = 0$ and $v = \bigoplus_{j=1}^m c_j$ on $\{x\}$, so rule~(iii) gives $\Pi(v) = \max_j(-\mathrm{val}(c_j))$. In particular, every nonzero single-point vector has $\Pi_0(v) = 0$: without planar separation, there is no rank to detect.
 \end{itemize}
 
-Even better, the three axioms alone immediately force four workhorse inequalities that drive everything in Parts~II and~III:
+\begin{eyeon}[Do tensor functionals actually exist?]
+On $2$-index matrices, Definition~\ref{def:tensor-functional} uniquely forced $\Pi(T)$ through Smith normal form. For $3$-index and higher tensors, existence is far from automatic! Here we first establish the tools that \emph{every} tensor functional must satisfy; in Chapter~6, Strassen's asymptotic spectrum constructs genuine tensor functionals across all valuations and proves a simultaneous global comparison theorem extending Proposition~\ref{prop:smith}.
+\end{eyeon}
+
+%------------------------------------------------------------------------------
+\section{The Four Workhorse Consequences}
+%------------------------------------------------------------------------------
+
+Those three axioms never mention wires, moving legs, ordinary sums, or recording functions—yet they immediately force four workhorse rules that power Parts~II and~III.
 
 \begin{proposition}[Four consequences of Definition~\ref{def:tensor-functional}]\label{prop:workhorse}
-Let $\Pi$ be any tensor functional on $k$, and let $S \subset \R^2$ be a finite nonempty set.
-\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+Let $\Pi$ be any tensor functional on~$k$, and let $S \subset \R^2$ be a finite nonempty set.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=3pt]
   \item \textbf{Shared labels and wires:} For any integer $q \ge 1$, the \emph{shared label} $D_S(q) = \sum_{j=1}^q \bigotimes_{x \in S} e_j$ satisfies
   \[
-    \Pi\bigl(D_S(q)\bigr) = W(S)\log q.
+    \Pi\bigl(D_S(q)\bigr) \;=\; W(S)\log q.
   \]
   When $S = \{x, y\}$ has two points, we call $D_{\{x,y\}}(q)$ a \emph{wire} of value $\|x - y\|_2 \log q$.
-  \item \textbf{Moving a leg (Lipschitz continuity):} For any nonzero tensor $T$ and any $q$-dimensional leg ($q \ge 1$), moving that leg from $x$ to $y$ changes $\Pi(T)$ by at most $\|x - y\|_2 \log q$. In particular, $\Pi(T; \mathbf{x})$ is Lipschitz continuous in the leg placements.
-  \item \textbf{Ordinary sum and entry bounds:} For any tensors $T_1, \ldots, T_m$ sharing a format on $S$,
+  \item \textbf{Moving a leg (Lipschitz continuity):} For any nonzero tensor~$T$ and any $q$-dimensional leg ($q \ge 1$), moving that leg from $x$ to $y$ changes $\Pi(T)$ by at most $\|x - y\|_2 \log q$. In particular, $\Pi(T; \mathbf{x})$ is Lipschitz continuous in the leg placements.
+  \item \textbf{Ordinary sum and entry bounds:} For any tensors $T_1, \ldots, T_m$ sharing a format on~$S$,
   \begin{align*}
     \Pi(T_1 + \cdots + T_m)
     &\le \operatorname{soft}_{W(S)}\bigl(\Pi(T_1), \ldots, \Pi(T_m)\bigr) \\
     &\le \max_j \Pi(T_j) + W(S)\log m.
   \end{align*}
-  In particular, expanding a nonzero tensor $T$ into its $N \ge 1$ nonzero scalar entries $T_j$ gives $\max_j \Pi(T_j) \le \Pi(T) \le \max_j \Pi(T_j) + W(S)\log N$.
-  \item \textbf{Nonnegativity of recording a function:} Given a nonzero tensor $T = \sum_x S(x)$ (with $x$ ranging over a finite set and $S(x)$ sharing a common format) and a function $f(x)$, appending a new leg $[f(x)]_a$ at point $a$ to form $T' = \sum_x S(x) \otimes [f(x)]_a$ satisfies
+  In particular, expanding a nonzero tensor $T$ into its $N \ge 1$ nonzero rank-$1$ basis terms $T_j$ (each having the same $\Pi$-value as its scalar entry) gives $\max_j \Pi(T_j) \le \Pi(T) \le \max_j \Pi(T_j) + W(S)\log N$.
+  \item \textbf{Nonnegativity of recording a function:} Write $[v]_a$ for the standard basis vector indexed by~$v$ in a new leg placed at $a \in \R^2$. Given a nonzero tensor $T = \sum_i T_i$ (with $i$ ranging over a finite index set and $T_i$ sharing a common format) and a function $f$ on that index set, appending $[f(i)]_a$ to form $T' = \sum_i T_i \otimes [f(i)]_a$ satisfies
   \[
-    c_\Pi := \Pi(T') - \Pi(T) \;\ge\; 0.
+    c_\Pi \;:=\; \Pi(T') - \Pi(T) \;\ge\; 0.
   \]
 \end{enumerate}
 \end{proposition}
 
+Picture the wire-teleportation trick behind part~(2): attach a wire from $x$ to $y$ and contract the two legs locally at~$x$.
+
+\begin{center}
+\setlength{\unitlength}{0.80pt}
+\begin{picture}(248,96)(0,-12)
+  \put(60,76){\makebox(0,0){\small $T \otimes D_{\{x,y\}}(q)$}}
+  \linethickness{0.7pt}
+  \put(14,55){\circle*{3.5}}
+  \put(14,13){\circle*{3.5}}
+  \put(14,55){\line(2,-1){42}}
+  \put(14,13){\line(2,1){42}}
+  \put(22,34){\makebox(0,0){\footnotesize $T$}}
+  \put(56,34){\circle*{3.5}}
+  \put(56,26){\circle*{3.5}}
+  \put(56,30){\oval(16,22)}
+  \put(56,9){\makebox(0,0){\footnotesize contract at $x$}}
+  \linethickness{1.1pt}
+  \put(56,26){\line(1,0){46}}
+  \put(102,26){\circle*{3.5}}
+  \put(79,35){\makebox(0,0){\footnotesize wire}}
+  \put(102,15){\makebox(0,0){\footnotesize $y$}}
+  \linethickness{0.7pt}
+  \put(118,30){\vector(1,0){22}}
+  \put(129,39){\makebox(0,0){\footnotesize local}}
+  \put(196,76){\makebox(0,0){\small $T'$ (leg moved to $y$)}}
+  \put(158,50){\circle*{3.5}}
+  \put(158,10){\circle*{3.5}}
+  \put(158,50){\line(4,-1){80}}
+  \put(158,10){\line(4,1){80}}
+  \put(170,30){\makebox(0,0){\footnotesize $T'$}}
+  \put(238,30){\circle*{3.5}}
+  \put(238,19){\makebox(0,0){\footnotesize $y$}}
+  \put(124,-8){\makebox(0,0){\footnotesize $\Pi(T') \le \Pi(T) + \|x - y\|_2 \log q$}}
+\end{picture}
+\end{center}
+
 \begin{proof}
-(1) $D_S(q)$ is literally the direct sum on $S$ of $q$ copies of the scalar $1$, and $\Pi(1) = 0$. Rule~(iii) gives $\operatorname{soft}_{W(S)}(0, \ldots, 0) = W(S)\log q$.
+\emph{Game plan.} Every part constructs one explicit integral local map—using only matrix entries $0$ and~$1$, which satisfy $\mathrm{val} \ge 0$ for every valuation—and applies Definition~\ref{def:tensor-functional}.
 
-(2) Let $T'$ be obtained from $T$ by moving a $q$-dimensional leg from $x$ to $y$. Form the tensor product $T \otimes D_{\{x,y\}}(q)$ and contract the original leg at $x$ with the $x$-end of the wire via $e_i \otimes e_j \mapsto \delta_{ij}$ (an integral local map at $x$!). The result is $T'$. By rules~(i)--(ii) and (1), $\Pi(T') \le \Pi(T) + \|x - y\|_2 \log q$. Moving the leg back from $y$ to $x$ gives the reverse bound.
+\textbf{(1)} $D_S(q)$ is the direct sum on~$S$ of $q$ copies of the scalar~$1$. Since $\Pi(1) = -\mathrm{val}(1) = 0$, rule~(iii) and Lemma~\ref{lem:soft-props}(a) give $\Pi(D_S(q)) = \operatorname{soft}_{W(S)}(0, \ldots, 0) = W(S)\log q$. For $S = \{x, y\}$, Lemma~\ref{lem:mean-width} gives $W(\{x, y\}) = \|x - y\|_2$.
 
-(3) The ordinary sum $T_1 + \cdots + T_m$ is obtained from the direct sum $\bigoplus_{j=1}^m T_j$ by applying, at each point $x \in S$, the integral "folding" map $(v_1, \ldots, v_m) \mapsto v_1 + \cdots + v_m$. Rules~(ii)--(iii) immediately give $\Pi(\sum T_j) \le \operatorname{soft}_{W(S)}(\Pi(T_j))$. For the lower bound $\max_j \Pi(T_j) \le \Pi(T)$ in the entry expansion, project onto a single entry $T_j$ using coordinate projections (all integral!).
+\textbf{(2)} Let $T'$ be obtained by moving a $q$-dimensional leg of~$T$ from~$x$ to~$y$. Form $T \otimes D_{\{x,y\}}(q)$ and contract the original leg at~$x$ with the $x$-end of the wire via $e_i \otimes e_j \mapsto \delta_{ij}$ (an integral local map at~$x$, since its entries are $0, 1$). This yields~$T'$, so rules~(i)--(ii) and part~(1) give $\Pi(T') \le \Pi(T) + \|x - y\|_2 \log q$. Moving the leg back from~$y$ to~$x$ gives the reverse bound.
 
-(4) Summing over the new leg at $a$ via the all-ones linear functional $[y]_a \mapsto 1$ is an integral local map at $a$ that sends $T'$ back to $T$. By rule~(ii), $\Pi(T) \le \Pi(T')$.
+\textbf{(3)} Applying the integral "folding" map $(v_1, \ldots, v_m) \mapsto v_1 + \cdots + v_m$ at every $x \in S$ turns $\bigoplus_{j=1}^m T_j$ into $T_1 + \cdots + T_m$. Rules~(ii)--(iii) and Lemma~\ref{lem:soft-props}(a) immediately give $\Pi(\sum T_j) \le \operatorname{soft}_{W(S)}(\Pi(T_j)) \le \max_j \Pi(T_j) + W(S)\log m$. Expanding $T$ into its $N$ nonzero rank-$1$ basis terms $T_j$ gives the upper bound; conversely, applying integral coordinate projections at each $x \in S$ isolates any single term $T_j$ (and reduces it mutually to its scalar entry), giving $\max_j \Pi(T_j) \le \Pi(T)$.
+
+\textbf{(4)} Applying the integral all-ones functional $[v]_a \mapsto 1$ at~$a$ maps $T' = \sum_i T_i \otimes [f(i)]_a$ directly back to $T = \sum_i T_i$, so rule~(ii) gives $\Pi(T) \le \Pi(T')$.
 \end{proof}
+
+\subsection{The four rules in action on our anchors}
+
+Watch how geometry turns into algebra on our pocket examples:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Wires saturate Lipschitz (Rules~(1)--(2)).} Slide the $y$-leg of Anchor~3 ($D_{\{x,y\}}(q)$) onto~$x$: the merged single-point vector has value~$0$. Rule~(2) caps the drop at $\|x - y\|_2 \log q$, and Rule~(1) says $\Pi(D_{\{x,y\}}(q)) = \|x - y\|_2 \log q$ hits that ceiling exactly! Sliding the apex~$w$ of a unit equilateral triangle $D_{\{x,y,w\}}(q)$ down to the midpoint of $xy$ (distance $\frac{\sqrt{3}}{2} \approx 0.866$) collapses the hull to $xy$, dropping $\Pi$ from $\frac{3}{2}\log q$ to $\log q$ ($0.5\log q \le 0.866\log q$).
+  \item \emph{Cancellation in ordinary sums (Rule~(3)).} Expand $M = \bigl(\begin{smallmatrix} 1 & 2 \\ 3 & 131 \end{smallmatrix}\bigr)$ on $\{x, y\}$ (distance~$1$) into its $4$ entries. None is divisible by~$5$, so Rule~(3) boxes $\Pi_5(M)$ inside $[0,\, \log 4] \approx [0,\, 1.386]$, yet the congruence $(3, 131) \equiv 3(1, 2) \pmod{125}$ crushes $\Pi_5(M)$ down to $\log(1 + 1/125) \approx 0.0080$.
+  \item \emph{The geometric price $c_\Pi$ (Rule~(4)).} Start with a unit wire $T = D_{\{x,y\}}(q)$ ($q \ge 2$, $\Pi = \log q$) and append $[f(j)]_a$ at~$a$. A constant $f(j) = 1$ factors out ($c_\Pi = 0$). Recording $f(j) = j$ \emph{on} the segment $xy$ leaves the hull unchanged ($c_\Pi = 0$—copying inside the hull is free!). Placing $a$ at the apex of a unit equilateral triangle expands the hull to half-perimeter~$3/2$, charging $c_\Pi = \frac{1}{2}\log q > 0$.
+\end{itemize}
+
+\begin{center}
+\setlength{\unitlength}{0.82pt}
+\begin{picture}(248,104)(0,-18)
+  \put(56,80){\makebox(0,0){\small $a$ on segment $xy$}}
+  \linethickness{0.8pt}
+  \put(18,24){\line(1,0){76}}
+  \put(18,24){\circle*{4}}
+  \put(94,24){\circle*{4}}
+  \put(56,24){\circle{5}}
+  \put(18,12){\makebox(0,0){\footnotesize $x$}}
+  \put(94,12){\makebox(0,0){\footnotesize $y$}}
+  \put(56,35){\makebox(0,0){\footnotesize $a$}}
+  \put(56,-12){\makebox(0,0){\footnotesize hull unchanged: $c_\Pi = 0$}}
+  \put(190,80){\makebox(0,0){\small $a$ outside segment $xy$}}
+  \put(154,10){\line(1,0){72}}
+  \put(154,10){\line(3,5){36}}
+  \put(226,10){\line(-3,5){36}}
+  \put(154,10){\circle*{4}}
+  \put(226,10){\circle*{4}}
+  \put(190,70){\circle{5}}
+  \put(154,-1){\makebox(0,0){\footnotesize $x$}}
+  \put(226,-1){\makebox(0,0){\footnotesize $y$}}
+  \put(190,56){\makebox(0,0){\footnotesize $a$}}
+  \put(190,-12){\makebox(0,0){\footnotesize hull grows: $c_\Pi = \frac{1}{2}\log q$}}
+\end{picture}
+\end{center}
+
+In Chapter~7, confining legs to an angular cone in~$\R^2$ turns that contrast—free copying inside the hull versus a positive price outside—into Shannon entropy.
+
+\begin{bigpicture}[Two hurdles for Chapter~6]
+We now have the grammar of placed tensors, normalized mean width $W(S) = \frac{1}{2}\operatorname{perim}(\operatorname{conv}(S))$, tensor functionals~$\Pi$, and their four workhorse rules. Two hurdles remain:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Existence:} Do tensor functionals satisfying Definition~\ref{def:tensor-functional} exist for arbitrary multidimensional tensors?
+  \item \textbf{Global comparison:} Can we upgrade Proposition~\ref{prop:smith} from matrices to arbitrary placed integer tensors across all primes simultaneously?
+\end{enumerate}
+Chapter~6 clears both at once via Strassen's asymptotic spectrum.
+\end{bigpicture}
