@@ -2,54 +2,133 @@
 \chapter{The Balanced Spectral Height Inequality}
 %==============================================================================
 
-Before we state our main ATG theorem, we need two local tools: \emph{$p$-adic approximate derivations} (jets) and \emph{unimodular flags}. Everything in this chapter builds on undergraduate linear algebra and calculus, plus a handful of ideas from $p$-adic numbers and number fields. Because $p$-adic completions are not part of a standard undergraduate toolkit—and easy to forget even if you once saw them—we begin with a brief, self-contained refresher.
+Chapter~1 promised a conceptually lower road to Fermat's Last Theorem: no elliptic curves, no modular forms, and no exponential towers—just one explicit inequality on the projective line $\PP^1$ (Theorem~\ref{thm:spectral}), fed our quadratic point $x = (\sqrt{-a^n b^n} - b^n,\, \sqrt{-a^n b^n} + b^n)$.
 
-\section{A Quick Refresher: $p$-Adic Numbers and Number Fields}
+Before stating Theorem~\ref{thm:spectral}, we want every symbol in it to feel concrete. The theorem combines two local tools—\emph{two-layer $p$-adic jets} and \emph{unimodular flags}—built on $p$-adic numbers and number fields. Because $p$-adic completions and finite places sit outside the standard undergraduate toolkit, we begin with a self-contained refresher.
+
+%------------------------------------------------------------------------------
+\section{A Refresher on \texorpdfstring{$p$}{p}-Adic Numbers, Completions, and Number Fields}
+%------------------------------------------------------------------------------
+
+Fix a prime $p$. By unique factorization, every nonzero rational number $x \in \Q \setminus \{0\}$ can be written uniquely as
+\[
+  x = p^k \frac{a}{b},
+  \qquad k \in \Z, \quad p \nmid ab.
+\]
+We call $v_p(x) = k$ its \emph{$p$-adic valuation}, and define its \emph{$p$-adic absolute value} by
+\[
+  |x|_p = p^{-v_p(x)},
+  \qquad |0|_p = 0.
+\]
+Under $|\cdot|_p$, high powers of $p$ are \emph{small}, and powers of $p$ in the denominator are \emph{large}. For example:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item At $p = 5$: $75 = 5^2 \cdot 3$ has $v_5(75) = 2$ and $|75|_5 = \frac{1}{25}$; $\frac{3}{50} = 5^{-2}\cdot\frac{3}{2}$ has $|3/50|_5 = 25$; and $\frac{3}{7}$ has $|3/7|_5 = 1$ (we call any number with $|u|_p = 1$ a \emph{$p$-adic unit}).
+  \item At $p = 2$: $24 = 2^3 \cdot 3$ has $|24|_2 = \frac{1}{8}$, while $\frac{7}{12} = 2^{-2}\cdot\frac{7}{3}$ has $|7/12|_2 = 4$.
+\end{itemize}
+Like the ordinary absolute value, $|\cdot|_p$ is multiplicative: $|xy|_p = |x|_p |y|_p$. For addition, however, it satisfies the far stronger \emph{ultrametric triangle inequality}:
+\[
+  |x + y|_p \;\le\; \max\bigl(|x|_p,\, |y|_p\bigr),
+\]
+with \emph{equality} whenever $|x|_p \ne |y|_p$. Indeed, if $|x|_p \ge |y|_p$, write $x = p^a u$ and $y = p^b v$ with $a \le b$ and $p$-adic units $u = r_1/s_1$, $v = r_2/s_2$. Then
+\[
+  x + y = p^a\,\frac{r_1 s_2 + p^{b-a} r_2 s_1}{s_1 s_2}.
+\]
+Because $p \nmid s_1 s_2$, the fraction has valuation at least~$0$, giving $|x + y|_p \le p^{-a}$. When $|x|_p > |y|_p$ ($b > a$), the numerator is congruent to $r_1 s_2 \not\equiv 0 \pmod{p}$, so the fraction is a $p$-adic unit and $|x + y|_p = p^{-a} = |x|_p$.
+
+A delightful consequence is that \emph{all $p$-adic triangles are isosceles}: writing $x - z = (x - y) + (y - z)$, whenever $|x - y|_p \ne |y - z|_p$ the third side $|x - z|_p$ must equal the larger of the two. For instance, at $p = 5$ the points $(1, 26, 126)$ have side lengths $|1 - 26|_5 = \frac{1}{25}$, $|26 - 126|_5 = \frac{1}{25}$, and $|1 - 126|_5 = \frac{1}{125}$.
+
+\subsection{Completions: \texorpdfstring{$\Qp$}{Q\_p}, \texorpdfstring{$\Qpbar$}{Q\_p-bar}, and \texorpdfstring{$\Cp$}{C\_p}}
+
+Just as completing $\Q$ in the ordinary absolute value gives $\R$ (infinite decimals extending right), completing $\Q$ with respect to $|\cdot|_p$ gives the \emph{$p$-adic numbers} $\Qp$: every nonzero element is a \emph{base-$p$ expansion extending infinitely to the left},
+\[
+  x = \sum_{k=k_0}^{\infty} d_k p^k,
+  \qquad d_k \in \{0, 1, \ldots, p - 1\},
+\]
+with $k_0 = v_p(x)$ and $d_{k_0} \ne 0$. Because $|p^k|_p = p^{-k} \to 0$, these series converge! The elements with $k_0 \ge 0$ ($|x|_p \le 1$) form the \emph{$p$-adic integers} $\Z_p$.
+
+Two quick checks in $\Z_5$ make this tangible. First, the series $4 + 4\cdot 5 + 4\cdot 5^2 + \cdots$ has $N$-th partial sum $s_N = 5^N - 1$, so $|s_N - (-1)|_5 = 5^{-N} \to 0$; hence $-1 = 4 + 4\cdot 5 + 4\cdot 5^2 + \cdots$ in $\Q_5$. Second, since $2^2 \equiv -1 \pmod{5}$, lifting digit by digit (Newton's method in $\Z_5$, known as Hensel's lemma) gives $7^2 \equiv -1 \pmod{25}$ and $57^2 \equiv -1 \pmod{125}$, converging to a genuine square root $\sqrt{-1} = 2 + 1\cdot 5 + 2\cdot 5^2 + \cdots \in \Z_5$.
+
+To solve polynomials that stay irreducible over $\Qp$ (such as $X^2 - p = 0$, since squares in $\Qp$ have even valuation), we pass to an algebraic closure $\Qpbar$. The absolute value $|\cdot|_p$ extends \emph{uniquely} to every finite extension $L/\Qp$ via $|x|_p = |\operatorname{Norm}_{L/\Qp}(x)|_p^{1/[L:\Qp]}$ (forcing, for example, $|\sqrt{p}|_p = p^{-1/2}$), and thus uniquely to $\Qpbar$.
+
+Unlike $\C$ over $\R$, however, $\Qpbar$ has countably infinite degree over $\Qp$ and is \emph{not complete}: a Cauchy series $\sum_{k=1}^\infty \alpha_k p^k$ whose partial sums live in extensions of growing degree converges outside $\Qpbar$. Completing $\Qpbar$ one final time produces $\Cp$, which by a classical theorem of K\"ursch\'ak and Krasner \emph{remains algebraically closed}.
 
 \begin{intuition}[The $p$-adic parallel to $\Q \to \R \to \C$]
-Fix a prime $p$ (say $p = 5$). Every nonzero rational number $x \in \Q \setminus \{0\}$ can be written uniquely as $x = p^k (a/b)$ with $k \in \Z$ and $p \nmid ab$. We call $v_p(x) = k$ its \emph{$p$-adic valuation}, and define its \emph{$p$-adic absolute value} by
-\[
-  |x|_p = p^{-v_p(x)}, \qquad |0|_p = 0.
-\]
-Under $|\cdot|_p$, a number is \emph{small} when it is divisible by a high power of $p$: for example, $|5^{10}|_5 = 5^{-10}$ is tiny. Better yet, $|\cdot|_p$ obeys the \emph{strong (ultrametric) triangle inequality}:
-\[
-  |x + y|_p \le \max\bigl(|x|_p,\, |y|_p\bigr),
-\]
-with equality whenever $|x|_p \ne |y|_p$.
-
-Just as completing $\Q$ in the ordinary absolute value gives $\R$ and taking its algebraic closure gives $\C$, we do the exact same thing for $|\cdot|_p$:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item Completing $\Q$ with respect to $|\cdot|_p$ produces the \emph{$p$-adic numbers} $\Qp$ (and the \emph{$p$-adic integers} $\Z_p = \{x \in \Qp : |x|_p \le 1\}$).
-  \item Taking an algebraic closure gives $\Qpbar$, the field of all roots of polynomials over $\Qp$; the absolute value $|\cdot|_p$ extends uniquely to $\Qpbar$.
-  \item Unlike $\C$, the field $\Qpbar$ is not quite complete, so we complete it one last time to get $\Cp$—the $p$-adic counterpart of the complex numbers.
+Building the $p$-adic numbers follows the classical blueprint with one extra completion at the end:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Complete $\Q$ in $|\cdot|_p$ to get $\Qp$ (left-infinite base-$p$ expansions) and $\Z_p = \{x \in \Qp : |x|_p \le 1\}$.
+  \item Take an algebraic closure $\Qpbar$ so every polynomial splits; $|\cdot|_p$ extends uniquely, now allowing fractional powers of~$p$.
+  \item Complete $\Qpbar$ once more to get $\Cp$—both complete and algebraically closed, where all triangles are isosceles.
 \end{enumerate}
 \end{intuition}
 
-We also work over a finite extension $K/\Q$ (a \emph{number field}), though in our proof of Fermat's Last Theorem we will \emph{only} ever need an imaginary quadratic field $K = \Q(\sqrt{-D})$ of degree $[K:\Q] = 2$. Here are the four pieces of notation we use:
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Ring of integers $\OO_K$:} the elements of $K$ that are roots of monic polynomials with integer coefficients (for $K = \Q(\sqrt{-D})$, every $u + v\sqrt{-D}$ with $u, v \in \Z$ lies in $\OO_K$).
-  \item \textbf{Galois and totally complex:} $K/\Q$ is \emph{Galois} if it contains all conjugates of its elements, with symmetry group $\Gal(K/\Q)$, and \emph{totally complex} if every field embedding $\sigma \colon K \hookrightarrow \C$ has non-real image. For $K = \Q(\sqrt{-D})$ ($D > 0$), both hold automatically: $\Gal(K/\Q)$ just swaps $\sqrt{-D} \leftrightarrow -\sqrt{-D}$.
-  \item \textbf{Finite places $v \mid p$:} a finite place $v$ of $K$ lying over a rational prime $p$ is simply a way of extending the $p$-adic absolute value $|\cdot|_p$ from $\Q$ to $K$ (equivalently, choosing an embedding $\iota_v \colon K \hookrightarrow \Qpbar$ up to symmetry, and setting $|x|_v = |\iota_v(x)|_p$). Notice we keep $|p|_v = p^{-1}$ unnormalized.
-  \item \textbf{Local weights $n_v$:} completing $K$ at $v$ gives a local field $K_v \supset \Qp$ of degree $[K_v:\Qp]$, and we weight each place by
+\subsection{Number fields, places, weights, and the product formula}
+
+We work over a finite extension $K/\Q$ (a \emph{number field}); in Part~I we will \emph{only} ever use imaginary quadratic fields $K = \Q(\sqrt{-D})$ of degree $[K : \Q] = 2$. Five pieces of notation organize the global picture:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Ring of integers $\OO_K$:} the elements of~$K$ that are roots of monic integer polynomials. For $K = \Q(\sqrt{-D})$ ($D > 0$ squarefree, $-D \not\equiv 1 \pmod{4}$), we have $\OO_K = \Z[\sqrt{-D}] = \{u + v\sqrt{-D} : u, v \in \Z\}$.
+  \item \textbf{Galois and totally complex:} $K/\Q$ is \emph{Galois} if it contains all conjugates of its elements, with symmetry group $\Gal(K/\Q)$ of size $[K : \Q]$, and \emph{totally complex} if no embedding $\sigma \colon K \hookrightarrow \C$ lands in $\R$. Every $K = \Q(\sqrt{-D})$ ($D > 0$) satisfies both automatically, with $\Gal(K/\Q)$ simply swapping $\sqrt{-D} \leftrightarrow -\sqrt{-D}$.
+  \item \textbf{Finite places $v \mid p$ and embeddings $\iota_v$:} a \emph{finite place} $v$ lying over a prime $p$ is a way of extending $|\cdot|_p$ from $\Q$ to $K$, realized by fixing an embedding $\iota_v \colon K \hookrightarrow \Qpbar$ and setting $|x|_v = |\iota_v(x)|_p$. We keep $|p|_v = p^{-1}$ unnormalized.
+  \item \textbf{Local weights $n_v$:} completing $K$ at $v$ yields a local field $K_v \supset \Qp$, and we assign $v$ the \emph{normalized local weight}
   \[
-    n_v = \frac{[K_v : \Qp]}{[K : \Q]}.
+    n_v = \frac{[K_v : \Qp]}{[K : \Q]},
+    \qquad\text{obeying}\qquad
+    \sum_{v \mid p} n_v = 1.
   \]
-  These weights always sum to $1$ above each prime: $\sum_{v \mid p} n_v = 1$. In our quadratic case $[K:\Q] = 2$, either $p$ \emph{splits} into two places $v_1, v_2$ with $n_{v_1} = n_{v_2} = \frac{1}{2}$, or there is a single place $v$ with $n_v = 1$.
+  For $[K : \Q] = 2$, either $p$ \emph{splits} into two places $v_1, v_2$ with $K_{v_i} = \Qp$ and $n_{v_1} = n_{v_2} = \frac{1}{2}$, or there is a single place $v$ (inert or \emph{ramified}, the latter when $p$ divides the field discriminant) with $[K_v : \Qp] = 2$ and $n_v = 1$.
+  \item \textbf{Product formula over $K$:} applying the rational product formula to the norm $N_{K/\Q}(y) = \prod_{\sigma : K \hookrightarrow \C} \sigma(y)$ gives, for every $y \in K \setminus \{0\}$,
+  \begin{align*}
+    \sum_v n_v \log |y|_v^{-1}
+    &= \frac{1}{[K : \Q]} \sum_{\sigma : K \hookrightarrow \C}
+       \log |\sigma(y)|_{\C}.
+  \end{align*}
 \end{itemize}
 
-With that dictionary in hand, everything that follows is completely concrete.
+\subsection{Anchor 2 at \texorpdfstring{$p = 5$}{p = 5} and \texorpdfstring{$p = 3$}{p = 3}}
 
-\section{Approximate Derivations and Two-Layer Proximity}
+Test this dictionary on Anchor~2 from Chapter~1: $(a, b) = (2, 3)$, $n = 3$, $2^3 + 3^3 = 35 = 5 \cdot 7$, with $\alpha = \sqrt{-216} = 6\sqrt{-6}$ and $x = (x_0, x_1) = (\sqrt{-216} - 27,\, \sqrt{-216} + 27)$. Here $K = \Q(\sqrt{-216}) = \Q(\sqrt{-6})$ has $\OO_K = \Z[\sqrt{-6}]$, so $x_0, x_1 \in \OO_K$. Its Galois conjugate is $\overline{x_0} = -\sqrt{-216} - 27 = -x_1$, giving the positive norm
+\begin{align*}
+  N_{K/\Q}(x_0) &= x_0 \overline{x_0} = -x_0 x_1 \\
+  &= 216 + 729 = 945 = 3^3 \cdot 5 \cdot 7.
+\end{align*}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{At $p = 5$ (split):} since $12^2 = 144 \equiv -6 \pmod{25}$, Hensel's lemma lifts $12$ to a $5$-adic square root $\beta_5 \in \Z_5$ with $\beta_5^2 = -6$. Thus $p = 5$ splits into two places $v_1, v_2$ with $n_{v_1} = n_{v_2} = \frac{1}{2}$ sending $\sqrt{-6} \mapsto \pm\beta_5$. At $v_1$, $\iota_{v_1}(\sqrt{-216}) = 6\beta_5 \equiv 72 \equiv 22 \pmod{25}$, so
+  \begin{align*}
+    \iota_{v_1}(x_0) &\equiv 22 - 27 = -5 \pmod{25}, \\
+    \iota_{v_1}(x_1) &\equiv 22 + 27 \equiv -1 \pmod{25},
+  \end{align*}
+  giving $|x_0|_{v_1} = 5^{-1}$ and $|x_1|_{v_1} = 1$. At $v_2$, the signs reverse: $|x_0|_{v_2} = 1$ and $|x_1|_{v_2} = 5^{-1}$.
+  \item \textbf{At $p = 3$ (ramified):} because $v_3(-6) = 1$ is odd, $-6$ has no square root in $\Q_3$. Thus $p = 3$ has a single place $v_3$ with $K_{v_3} = \Q_3(\sqrt{-6})$ and weight $n_{v_3} = 1$, where
+  \begin{gather*}
+    |\sqrt{-6}|_{v_3} = 3^{-1/2}, \\
+    |\sqrt{-216}|_{v_3} = |6\sqrt{-6}|_{v_3} = 3^{-3/2}.
+  \end{gather*}
+  Since $|\sqrt{-216}|_{v_3} = 3^{-3/2}$ and $|-27|_{v_3} = 3^{-3}$ differ, the ultrametric equality rule forces $|x_0|_{v_3} = |x_1|_{v_3} = 3^{-3/2}$!
+\end{itemize}
+Let us check the product formula on $x_0$: $p = 7$ splits just like $p = 5$ (since $-6 \equiv 1 \pmod{7}$), so summing all finite places gives
+\begin{align*}
+  \sum_v n_v \log |x_0|_v^{-1}
+  &= 1\cdot\frac{3}{2}\log 3 + \frac{1}{2}\log 5 + \frac{1}{2}\log 7 \\
+  &= \frac{1}{2}\log\bigl(3^3 \cdot 5 \cdot 7\bigr) = \frac{1}{2}\log 945,
+\end{align*}
+which matches both complex embeddings $|\pm i\sqrt{216} - 27|_{\C} = \sqrt{945}$ on the nose.
+
+%------------------------------------------------------------------------------
+\section{Two-Layer \texorpdfstring{$p$}{p}-Adic Jets: Why One Layer Goes Blind}
+%------------------------------------------------------------------------------
+
+Now recall Chapter~1's blind spot: compare the prime $M_1 = 1{,}000{,}003$ and the twentieth power $M_2 = 2^{20} = 1{,}048{,}576$. Both have logarithmic prime size near $13.8$ ($\log M_1 \approx 13.82$, $20\log 2 \approx 13.86$). Ordinary $p$-adic valuations cannot distinguish $p^1$ from $p^n$.
+
+To hear the exponent~$n$, imagine differentiating with respect to~$p$ as if $p$ were a variable~$t$: differentiating $t^1$ leaves~$1$ (losing all divisibility by~$t$), whereas differentiating $t^n$ leaves $n t^{n-1}$ (retaining $n - 1$ powers of~$t$). Because $p$ is a number, no exact derivation on $\Qpbar$ can satisfy $D(p) = 1$. Instead, we use an \emph{approximate derivation}—satisfying additivity and the Leibniz rule up to controlled $p$-adic errors! Chapter~9 constructs a nontrivial approximate derivation with $|D(p)|_p = 1$ using Fontaine's ring $A_{\mathrm{inf}}/(\xi^2)$; here we need only its two-line axioms.
 
 Fix a rational prime $p$, and work in $\Qpbar \subset \Cp$ with $|p|_p = p^{-1}$.
 
 \begin{definition}[Approximate derivation / jet]\label{def:jet}
 A \emph{$p$-adic jet} is a map $D \colon \Qpbar \to \Cp$ satisfying, for all $x, y \in \Qpbar$,
 \begin{align}
-  |D(x + y) - D(x) - D(y)|_p &\le \max\bigl(|x|_p,\, |y|_p\bigr), \label{eq:jet-add}\\
+  |D(x + y) - D(x) - D(y)|_p &\le \max(|x|_p, |y|_p), \label{eq:jet-add}\\
   |D(xy) - x\,D(y) - y\,D(x)|_p &\le |x|_p\,|y|_p. \label{eq:jet-mul}
 \end{align}
-For $x \in \Qpbar$ and real numbers $c, d$, we say that $x$ satisfies the \emph{jet bound} $J(x; c, d)$ (in valuation units of $p$) if
+For $x \in \Qpbar$ and real numbers $c, d$, we say that $x$ satisfies the \emph{jet bound} $J(x; c, d)$ (in valuation units of~$p$) if
 \[
   |x|_p \le p^{-c}
   \qquad\text{and}\qquad
@@ -58,58 +137,263 @@ For $x \in \Qpbar$ and real numbers $c, d$, we say that $x$ satisfies the \emph{
 for every $p$-adic jet $D$.
 \end{definition}
 
+As a quick check, both $D(x) = 0$ and $D(x) = x$ satisfy \eqref{eq:jet-add}--\eqref{eq:jet-mul} (for $D(x) = x$, $|xy - xy - xy|_p = |x|_p |y|_p$). Quantifying over \emph{all} jets $D$ ensures that any bound we prove from \eqref{eq:jet-add}--\eqref{eq:jet-mul} automatically controls the Fontaine jet of Chapter~9.
+
 \begin{bigpicture}[Why a second $p$-adic layer changes everything]
-An ordinary integer $m$ divisible by $p^k$ satisfies not just $|m|_p \le p^{-k}$, but also $J(m; k, k-1)$: taking an approximate derivative drops its valuation by at most $1$. For a simple prime ($k = 1$), the second layer $d = k - 1 = 0$ vanishes completely. For an $n$-th power ($k \ge n$), the second layer keeps at least $(1 - 1/n)$ of the full valuation! That single gap between $0$ and $1 - 1/n$ is what lets ATG see $n$-th powers where classical Diophantine approximation (Roth, Schmidt) goes blind.
+An integer $m$ divisible by $p^k$ ($k \ge 1$) satisfies not only $|m|_p \le p^{-k}$, but also $J(m; k, k-1)$: taking an approximate derivative drops its valuation by at most~$1$. For a simple prime ($k = 1$), the second layer $d = 0$ vanishes completely. For an $n$-th power ($k \ge n$), the second layer keeps at least $(1 - 1/n)$ of the full valuation! That gap between $0$ and $1 - 1/n$ is what lets ATG detect $n$-th powers where Roth's theorem and Schmidt's Subspace Theorem go blind.
 \end{bigpicture}
 
-\section{Unimodular Flags and Local Gain Integrals}
+Three short lemmas supply all the jet calculus we will need in Chapter~3: products and integers, quotients, and square roots.
 
-Let $K/\Q$ be a finite Galois, totally complex number field, with ring of integers $\OO_K$. For each finite place $v$ of $K$ lying over a rational prime $p = p_v$, let $n_v = [K_v : \Qp] / [K : \Q]$ be its normalized local weight, let $|\cdot|_v$ be the absolute value extending $|\cdot|_p$ (so $|p|_v = p^{-1}$), and fix an embedding $\iota_v \colon K \hookrightarrow \Qpbar$ inducing $|\cdot|_v$.
+\begin{lemma}[Products and integers]\label{lem:jet-int}
+Let $p$ be a prime.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Product rule.)} If $x, y \in \Qpbar$ satisfy $J(x; c_1, d_1)$ and $J(y; c_2, d_2)$ with $d_1 \le c_1$ and $d_2 \le c_2$, then
+  \[
+    J\bigl(xy;\; c_1 + c_2,\; \min(c_1 + d_2,\, c_2 + d_1)\bigr).
+  \]
+  \item \emph{(Integers.)} Every $m \in \Z$ satisfies $J(m; 0, 0)$. If $p^k \mid m$ for an integer $k \ge 1$, then $J(m; k, k - 1)$ holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Game Plan:} For Part~(a), we isolate $D(xy)$ in the approximate Leibniz axiom \eqref{eq:jet-mul} and apply the ultrametric inequality. For Part~(b), we prove $D(0) = 0$ and $|D(m)|_p \le 1$ across $\Z$ by induction using \eqref{eq:jet-add}, then iterate Part~(a) on $p^k$.
+
+Let $D \colon \Qpbar \to \Cp$ be any $p$-adic jet.
+
+\emph{Part~(a).} First, $|xy|_p = |x|_p |y|_p \le p^{-(c_1 + c_2)}$. Second, write $D(xy) = \bigl(D(xy) - x D(y) - y D(x)\bigr) + x D(y) + y D(x)$. By \eqref{eq:jet-mul} and the ultrametric triangle inequality,
+\begin{align*}
+  &|D(xy)|_p \\
+  &\quad \le \max\bigl(|x|_p |y|_p,\; |x|_p |D(y)|_p,\; |y|_p |D(x)|_p\bigr) \\
+  &\quad \le \max\bigl(p^{-(c_1+c_2)},\; p^{-(c_1+d_2)},\; p^{-(c_2+d_1)}\bigr).
+\end{align*}
+Since $d_1 \le c_1$ and $d_2 \le c_2$, $p^{-(c_1+c_2)}$ never exceeds the other two bounds, leaving $|D(xy)|_p \le p^{-\min(c_1 + d_2,\, c_2 + d_1)}$.
+
+\emph{Part~(b).} Putting $x = y = 0$ in \eqref{eq:jet-add} gives $|D(0)|_p \le 0$, so $D(0) = 0$. Putting $x = y = 1$ in \eqref{eq:jet-mul} gives $|D(1)|_p \le |1|_p^2 = 1$. Inducting on $n \ge 0$ via \eqref{eq:jet-add} at $(n, 1)$ gives
+\begin{align*}
+  |D(n + 1) - D(n) - D(1)|_p &\le \max(|n|_p, 1) \\
+  &= 1,
+\end{align*}
+so $|D(n + 1)|_p \le 1$ by the ultrametric inequality. For $-n$ ($n > 0$), \eqref{eq:jet-add} at $(n, -n)$ yields $|D(n) + D(-n)|_p \le |n|_p \le 1$, hence $|D(-n)|_p \le 1$. Thus $J(m; 0, 0)$ holds for every $m \in \Z$.
+
+In particular, $J(p; 1, 0)$ holds. Inducting on $k \ge 1$ via Part~(a) gives $J(p^k; k, k - 1)$, since passing from $p^k$ to $p^{k+1} = p^k \cdot p$ yields second-layer exponent $\min(k + 0,\, 1 + k - 1) = k$. Writing $m = p^k u$ ($u \in \Z$) and applying Part~(a) to $p^k$ and $u$ yields $J(m; k, k - 1)$.
+\end{proof}
+
+Test Lemma~\ref{lem:jet-int} on our pair near $10^6$: the prime $M_1 = 1{,}000{,}003$ satisfies only $J(M_1; 1, 0)$ ($c \approx 13.82$, $d = 0$ in log units), whereas $M_2 = 2^{20}$ satisfies $J(M_2; 20, 19)$ ($c \approx 13.86$, $d = 19\log 2 \approx 13.17$, keeping $95\%$ of its valuation in the second layer!).
+
+Next, flags work with ratios $x/y$, so we need a quotient rule.
+
+\begin{lemma}[Quotients]\label{lem:jet-quot}
+Let $x, y \in \Qpbar$ with $y \ne 0$. Suppose $J(x; c_1, d_1)$ holds with $d_1 \le c_1$, while $|y|_p = p^{-e}$ and $|D(y)|_p \le p^{-d_2}$ for every $p$-adic jet $D$, with $d_2 \le e$. Setting $d_{\mathrm{q}} = \min(d_1 - e,\, c_1 + d_2 - 2e)$, we have
+\[
+  J(x/y;\; c_1 - e,\; d_{\mathrm{q}}).
+\]
+In particular, dividing by a $p$-adic unit $y$ ($e = 0$) satisfying $J(y; 0, 0)$ preserves $J(x/y; c_1, d_1)$ with zero loss.
+\end{lemma}
+
+\begin{proof}
+Set $s = x/y$, so $sy = x$ and $|s|_p = |x|_p / |y|_p \le p^{-(c_1 - e)}$. For any jet $D$, applying \eqref{eq:jet-mul} to $sy = x$ gives $|D(x) - s D(y) - y D(s)|_p \le |x|_p$. Isolating $y D(s)$ and applying the ultrametric inequality yields
+\begin{align*}
+  &|y|_p |D(s)|_p \\
+  &\quad \le \max\bigl(|D(x)|_p,\; |s|_p |D(y)|_p,\; |x|_p\bigr) \\
+  &\quad \le \max\bigl(p^{-d_1},\; p^{-(c_1 - e + d_2)},\; p^{-c_1}\bigr).
+\end{align*}
+Because $d_1 \le c_1$, the $p^{-c_1}$ term is redundant. Dividing by $|y|_p = p^{-e}$ gives $|D(s)|_p \le p^{-\min(d_1 - e,\, c_1 + d_2 - 2e)}$. When $e = d_2 = 0$, $d_1 \le c_1$ simplifies $\min(d_1, c_1)$ to~$d_1$.
+\end{proof}
+
+Finally, Anchor~2 uses $\alpha = \sqrt{-a^n b^n}$. Just as differentiating $y^2 = x$ yields $2y y' = x'$ and forces division by~$2y$, taking a square root divides by $|2|_p = p^{-v_p(2)}$—free at odd primes, but costing $1$ valuation unit at the wild prime $p = 2$.
+
+\begin{lemma}[Square roots and the \texorpdfstring{$p = 2$}{p = 2} tax]\label{lem:jet-sqrt}
+Let $x, y \in \Qpbar$ satisfy $y^2 = x$ with $x \ne 0$. Suppose $|x|_p = p^{-c}$ and $|D(x)|_p \le p^{-d}$ for every $p$-adic jet $D$, with $d \le c$. Then
+\[
+  J\Bigl(y;\; \frac{c}{2},\; d - \frac{c}{2} - v_p(2)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $|y|_p = |x|_p^{1/2} = p^{-c/2}$. For any jet $D$, applying \eqref{eq:jet-mul} to $y \cdot y = x$ gives $|D(x) - 2y D(y)|_p \le |x|_p$. By the ultrametric inequality and $d \le c$,
+\[
+  |2|_p\,|y|_p\,|D(y)|_p
+  \le \max\bigl(|D(x)|_p,\, |x|_p\bigr)
+  \le p^{-d}.
+\]
+Dividing by $|2|_p |y|_p = p^{-v_p(2) - c/2}$ gives $|D(y)|_p \le p^{-(d - c/2 - v_p(2))}$.
+\end{proof}
+
+Look ahead to Chapter~3: at any prime $p \mid a$ with $v_p(a) = r \ge 1$ and $p \nmid b$, Lemma~\ref{lem:jet-int} gives $J(-a^n b^n; nr, nr - 1)$, so Lemma~\ref{lem:jet-sqrt} immediately gives
+\[
+  J\Bigl(\sqrt{-a^n b^n};\; \frac{nr}{2},\; \frac{nr}{2} - 1 - v_p(2)\Bigr),
+\]
+showing the exact $v_2(2) = 1$ loss at $p = 2$.
+
+%------------------------------------------------------------------------------
+\section{Unimodular Flags, Frequency Bands, and Local Gain Integrals}
+%------------------------------------------------------------------------------
+
+How do we apply our two-layer ruler $J(x; c, d)$ to a point $x = (x_0, x_1) \in K^2$ on the projective line $\PP^1$? Suppose at a place $v \mid p$, $x$ lies close to a rational target line $K\alpha$ spanned by a primitive integer vector $\alpha = (\alpha_0, \alpha_1) \in \Z^2$ ($\gcd(\alpha_0, \alpha_1) = 1$). By B\'ezout's identity, we can complete $\alpha$ to a \emph{unimodular} matrix
+\begin{gather*}
+  M = \begin{pmatrix} \alpha_0 & \alpha_1 \\ \beta_0 & \beta_1 \end{pmatrix} \in \SL_2(\Z), \\
+  M^{-1} = \begin{pmatrix} \beta_1 & -\alpha_1 \\ -\beta_0 & \alpha_0 \end{pmatrix}.
+\end{gather*}
+Because $\det M = 1$, both $M$ and $M^{-1}$ have integer entries! Multiplying $(x_0, x_1)$ on the right by $M^{-1}$ expands $x$ in the integer basis $\{\alpha, \beta\}$ with zero denominators:
+\[
+  x = \underbrace{(x_0 \beta_1 - x_1 \beta_0)}_{\operatorname{pivot}_F(x)}\,\alpha
+      \;+\;
+      \underbrace{(\alpha_0 x_1 - \alpha_1 x_0)}_{\operatorname{cross}_F(x)}\,\beta.
+\]
+Whenever $\operatorname{pivot}_F(x) \ne 0$, dividing by the pivot writes
+\begin{gather*}
+  \frac{x}{\operatorname{pivot}_F(x)} = \alpha + \operatorname{slope}_F(x)\,\beta, \\
+  \operatorname{slope}_F(x) = \frac{\operatorname{cross}_F(x)}{\operatorname{pivot}_F(x)}.
+\end{gather*}
+Thus $\operatorname{slope}_F(x) = 0$ precisely when $x$ lies on the target line $K\alpha$, and $|\operatorname{slope}_F(x)|_v$ small means $x$ hugs $K\alpha$ at~$v$—without ever distorting $p$-adic integrality, because $M \in \SL_2(\Z)$ preserves $\max(|x_0|_v, |x_1|_v) = \max(|\operatorname{pivot}_F(x)|_v, |\operatorname{cross}_F(x)|_v)$.
+
+Let $K/\Q$ be a finite Galois, totally complex number field with ring of integers $\OO_K$, places $v \mid p$, weights $n_v = [K_v : \Qp]/[K : \Q]$, and fixed embeddings $\iota_v \colon K \hookrightarrow \Qpbar$ inducing $|x|_v = |\iota_v(x)|_p$ ($|p|_v = p^{-1}$).
 
 \begin{definition}[Flag]\label{def:flag}
 A \emph{flag} $F$ consists of a unimodular integer matrix
 \[
   M = \begin{pmatrix} \alpha_0 & \alpha_1 \\ \beta_0 & \beta_1 \end{pmatrix} \in \SL_2(\Z)
 \]
-together with real parameters $w \ge 0$, $c \ge 0$, and $d \le c$. Given a vector $x = (x_0, x_1) \in K^2$, we define its \emph{cross}, \emph{pivot}, and \emph{slope} relative to $F$ by
+together with real parameters $w \ge 0$, $c \ge 0$, and $d \le c$. Given $x = (x_0, x_1) \in K^2$, we define its \emph{cross}, \emph{pivot}, and \emph{slope} relative to~$F$ by
 \begin{align*}
   \operatorname{cross}_F(x) &= \alpha_0 x_1 - \alpha_1 x_0, \\
-  \operatorname{pivot}_F(x) &= x_0 \beta_1 - x_1 \beta_0,
-  \qquad
-  \operatorname{slope}_F(x) = \frac{\operatorname{cross}_F(x)}{\operatorname{pivot}_F(x)}.
+  \operatorname{pivot}_F(x) &= x_0 \beta_1 - x_1 \beta_0, \\
+  \operatorname{slope}_F(x) &= \frac{\operatorname{cross}_F(x)}{\operatorname{pivot}_F(x)}.
 \end{align*}
-The flag $F$ \emph{fits} $x$ at a finite place $v \mid p$ if $\operatorname{pivot}_F(x) \ne 0$ and the embedded slope $\iota_v(\operatorname{slope}_F(x))$ satisfies the jet bound $J\bigl(\iota_v(\operatorname{slope}_F(x));\, c / \log p,\, d / \log p\bigr)$. (Notice that $c$ and $d$ are measured in natural logarithm units: $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$.) A flag is \emph{null} if $w = c = d = 0$.
+The flag $F$ \emph{fits} $x$ at a finite place $v \mid p$ if $\operatorname{pivot}_F(x) \ne 0$ and $\iota_v(\operatorname{slope}_F(x))$ satisfies the jet bound
+\[
+  J\bigl(\iota_v(\operatorname{slope}_F(x));\, c / \log p,\, d / \log p\bigr),
+\]
+meaning $|\operatorname{slope}_F(x)|_v \le e^{-c}$ and $|D(\iota_v(\operatorname{slope}_F(x)))|_p \le e^{-d}$ for every $p$-adic jet~$D$. A flag is \emph{null} if $w = c = d = 0$.
 \end{definition}
 
-Intuitively, $\alpha = (\alpha_0, \alpha_1)$ specifies a rational target line on $\PP^1$ (the kernel of $\operatorname{cross}_F$), while $c$ and $d$ measure how closely $x$ approaches that target at place $v$ in the first and second layers.
+Note that $c$ and $d$ are measured in \emph{natural logarithm} units so different primes can be added directly, and $d$ is permitted to be negative (needed at $p = 2$ after Lemma~\ref{lem:jet-sqrt}).
 
-Now fix a \emph{frequency band} $I = [\mathrm{lo}, \mathrm{hi})$ with $0 < \mathrm{lo} < \mathrm{hi}$, and write $q = \mathrm{hi}/\mathrm{lo} > 1$. Its logarithmic length and reciprocal width are
+\paragraph{Testing Definition~\ref{def:flag} on Anchor~2 at $p = 5$.}
+Take $x = (\sqrt{-216} - 27,\, \sqrt{-216} + 27)$ at the place $v_1 \mid 5$ where $|x_0|_{v_1} = 5^{-1}$ and $|x_1|_{v_1} = 1$. Aiming at $\alpha = (0, 1)$ ($z = 0$) via the unimodular matrix
 \[
-  \operatorname{len}(I) = \log q,
-  \qquad
-  \operatorname{width}(I) = \frac{1}{\mathrm{lo}} - \frac{1}{\mathrm{hi}}.
+  M = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \in \SL_2(\Z)
 \]
-To each flag $F$ we attach the local gain integral over $I$ with Haar measure $du/u$:
+gives $\operatorname{cross}_F(x) = -x_0$, $\operatorname{pivot}_F(x) = x_1$, and $\operatorname{slope}_F(x) = -x_0/x_1$. Since $|-6|_5 = 1$ and $v_5(2) = 0$, Lemma~\ref{lem:jet-sqrt} gives $J(\iota_{v_1}(\sqrt{-6}); 0, 0)$, hence $J(\iota_{v_1}(x_1); 0, 0)$. Because $-x_0 x_1 = 945$ is divisible by~$5^1$, Lemma~\ref{lem:jet-int} gives $J(945; 1, 0)$, and dividing twice by the $5$-adic unit $x_1$ via Lemma~\ref{lem:jet-quot} gives $J(\iota_{v_1}(-x_0/x_1); 1, 0)$—so $F$ fits $x$ at $v_1$ with $c = \log 5$ and $d = 0$. At the conjugate place $v_2 \mid 5$, $M = I_2$ ($\alpha = (1, 0)$) gives $\operatorname{slope} = x_1/x_0$ with the same $c = \log 5$, $d = 0$. In a hypothetical Fermat solution $a^n + b^n = c^n$ with $p \mid c$ ($v_p(c) = r$), $5^1$ becomes $p^{nr}$, lifting $d$ from $0$ to $(nr - 1)\log p$!
+
+\subsection{Frequency bands and the local gain integral \texorpdfstring{$\psi_F(I)$}{psi\_F(I)}}
+
+Instead of working at one fixed scale, ATG integrates across a continuous \emph{frequency band} $I = [\mathrm{lo}, \mathrm{hi})$ ($0 < \mathrm{lo} < \mathrm{hi}$) of ratio $q = \mathrm{hi}/\mathrm{lo} > 1$, using the scale-invariant measure $du/u$ (multiplicative Haar measure). Its \emph{logarithmic length} and \emph{reciprocal width} are
+\begin{align*}
+  \operatorname{len}(I) &= \int_{\mathrm{lo}}^{\mathrm{hi}} 1\,\frac{du}{u} = \log q, \\
+  \operatorname{width}(I) &= \int_{\mathrm{lo}}^{\mathrm{hi}} \frac{1}{u}\,\frac{du}{u} = \frac{1}{\mathrm{lo}} - \frac{1}{\mathrm{hi}}.
+\end{align*}
+(In Chapter~3, $I = [1, 3)$ gives $q = 3$, $\operatorname{len}(I) = \log 3$, and $\operatorname{width}(I) = \frac{2}{3}$.) To each flag $F$ we attach the \emph{local gain integral}
 \begin{equation}\label{eq:psi}
   \psi_F(I) = \int_{\mathrm{lo}}^{\mathrm{hi}} \min\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right) \frac{du}{u}.
 \end{equation}
-To measure the archimedean cost of the target line $\alpha$ relative to a Hermitian positive-definite $2 \times 2$ matrix $\Xi$, we define the \emph{flag fee}
+To picture the three-piece integrand $g(u) = \min(w,\, 2c/u - w,\, d/u)$ when $w > 0$ and $0 < d \le c$, note that $d \le c$ implies $d/w \le (2c - d)/w$. As $u$ increases from $0$ to $\infty$, the three pieces take turns cleanly:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Weight plateau ($0 < u \le d/w$):} $g(u) = w$ sits flat at height~$w$.
+  \item \textbf{Jet cap ($d/w \le u \le (2c - d)/w$):} $g(u) = d/u$ is capped purely by the second-layer jet bound~$d$.
+  \item \textbf{Valuation slope ($u \ge (2c - d)/w$):} $g(u) = 2c/u - w$ drops to~$0$ at $u = 2c/w$ and turns negative beyond it, penalizing excessive weight~$w$.
+\end{enumerate}
+
+\begin{center}
+\setlength{\unitlength}{0.92pt}
+\begin{picture}(262,124)(-14,-18)
+  \linethickness{0.7pt}
+  \put(0,22){\vector(1,0){236}}
+  \put(0,-10){\vector(0,1){110}}
+  \put(240,22){\makebox(0,0)[l]{\footnotesize $u$}}
+  \put(0,104){\makebox(0,0)[b]{\footnotesize $g(u)$}}
+  \put(-3,86){\line(1,0){3}}
+  \put(-6,86){\makebox(0,0)[r]{\footnotesize $w$}}
+  \put(70,19){\line(0,1){6}}
+  \put(106,19){\line(0,1){6}}
+  \put(176,19){\line(0,1){6}}
+  \put(70,10){\makebox(0,0){\footnotesize $\tfrac{d}{w}$}}
+  \put(106,10){\makebox(0,0){\footnotesize $\tfrac{2c-d}{w}$}}
+  \put(176,10){\makebox(0,0){\footnotesize $\tfrac{2c}{w}$}}
+  \multiput(70,26)(0,6){10}{\line(0,1){3}}
+  \multiput(106,26)(0,6){7}{\line(0,1){3}}
+  \linethickness{1.4pt}
+  \put(0,86){\line(1,0){70}}
+  \qbezier(70,86)(87,74)(106,65)
+  \qbezier(106,65)(136,41)(176,22)
+  \qbezier(176,22)(198,14)(220,9)
+  \put(35,95){\makebox(0,0){\footnotesize plateau $w$}}
+  \put(118,86){\makebox(0,0)[l]{\footnotesize jet cap $d/u$}}
+  \put(116,83){\vector(-1,-1){14}}
+  \put(164,52){\makebox(0,0)[l]{\footnotesize slope $\frac{2c}{u} - w$}}
+  \put(162,49){\vector(-1,-1){15}}
+  \put(200,-6){\makebox(0,0){\footnotesize (negative)}}
+\end{picture}
+\end{center}
+
+\begin{intuition}[Reading the three-piece integrand $\psi_F(I)$]
+Against $du/u$, constants integrate to $\operatorname{len}(I)$ and $1/u$ integrates to $\operatorname{width}(I)$, so the three pieces give $w\operatorname{len}(I)$, $d\operatorname{width}(I)$, and $2c\operatorname{width}(I) - w\operatorname{len}(I)$. For a \emph{simple prime} ($d = 0$, $w \ge 0$), the jet cap $d/u = 0$ pins $g(u) \le 0$ everywhere, so $\psi_F(I) \le 0$—a simple prime can never yield a positive gain! For an $n$-th power ($d = (1 - 1/n)c$), choosing $w$ in proportion to~$c$ harvests a large share of $c\operatorname{width}(I)$. A null flag ($w = c = d = 0$) gives $\psi_F(I) = 0$.
+\end{intuition}
+
+\subsection{The flag fee \texorpdfstring{$\operatorname{fee}_F(\Xi)$}{fee\_F(Xi)} and sensor constant \texorpdfstring{$\theta(q)$}{theta(q)}}
+
+At the complex embeddings, targeting $\alpha = (\alpha_0, \alpha_1) \in \Z^2$ carries an archimedean cost relative to a $2 \times 2$ Hermitian positive-definite matrix $\Xi$, measured by the \emph{flag fee}
 \begin{equation}\label{eq:fee}
-  \operatorname{fee}_F(\Xi) = \frac{1}{4}\log|\det \Xi| + \frac{1}{2}\log\bigl(\alpha \Xi^{-1} \alpha^T\bigr).
+  \begin{aligned}
+  \operatorname{fee}_F(\Xi)
+  &= \frac{1}{4}\log|\det \Xi| \\
+  &\quad + \frac{1}{2}\log\bigl(\alpha \Xi^{-1} \alpha^T\bigr).
+  \end{aligned}
 \end{equation}
-Finally, the universal Gaussian sensor constant for a band of ratio $q > 1$ is
+Notice that $\operatorname{fee}_F(\Xi)$ is \emph{invariant under rescaling} $\Xi \mapsto \lambda\Xi$ ($\lambda > 0$): since $\Xi$ is $2 \times 2$, $\det(\lambda\Xi) = \lambda^2 \det\Xi$ shifts the first term by $+\frac{1}{2}\log\lambda$, while $(\lambda\Xi)^{-1} = \lambda^{-1}\Xi^{-1}$ shifts the second term by $-\frac{1}{2}\log\lambda$, canceling identically! Thus $\operatorname{fee}_F(\Xi)$ depends only on the \emph{shape} of $\Xi$. In particular, for any round scalar matrix $\Xi = \lambda I_2$,
+\[
+  \operatorname{fee}_F(\lambda I_2)
+  = \operatorname{fee}_F(I_2)
+  = \log\|\alpha\|_2,
+\]
+which vanishes for coordinate targets $(1, 0), (0, 1)$ and equals $\frac{1}{2}\log 2$ for $(1, \pm 1)$. By contrast, if $\Xi$ is stretched into a thin ellipse with eigenvalues $\lambda_1 \gg \lambda_2$, the fee grows like $+\frac{1}{4}\log(\lambda_1/\lambda_2)$ along the short axis and drops to $-\frac{1}{4}\log(\lambda_1/\lambda_2)$ along the long axis.
+
+Finally, the universal \emph{Gaussian sensor constant} for a band of ratio $q > 1$ is
 \begin{equation}\label{eq:theta}
-  \theta(q) = \frac{1}{2}\left(1 - \gamma + \frac{q}{q-1}\log q - \log(q - 1)\right) - \frac{1}{2}\log(2\pi e),
+  \begin{aligned}
+  \theta(q) &= \frac{1}{2}\Bigl(1 - \gamma + \frac{q}{q-1}\log q \\
+            &\qquad\quad - \log(q - 1) - \log(2\pi e)\Bigr),
+  \end{aligned}
 \end{equation}
-where $\gamma = 0.57721566\ldots$ is the Euler--Mascheroni constant.
+where $\gamma = 0.57721566\ldots$ is the Euler--Mascheroni constant. Far from creating a large penalty, $\theta(q)$ is a modest negative number: at our Chapter~3 ratio $q = 3$, direct calculation gives
+\begin{align*}
+  \theta(3)
+  &= \frac{1}{2}\left(1 - \gamma + \frac{3}{2}\log 3 - \log 2\right) \\
+  &\quad - \frac{1}{2}\log(2\pi e) \approx -0.7302.
+\end{align*}
+Even better, the full constant term $2\log q + 4\theta(q)$ on the right-hand side of Theorem~\ref{thm:spectral} is \emph{strictly negative} at $q = 3$: $2\log 3 + 4\theta(3) \approx 2.1972 - 2.9206 = -0.7234 < 0$!
 
-\section{The Global Statement}
+%------------------------------------------------------------------------------
+\section{The Balanced Spectral Height Inequality}
+%------------------------------------------------------------------------------
 
+One last hypothesis enters Theorem~\ref{thm:spectral}: \emph{balance} (semistability). Why can we not put all our weight on a single target line $z = 0$? Because proximity to one point on $\PP^1$ only tracks primes dividing $x_0$, where the product formula already holds with equality! Even two targets ($0$ and $\infty$) leave the heights of $x_0$ and $x_1$ independent. Just as in Roth's theorem and the $abc$ conjecture, breaking the product formula on $\PP^1$ requires spreading weight across \emph{at least three} distinct target lines.
+
+Write $W = \sum_v n_v w_v$ for the total flag weight. For any nonzero $z \in K^2$, $\operatorname{cross}_{F_v}(z) = 0$ holds precisely when $F_v$ targets the line $\ell = Kz \in \PP^1(K)$. Letting $W(\ell) = \sum_{\operatorname{cross}_{F_v}(z)=0} n_v w_v$ be the weight aimed at~$\ell$, the signed sum in \eqref{eq:balance} simplifies to
+\[
+  -\frac{1}{2} W(\ell) + \frac{1}{2}\bigl(W - W(\ell)\bigr)
+  = \frac{W}{2} - W(\ell).
+\]
+Requiring this to be at least $\rho > \operatorname{width}(I)$ for every nonzero $z \in K^2$ therefore says simply:
+\[
+  W(\ell) \le \frac{W}{2} - \rho
+  \quad\text{for every } \ell \in \PP^1(K).
+\]
+Immediately: (1) taking a line with $W(\ell) = 0$ forces $W \ge 2\rho > 2\operatorname{width}(I)$; (2) no single line may carry $50\%$ or more of the weight; and (3) one or two target lines can never be balanced (since the heavier line carries at least $W/2$), whereas three equally weighted targets give $W/2 - W/3 = W/6 > \operatorname{width}(I)$ once $W > 6\operatorname{width}(I)$.
+
+\begin{eyeon}[Why balance demands at least three target lines]
+Condition~\eqref{eq:balance} says that no target line $\ell \in \PP^1(K)$ carries more than $\frac{W}{2} - \rho$ of the total weight $W = \sum_v n_v w_v$, with $\rho > \operatorname{width}(I)$. One or two target lines always fail. In Chapter~3, Anchor~2 splits weight across \emph{four} target lines ($0, \infty, -1, +1$), with complex conjugation splitting $p \mid c$ equally between $0$ and $\infty$, so balance holds automatically.
+\end{eyeon}
+
+We now state the main engine of the book.
+
+% Lean: OAI.NumberTheory.Beal.Spectral.SpectralInequality
 \begin{theorem}[Balanced spectral height inequality on $\PP^1$]\label{thm:spectral}
 Let $K/\Q$ be a finite Galois, totally complex number field, and let $I = [\mathrm{lo}, \mathrm{hi})$ be a frequency band of ratio $q = \mathrm{hi}/\mathrm{lo} > 1$. Suppose we are given:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
   \item a nonzero integral vector $x = (x_0, x_1) \in \OO_K^2$;
-  \item a choice of flag $F_v$ at every finite place $v$ of $K$, null at all but finitely many places, such that $F_v$ fits $x$ at every $v$;
+  \item a choice of flag $F_v$ at every finite place $v$ of $K$, null at all but finitely many places, such that $F_v$ fits $x$ at every~$v$;
   \item \emph{(Balance / semistability)} a real number $\rho > \operatorname{width}(I)$ such that for every nonzero $z \in K^2$,
   \begin{equation}\label{eq:balance}
     \sum_v n_v \cdot
@@ -119,9 +403,9 @@ Let $K/\Q$ be a finite Galois, totally complex number field, and let $I = [\math
     \end{cases}
     \;\ge\; \rho;
   \end{equation}
-  \item an integral matrix $L \in \Mat_{(m+2)\times 2}(\OO_K)$ whose rows include all Galois conjugates $(\tau x_0, \tau x_1)$ for $\tau \in \Gal(K/\Q)$, together with two zero rows (the remaining rows may be arbitrary integral padding).
+  \item an integral matrix $L \in \Mat_{(m+2)\times 2}(\OO_K)$ (for some integer $m \ge 0$) whose rows include all Galois conjugates $(\tau x_0, \tau x_1)$ for $\tau \in \Gal(K/\Q)$, together with two zero rows (the remaining rows may be arbitrary integral padding).
 \end{enumerate}
-For each complex embedding $\sigma \colon K \hookrightarrow \C$, form the Hermitian matrix $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$. Define the global height $j$, mean flag fee $S_v$, and local common-factor correction $\delta_v$ by
+For each complex embedding $\sigma \colon K \hookrightarrow \C$, form the Hermitian positive-definite matrix $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$. Define the global height $j$, mean flag fee $S_v$, and local common-factor correction $\delta_v$ by
 \begin{align*}
   j &= \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \frac{1}{2}\log\det \Xi_\sigma, \\
   S_v &= \frac{1}{[K:\Q]}\sum_{\sigma : K \hookrightarrow \C} \operatorname{fee}_{F_v}(\Xi_\sigma), \\
@@ -130,12 +414,38 @@ For each complex embedding $\sigma \colon K \hookrightarrow \C$, form the Hermit
 Then
 \begin{equation}\label{eq:spectral}
   \begin{aligned}
-  \sum_v n_v \Bigl(\psi_{F_v}(I) &+ 2\operatorname{width}(I)\,\delta_v - w_v S_v\Bigr) \\
-  &\le\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr).
+  &\sum_v n_v \Bigl(\psi_{F_v}(I) + 2\operatorname{width}(I)\,\delta_v - w_v S_v\Bigr) \\
+  &\qquad \le\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr).
   \end{aligned}
 \end{equation}
 \end{theorem}
 
-\begin{remark}[Verification status]
-Theorem~\ref{thm:spectral} is Lean-verified under standard axioms in OpenAI's repository (\texttt{OAI.NumberTheory.Beal.Spectral.inequality}); its proof uses only Arithmetic Tensor Geometry (simultaneous adelic comparison, frequency-window probe calculus, two-layer Witt jets, calibration, and neutral substitution) and is completely independent of Beal's conjecture. Parts~II and~III of this book are devoted to proving Theorem~\ref{thm:spectral} in readable prose.
+Notice that the sum over $v$ in \eqref{eq:spectral} is finite: at every null place $\psi_{F_v}(I) = w_v S_v = 0$, and because $x \in \OO_K^2$ is nonzero, $\delta_v \ge 0$ vanishes outside the finitely many places dividing both $x_0$ and $x_1$.
+
+\subsection{Sanity checks and a guide to every term}
+
+Before applying Theorem~\ref{thm:spectral} in Chapter~3, let us run two quick sanity checks and map out each term's role.
+
+\paragraph{Turning off $p$-adic proximity (and why $w_v = 0$ is forbidden).}
+Setting $w_v = c_v = d_v = 0$ everywhere violates balance \eqref{eq:balance} ($0 < \operatorname{width}(I)$), and for a concrete reason: on the degenerate rank-$1$ point $x = (r, 0)$ (huge integer $r$) with unpadded $L$, we have $\Xi_\sigma = \operatorname{diag}(1 + [K:\Q]\, r^2,\, 1)$, so $j \approx \log r$ while $2\sum_v n_v \delta_v = 2\log r$ grows twice as fast! Balance rescues \eqref{eq:spectral}: $\operatorname{fee}_{F_v}(\Xi_\sigma) \approx -\frac{1}{2}\log r$ on $(1, 0)$ and $\ge +\frac{1}{2}\log r$ off $(1, 0)$, so $-\sum_v n_v w_v S_v \le -\rho\log r$ via \eqref{eq:balance}, and $\rho > \operatorname{width}(I)$ pulls $2\operatorname{width}(I)\log r - \rho\log r$ below $\operatorname{width}(I)\log r \approx \operatorname{width}(I)\,j$.
+
+If instead we keep balance, turn off all $p$-adic proximity ($c_v = d_v = 0$), and take a coprime point ($\delta_v = 0$) with scalar $\Xi_\sigma = \lambda I_2$ ($\lambda \ge 1$), then $\psi_{F_v}(I) = -w_v \log q$ and every primitive integer target satisfies $S_v = \log\|\alpha_v\|_2 \ge 0$. Moving $-\sum_v n_v w_v (\log q + S_v)$ to the right yields an inequality strictly weaker than
+\[
+  0 \;<\; \operatorname{width}(I)\,\bigl(j + 4\log q + 4\theta(q)\bigr),
+\]
+because $\sum_v n_v w_v \ge 2\rho > 2\operatorname{width}(I)$, $j = \log\lambda \ge 0$, and $4\log q + 4\theta(q) > 0$ for every $q > 1$ (e.g., $\approx 1.474$ at $q = 3$). Thus Theorem~\ref{thm:spectral} holds with comfortable slack whenever $p$-adic proximity is turned off.
+
+\paragraph{Rescaling check.}
+Multiplying $x \mapsto r x$ and a rank-$2$ matrix $L \mapsto r L$ by a large integer $r \ge 1$ leaves $\operatorname{slope}_{F_v}$ unchanged and leaves $\operatorname{fee}_{F_v}(\Xi_\sigma)$ asymptotically invariant as $r \to \infty$ (since $\Xi_\sigma = I_2 + r^2(\sigma L)^*(\sigma L)$). Meanwhile, $2\operatorname{width}(I)\sum_v n_v \delta_v$ increases by $2\operatorname{width}(I)\log r$ via the product formula, and $\det \Xi_\sigma \sim r^4 \det((\sigma L)^*(\sigma L))$ raises $j$ asymptotically by $2\log r$, so $\operatorname{width}(I)\,j$ on the right matches the $2\operatorname{width}(I)\log r$ shift on the left!
+
+\paragraph{How each term works in Chapter~3.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{$\psi_{F_v}(I)$ (the harvest):} gathers the $n$-th-power savings from primes dividing $a, b, c$ via the second-layer jet cap $d/u$.
+  \item \textbf{$2\operatorname{width}(I)\,\delta_v$ (the common-factor refund):} hands back primes shared by $x_0 = \alpha - b^n$ and $x_1 = \alpha + b^n$ (namely $p \mid b$, plus $p = 2$ when $a, b$ share parity).
+  \item \textbf{$-w_v S_v$ (the target tax):} kept tiny ($O(1)$ per flag) by padding $L$ with one extra row (plus two zero rows) so $\Xi_\sigma$ is nearly scalar.
+  \item \textbf{$j$ (the global height ceiling):} bounded above by $\log(b^n c^n)$ plus a small constant; when the harvest plus refund exceeds $j$, Fermat's equation collapses!
+\end{itemize}
+
+\begin{remark}[Roadmap to the proof]
+Chapters~3 and~4 take Theorem~\ref{thm:spectral} as a black box to prove Fermat's Last Theorem for all $n \ge 3$. Parts~II and~III then prove Theorem~\ref{thm:spectral} from scratch via placed tensors and simultaneous adelic comparison (Chapters~5--7), continuous frequency windows (Chapter~8), two-layer Fontaine jets (Chapter~9), and calibration plus neutral substitution (Chapter~10).
 \end{remark}
