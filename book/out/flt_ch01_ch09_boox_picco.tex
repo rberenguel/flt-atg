@@ -1,0 +1,217 @@
+\documentclass[10pt,oneside,openany]{book}
+
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{Inter}[
+  Path = /Users/ruben/Library/Fonts/,
+  UprightFont = Inter-Regular.otf,
+  ItalicFont = Inter-Italic.otf,
+  BoldFont = Inter-Bold.otf,
+  BoldItalicFont = Inter-BoldItalic.otf
+]
+\setmathfont{LibertinusMath-Regular.otf}[Scale=MatchLowercase]
+
+% Exact 3:5 aspect ratio for Boox Picco (480x800 px, 3.97", 235 PPI)
+\usepackage[
+  paperwidth=3.6in,
+  paperheight=6.0in,
+  left=0.16in,
+  right=0.16in,
+  top=0.34in,
+  bottom=0.22in,
+  headheight=13pt,
+  headsep=8pt
+]{geometry}
+
+\usepackage{microtype}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{etoolbox}
+\usepackage[most]{tcolorbox}
+\usepackage{xr}
+\usepackage[hidelinks,bookmarks=true,bookmarksopen=true]{hyperref}
+
+% Book macros (matching book/main.tex) — defined BEFORE \externaldocument
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Qpbar}{\overline{\mathbb{Q}}_p}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\detop}{det}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Mat}{Mat}
+\providecommand{\square}{\qedsymbol}
+
+% Resolve cross-references to other chapters from book/main.aux
+\externaldocument{../main}
+
+% E-ink readability: airy leading, block paragraphs, forgiving line breaks
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\arraycolsep}{3.5pt}
+\tolerance=1200
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[3]
+
+% Automatically fit wide LaTeX picture diagrams and tables to screen width
+\BeforeBeginEnvironment{picture}{\vspace{4pt}\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{picture}{\end{adjustbox}}
+\BeforeBeginEnvironment{tabular}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tabular}{\end{adjustbox}}
+
+% Compact monochrome running header (guaranteed single line)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{black!55}\nouppercase{\leftmark}}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{black!75}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black!25}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter}{}}
+\renewcommand{\sectionmark}[1]{}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{8}{10}\selectfont\color{black!65}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Compact headings inspired by pandoc.css (monochrome E-Ink)
+\titleformat{\chapter}[display]
+  {\raggedright\bfseries\fontsize{14}{18}\selectfont}
+  {\fontsize{9}{11}\selectfont\mdseries\color{black!60}Chapter \thechapter}
+  {0.2em}
+  {}
+  [\vspace{0.25em}{\color{black!75}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{10pt}
+
+\titleformat{\section}
+  {\raggedright\bfseries\fontsize{11.5}{15}\selectfont}
+  {\thesection}{0.45em}{}
+  [\vspace{0.15em}{\color{black!35}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\raggedright\bfseries\fontsize{10.5}{14}\selectfont}
+  {\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+
+\titleformat{\paragraph}[runin]
+  {\bfseries\normalsize}
+  {}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.5em}
+
+% Monochrome E-Ink callout boxes (high-contrast grayscale)
+\tcbset{
+  calloutbase/.style={
+    enhanced,
+    breakable,
+    lines before break=3,
+    boxrule=0pt,
+    leftrule=2.5pt,
+    arc=1.5pt,
+    left=7pt,
+    right=7pt,
+    top=5pt,
+    bottom=5pt,
+    before skip=8pt,
+    after skip=8pt,
+    fonttitle=\bfseries\small,
+    coltitle=black,
+    colback=black!5,
+    colframe=black!75,
+    colbacktitle=black!5,
+    attach title to upper={\par\vspace{2pt}}
+  }
+}
+
+\newtcolorbox{eyeon}[1][Keep your eye on this]{
+  calloutbase,
+  title={#1}
+}
+
+\newtcolorbox{bigpicture}[1][Why this matters]{
+  calloutbase,
+  title={#1}
+}
+
+\newtcolorbox{intuition}[1][The intuition]{
+  calloutbase,
+  title={#1}
+}
+
+% Theorems (compact spacing for small screen)
+\newtheoremstyle{einkplain}
+  {8pt}{8pt}{\itshape}{}{\bfseries}{.}{0.45em}{}
+\newtheoremstyle{einkdef}
+  {8pt}{8pt}{\normalfont}{}{\bfseries}{.}{0.45em}{}
+\newtheoremstyle{einkrem}
+  {6pt}{6pt}{\normalfont}{}{\itshape}{.}{0.45em}{}
+
+\theoremstyle{einkplain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{einkdef}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{einkrem}
+\newtheorem{remark}[theorem]{Remark}
+
+% Tighter display math spacing
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{7pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{7pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{4pt plus 2pt}%
+  \setlength\belowdisplayshortskip{5pt plus 2pt}%
+}
+\makeatother
+
+\begin{document}
+
+% Compact cover / title page
+\thispagestyle{empty}
+\vspace*{0.45in}
+{\fontsize{8.5}{11}\selectfont\color{black!60}\uppercase{Reading Excerpt \textperiodcentered\ Boox Picco Edition}}\par
+\vspace{0.18in}
+{\raggedright\bfseries\fontsize{16}{21}\selectfont Fermat's Last Theorem via Arithmetic Tensor Geometry\par}
+\vspace{0.1in}
+{\raggedright\fontsize{10}{13.5}\selectfont\color{black!75}Chapters 1 \& 9 (L-034 Prose Review)\par}
+\vspace{0.18in}
+{\color{black!75}\rule{\linewidth}{1pt}}\par
+\vspace{0.18in}
+{\fontsize{9.5}{13.5}\selectfont
+\textbf{Included chapters:}\par
+\vspace{0.08in}
+\textbf{Ch.\ 1.} A Different Road to Fermat's Last Theorem\par
+\textbf{Ch.\ 9.} Two-Layer $p$-Adic Jets and the Local Gain Integral\par
+}
+\vfill
+{\fontsize{8}{11}\selectfont\color{black!55}Formatted for 480$\times$800 monochrome E-Ink (3:5).\par
+Cross-references match \texttt{book/main.pdf}.\par}
+\clearpage
+
+\input{../chapters/ch01}
+
+\setcounter{chapter}{8}
+\input{../chapters/ch09}
+
+\end{document}

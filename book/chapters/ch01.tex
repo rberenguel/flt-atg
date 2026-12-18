@@ -40,7 +40,7 @@ If Part~I is that short, why did older Diophantine tools miss it? To see what AT
 
 \section{Why Classical Tools Stall (and Why \emph{abc} Towers Aren't Enough)}
 
-Every Diophantine inequality fights the same conservation law: the \emph{product formula}. Take any nonzero integer, say $60 = 2^2 \cdot 3 \cdot 5$. Its ordinary size is $|60|_\infty = 60$. To measure prime divisibility on the same multiplicative scale, we define the \emph{$p$-adic absolute value} $|r|_p$ of $r \in \Q \setminus \{0\}$ so that high powers of $p$ count as \emph{small}: writing $r = p^k(u/v)$ with $p \nmid uv$, we set $|r|_p = p^{-k}$. For $r = 60$,
+Every Diophantine inequality fights the same conservation law: the \emph{product formula}. Take any nonzero integer, say $60 = 2^2 \cdot 3 \cdot 5$. Its ordinary size is $|60|_\infty = 60$. At heart, the \emph{$p$-adic absolute value} $|r|_p$ of $r \in \Q \setminus \{0\}$ is just counting how many times the prime~$p$ divides~$r$: write $r = p^k(u/v)$ with $p \nmid uv$, so $k$ is the exact count of factors of~$p$ inside~$r$, and flip that count into a reciprocal size $|r|_p = p^{-k}$ so that higher powers of~$p$ count as \emph{smaller}. For $r = 60$,
 \[
   |60|_2 = \frac{1}{4}, \qquad
   |60|_3 = \frac{1}{3}, \qquad
@@ -52,17 +52,17 @@ and $|60|_p = 1$ for all $p \ge 7$. Multiplying all sizes together gives
   &= 60 \cdot \frac{1}{4} \cdot \frac{1}{3} \cdot \frac{1}{5} \\
   &= 1.
 \end{align*}
-For every $r \in \Q \setminus \{0\}$, unique factorization takes this exact logarithmic form—a zero-sum balance between ordinary size and prime divisibility:
+Taking logarithms turns products into sums: $60 = 2^2 \cdot 3 \cdot 5$ becomes $\log 4 + \log 3 + \log 5 = \log 60$. Because $|r|_p^{-1} = p^k$ is simply the $p$-power part of~$r$ (so $\log |r|_p^{-1} = k\log p$), for every $r \in \Q \setminus \{0\}$ unique factorization takes the additive zero-sum balance
 \[
   \sum_p \log |r|_p^{-1} \;=\; \log |r|_\infty.
 \]
-(Do not worry if $p$-adic numbers are rusty or new: Chapter~2 opens with a self-contained refresher on $p$-adic completions, number fields, rings of integers, and places before anything uses them formally.)
+(If $p$-adic numbers feel rusty or completely new, don't worry: Chapter~2 opens with a gentle, accessible introduction to $p$-adics from scratch, working through concrete examples before anything uses them formally.)
 
 Because the product formula is an \emph{equality}, it cannot rule out $a^n + b^n = c^n$ by itself. To get a contradiction, we must \emph{break} that zero-sum balance and bound $\log(c^n)$ strictly from above using the prime structure of $a^n, b^n, c^n$.
 
-\subsection{Why Roth and Schmidt go blind to \texorpdfstring{$n$}{n}-th powers}
+\subsection{Why classical Diophantine bounds go blind to \texorpdfstring{$n$}{n}-th powers}
 
-Roth's theorem and Wolfgang Schmidt's Subspace Theorem break the product formula when linear forms become $p$-adically small at a \emph{fixed} finite set of primes $S$. Yet both stall on $a^n + b^n = c^n$ for two reasons.
+In classical Diophantine approximation, the heaviest hammers are Roth's theorem and Wolfgang Schmidt's Subspace Theorem. (If those names sound like obscure mumbo jumbo right now, don't worry—that remark is mostly a nod for the number theorists in the room, and we will never use either theorem!) Roughly speaking, they break the product formula when linear combinations become unusually divisible by a \emph{fixed} finite list of primes~$S$. Yet even those famous hammers stall on $a^n + b^n = c^n$ for two reasons.
 
 First, the primes dividing $a, b, c$ move with the unknown solution. Second—and far deeper—classical bounds have a structural blind spot: \emph{they see only the size of a prime power, never its exponent.} Compare two numbers near $10^{100}$:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
