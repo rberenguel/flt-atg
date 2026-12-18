@@ -1,0 +1,26 @@
+%==============================================================================
+\chapter*{How to Read This Book}
+\addcontentsline{toc}{chapter}{How to Read This Book}
+\markboth{How to Read This Book}{How to Read This Book}
+%==============================================================================
+
+This book was written for two readers: the mathematics student halfway through a university degree who wants to see a complete proof of Fermat's Last Theorem without waiting five years for graduate school, and the former mathematician who wants a serious, self-contained proof they can actually enjoy on a long flight or at the beach.
+
+\paragraph{What you need to bring.}
+Bring three undergraduate tools:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Linear algebra:} $2 \times 2$ matrices, determinants, eigenvalues, Gram--Schmidt, and inner products on~$\C^2$.
+  \item \textbf{Multivariable calculus:} single- and double-variable integrals, Taylor approximation, and Stirling's formula.
+  \item \textbf{First-course algebra:} integers modulo~$m$, greatest common divisors, unique factorization, and basic rings and fields.
+\end{itemize}
+You do \emph{not} need elliptic curves, modular forms, Galois representations, or $p$-adic Hodge theory. Whenever $p$-adic numbers, quadratic integers, Shannon entropy, or base-$p$ carries appear, we introduce or refresh them right where they are used—and whenever an advanced analysis tool (such as compactness in infinitely many coordinates or Stieltjes weight distributions) steps onstage, we gloss it in plain English on the spot.
+
+\paragraph{Three ways to read this book.}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{The short flight (Part~I + Afterword, $\approx 70$~pages).} Read Chapters~1--4, take Theorem~\ref{thm:spectral} (a six-line inequality about $2 \times 2$ matrices and approximate $p$-adic derivatives) as a black box, and verify the entire proof of Fermat's Last Theorem for every $n \ge 3$ with a pencil.
+  \item \textbf{The full trail (Parts~I--III, $\approx 195$~pages).} Continue into Part~II (Chapters~5--7) to see how planar convex hulls turn matrix inequalities into Shannon entropy, then follow Part~III's three-wall route plan (Chapters~8--10) to prove Theorem~\ref{thm:spectral} itself.
+  \item \textbf{Reading around the black boxes.} Five classical or technical pillars—Strassen's duality, infinite-dimensional compactness, Gaussian-sensor averaging, arithmetic dual numbers, and the 1899 Prime Number Theorem—are clearly marked as black boxes, each paired with a concrete toy example explaining \emph{why} it is true. Every theorem in this book is also backed behind the scenes by a machine-checked formalization compiling under standard foundations, so you can glide past a black box knowing there are no hidden holes underneath.
+\end{itemize}
+
+\paragraph{Three pocket anchors.}
+Rather than drowning in abstract definitions, we carry the same three tiny examples from Chapter~1 all the way to Chapter~10: the $2 \times 2$ matrix $\operatorname{diag}(1, 125)$, the imaginary quadratic point coming from $2^3 + 3^3 = 35$, and the two-point wire tensor $D_{\{x,y\}}(q)$. Whenever a new idea looks unfamiliar, watch what it does to those three anchors first.

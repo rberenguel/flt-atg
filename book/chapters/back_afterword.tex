@@ -1,0 +1,52 @@
+%==============================================================================
+\chapter*{Afterword}
+\addcontentsline{toc}{chapter}{Afterword}
+\markboth{Afterword}{Afterword}
+%==============================================================================
+
+Three hundred and eighty-nine years after Pierre de Fermat scribbled his famous note in the margin of Diophantus's \emph{Arithmetica}, it still feels slightly miraculous that a one-line question about whole numbers—whether $a^n + b^n = c^n$ has positive integer solutions for $n \ge 3$—can be answered at all.
+
+When Andrew Wiles closed the problem in 1995 (with Richard Taylor), his proof was a triumph of unification: it linked a hypothetical Fermat triple to an elliptic curve, linked that curve to a modular form, and showed that no such modular form can exist at level~$2$. That bridge reshaped modern number theory and will always belong to mathematics' permanent architecture.
+
+What makes a \emph{second} proof worth reading—and worth turning into a pocket book—is not competition, but perspective. Every major theorem changes shape when you approach it from another direction. Here, instead of lifting $a^n + b^n = c^n$ into the world of elliptic curves and Galois representations, we never left linear algebra on~$\PP^1$, planar convex hulls, Shannon entropy, and approximate $p$-adic derivatives. Viewed from this ridge, the real divide between $n = 2$ (where infinitely many Pythagorean triples thrive) and $n \ge 3$ (where every solution vanishes) looks disarmingly simple: one $p$-adic layer caps prime-power savings at $\frac{1}{2}$, where squares tie; a second layer lifts $n$-th powers to $1 - \frac{1}{n}$, tipping the balance over the edge the instant~$n$ reaches~$3$.
+
+We also tried to stay completely honest about the terrain. Part~I is genuinely elementary once Theorem~\ref{thm:spectral} is on the table, and Part~II is pure geometry and information theory. Part~III is where the real analytic engineering lives—frequency windows, packet trees, neutral rows, and prime averaging. A fair challenge for the next generation of mathematicians (and the next generation of expositions) is whether Part~III's plumbing can be simplified even further: can the packet tree and prime-backlog wash be distilled into a single crisp variational argument, or can the constant $\theta(q)$ be sharpened enough to crush $n = 5$ directly without Abel's sieve?
+
+Finally, a word about how this book came to be. The underlying Arithmetic Tensor Geometry formalism and its machine-checked proofs come from OpenAI's December~2026 number-theory release; our goal here was to strip away everything extraneous to Fermat's Last Theorem, verify a clean standalone formalization of our exact route, and write the proof as human, readable mathematics—with motivation before formalism, toy examples before theorems, and zero hand-waving. If you finished the last chapter feeling that you actually \emph{saw} why Fermat's equation has no solutions, this little book did its job.
+
+\bigskip
+
+%------------------------------------------------------------------------------
+\section*{Quick Reference: Anchors and Black Boxes}
+%------------------------------------------------------------------------------
+
+\paragraph{The three recurring anchors.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Anchor~1 ($\operatorname{diag}(1, 125)$):} The $2 \times 2$ matrix with $5$-adic rank drop ($125 = 5^3$). Drives the opening matrix inequality (Ch.~5), Strassen powers and recording costs (Ch.~6), the $5$-adic Gibbs coin (Ch.~7), finite rings $\Z/5^N\Z$ (Ch.~8), and the $2 \times 2$ Smith contrast between $5$ and $5^3$ (Ch.~9).
+  \item \textbf{Anchor~2 ($2^3 + 3^3 = 35$, $K = \Q(\sqrt{-216})$):} The near-miss quadratic point $x = (\sqrt{-216} - 27,\, \sqrt{-216} + 27)$ with norm $945 = 3^3 \cdot 5 \cdot 7$. Tests $p$-adic completions and flags (Ch.~2), the padded metric~$\Xi$ and all four jet cases (Ch.~3), the three-piece integral $\psi_F([1, 3))$ (Ch.~9), and balanced vs.\ unsplit target weights (Ch.~10).
+  \item \textbf{Anchor~3 (Wire $D_{\{x,y\}}(q)$ and equilateral triangle):} Tests Cauchy's half-perimeter width and workhorse rules (Ch.~5), the geometric-mean counterexample (Ch.~6), free downward shadows in a sector (Ch.~7), and the closed-form convex potential $F_S(h)$ (Ch.~8).
+\end{itemize}
+
+\paragraph{The five clearly marked black boxes.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Strassen's asymptotic spectrum} (Ch.~6, Theorem~\ref{thm:strassen-duality}): duality between asymptotic tensor restriction and monotone semiring maps; illustrated via positive polynomials and Krein--Milman extremality.
+  \item \textbf{Simultaneous adelic comparison \& radial limit} (Ch.~6, Theorem~\ref{thm:simultaneous}; Ch.~8, Theorem~\ref{thm:window-pf}): Minkowski/minimax duality, Tychonoff compactness, and extracting the radial Bose limit as $N \to \infty$, $\delta \to 0^+$.
+  \item \textbf{Gaussian-sensor RMS calculation} (Ch.~8, \eqref{eq:theta-gauss}): combining the radial Bose integrals and band-tiling entropy (proved in Lemma~\ref{lem:bose-band-entropy}) with sphere-volume packing (proved in Lemma~\ref{lem:sphere-volume}) to obtain~$\theta(q)$.
+  \item \textbf{Arithmetic dual numbers $A_2$} (Ch.~9, Theorem~\ref{thm:ainf-blackbox}): three ring axioms for base-$p$ Witt carries on $p$-th root towers modulo~$\xi^2$; motivated by dual numbers and Fermat quotients, and used directly to prove Chapter~2's jet axioms.
+  \item \textbf{Packet-tree sweep \& 1899 Prime Number Theorem} (Ch.~10, Proposition~\ref{prop:bilinear-calibration} and Theorem~\ref{thm:pnt-mertens}): tensor-saturation sweep bounds and classical PNT/Mertens sums retiring the old-slot backlog.
+\end{enumerate}
+
+\bigskip
+
+%------------------------------------------------------------------------------
+\section*{Notes and Further Reading}
+%------------------------------------------------------------------------------
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Classical small exponents.} Fermat's infinite descent for $n = 4$ ($\approx 1640$), Euler's descent in $\Z[\omega]$ for $n = 3$ (1770), and Abel's fifth-power factorizations (1823) are presented with historical context in H.~M.~Edwards, \emph{Fermat's Last Theorem: A Genetic Introduction to Algebraic Number Theory} (Springer, 1977), and P.~Ribenboim, \emph{13 Lectures on Fermat's Last Theorem} (Springer, 1979).
+  \item \textbf{Wiles's modularity proof.} For an accessible overview of the 1995 route, see S.~Singh, \emph{Fermat's Enigma} (1997); for the mathematical architecture, see G.~Cornell, J.~H.~Silverman, and G.~Stevens (eds.), \emph{Modular Forms and Fermat's Last Theorem} (Springer, 1997).
+  \item \textbf{Asymptotic spectra and tensors.} V.~Strassen's foundational theory appears in \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ 384 (1988), 102--152; for a modern exposition, see J.~Zuiddam, \emph{Algebraic Complexity, Asymptotic Spectra and Entanglement Polytopes} (Ph.D.\ thesis, 2018).
+  \item \textbf{Witt vectors and $p$-adic numbers.} For an approachable introduction to $p$-adic numbers, see F.~Q.~Gouv\^ea, \emph{$p$-adic Numbers: An Introduction} (Springer); for Witt's 1936 base-$p$ carry construction, see J.-P.~Serre, \emph{Local Fields}, Chapter~II, \S6.
+  \item \textbf{Prime distribution.} Mertens's 1874 estimates and de la Vall\'ee Poussin's 1899 Prime Number Theorem are proved cleanly in T.~M.~Apostol, \emph{Introduction to Analytic Number Theory} (Springer, 1976).
+  \item \textbf{Arithmetic Tensor Geometry.} This book builds directly on the Arithmetic Tensor Geometry formalism and machine-checked Lean~4 proofs released by OpenAI in December~2026 (\texttt{github.com/openai/math}).
+\end{itemize}
