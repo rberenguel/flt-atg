@@ -2,7 +2,7 @@
 \chapter{Calibration, Neutral Substitution, and Proof of Theorem~\ref{thm:spectral}}
 %==============================================================================
 
-Chapter~9 brought us within sight of the summit. Summing Chapter~9's two-layer local jet bound (Theorem~\ref{thm:local-jet-gain}) inside Chapter~8's Window Product Formula (Theorem~\ref{thm:window-pf}) placed the entire $p$-adic harvest of Theorem~\ref{thm:spectral} on the left:
+Walls~1 and~2 are down—Chapter~8 built the radial Window Product Formula and Chapter~9 broke the $\frac{1}{2}$ exponent barrier with two-layer jets—so why can we not declare victory in three lines? Try the most direct naive assembly: take Chapter~9's two-layer local jet bound (Theorem~\ref{thm:local-jet-gain}) at every active prime $v \in S$ and plug all local flag bounds $\{F_v\}_{v \in S}$ straight into Chapter~8's Window Product Formula (Theorem~\ref{thm:window-pf}), placing the entire $p$-adic harvest of Theorem~\ref{thm:spectral} on the left:
 \begin{equation}\label{eq:ch10-bridge}
   \begin{aligned}
     &\kappa\sum_{v \in S} n_v\Bigl(\psi_{F_v}(I) + 2\operatorname{width}(I)\,\delta_v\Bigr) \\
@@ -10,19 +10,19 @@ Chapter~9 brought us within sight of the summit. Summing Chapter~9's two-layer l
                    + \kappa\,\mathrm{fee}(t).
   \end{aligned}
 \end{equation}
-Why can we not simply divide~\eqref{eq:ch10-bridge} by~$\kappa$ and declare Theorem~\ref{thm:spectral}'s target inequality~\eqref{eq:spectral} proved? Three genuine gaps still separate~\eqref{eq:ch10-bridge} from~\eqref{eq:spectral}. Closing them completes the proof of Theorem~\ref{thm:spectral}—and of Fermat's Last Theorem.
+Divide~\eqref{eq:ch10-bridge} by~$\kappa$ and try to read off Theorem~\ref{thm:spectral}'s target inequality~\eqref{eq:spectral}, and that naive assembly smashes head-on into \emph{three concrete sub-walls}. Knocking them down completes the proof of Theorem~\ref{thm:spectral}—and of Fermat's Last Theorem.
 
 %------------------------------------------------------------------------------
-\section{The Three Remaining Gaps}
+\section{Why Naive Assembly Fails: Three Sub-Walls}
 %------------------------------------------------------------------------------
 
 Fix the data of Theorem~\ref{thm:spectral}: a finite Galois, totally complex number field~$K$, a band $I = [\mathrm{lo}, \mathrm{hi})$ of ratio $q = \mathrm{hi}/\mathrm{lo} > 1$, a nonzero $x \in \OO_K^2$, a finite set~$S$ of active places carrying unimodular flags $F_v = (M_v, w_v, c_v, d_v)$ fitting~$x$ (null outside~$S$), and a padded matrix $L \in \Mat_{(m+2)\times 2}(\OO_K)$ containing all Galois conjugates of~$x$ plus two zero rows. At each $\sigma \colon K \hookrightarrow \C$, the Gram matrix $\Xi_\sigma := I_2 + (\sigma L)^*(\sigma L)$ defines $j = \frac{1}{[K:\Q]}\sum_\sigma \frac{1}{2}\log\det\Xi_\sigma$ and $S_v = \frac{1}{[K:\Q]}\sum_\sigma \operatorname{fee}_{F_v}(\Xi_\sigma)$.
 
-Three obstacles stand between~\eqref{eq:ch10-bridge} and~\eqref{eq:spectral}:
-\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
-  \item \textbf{Calibrating an abstract cold price (Section~\ref{sec:bilinear-calibration}).} Strassen's cold price $C(t)$ (Chapter~7) is known only by axioms, not a closed-form formula. Yet~\eqref{eq:spectral} needs \emph{two} cold-price differences within~$\varepsilon$: a \emph{pure} test vs.\ its $\kappa$-discounted partner must match $\operatorname{width}(I)(j + 2\log q + 4\theta(q))$, while each \emph{mixed} flag-twisted test vs.\ the pure test must match $w_v S_v$. A hierarchical \emph{packet tree} locks both in together, leaving an \emph{old-slot backlog} of archived levels.
-  \item \textbf{Place-by-place flags and eliminating $C(\mathrm{discount}_\kappa(t)) - C(t)$ (Section~\ref{sec:neutral-substitution}).} Theorem~\ref{thm:window-pf} runs on \emph{one} global test~$t$, whereas Theorem~\ref{thm:spectral} aims at a different line $K\alpha_v$ at every $v \in S$. \emph{Neutral substitution} bridges this gap—and \emph{this is the exact place where balance~\eqref{eq:balance} ($\rho > \operatorname{width}(I)$) enters}, forcing the weighted fee to grow without bound whenever any single line tries to hog all the weight (the convex-optimization property called \emph{coercivity}), so two linearly independent $K$-rational auxiliary rows exist, while a limiting-slope bound tames outside "cooling" primes.
-  \item \textbf{Retiring the old-slot backlog (Section~\ref{sec:prime-backlog}).} Averaging neutral substitution across a wide range of auxiliary primes via the classical Prime Number Theorem (de la Vall\'ee Poussin, 1899—no Riemann Hypothesis) and Mertens's sums drives the amortized backlog cost to~$0$.
+Watch what breaks the instant we try to turn~\eqref{eq:ch10-bridge} into~\eqref{eq:spectral}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Wall~3A: The Frame-Clash Wall (Section~\ref{sec:bilinear-calibration}).} Chapter~8's Window Product Formula evaluates \emph{one} global test~$t$, whereas each active prime $v \in S$ demands its own coordinate twist $M_v \in \SL_2(\Z)$ to align~$x$ with its target line. Worse, Strassen's cold price $C(t)$ (Chapter~7) is known only by axioms, not a closed-form formula—yet~\eqref{eq:spectral} must pin down \emph{two} cold-price differences within~$\varepsilon$: the \emph{pure} discounted partner must match $\operatorname{width}(I)(j + 2\log q + 4\theta(q))$, while each \emph{mixed} flag twist must match $w_v S_v$. \emph{Breakthrough:} \textbf{bilinear calibration} on a shared \emph{packet tree}, pricing both the pure base~$j$ and every twisted flag fee $w_v S_v$ against one common bottleneck rung~$m^*$ so the unknown base $C(t_*)$ cancels out, leaving only an archived \emph{old-slot backlog} of earlier levels.
+  \item \textbf{Wall~3B: The Tipping-Table Wall (Section~\ref{sec:neutral-substitution}).} To glue all those place-by-place twists into one global test without blowing up $C(\mathrm{discount}_\kappa(t)) - C(t)$, we need global $K$-rational rows aligned with every $F_v$ at once. Picture a \emph{four-legged table versus a three-legged tipping table}: if any single target line carries more than $50\%$ of the weight, the table tips—every low-cost admissible row collapses onto that single dominant line (rank~$1$, $\det = 0$!). \emph{Breakthrough:} \textbf{neutral substitution}, where balance~\eqref{eq:balance}, $\frac{W}{2} - W(\ell) \ge \rho > \operatorname{width}(I)$, keeps every line strictly below half the load (the convex-optimization property called \emph{coercivity}) and guarantees \emph{two linearly independent rows} $r_1, r_2 \in \OO_K^2$, while a limiting-slope bound tames any outside ``cooling'' primes where $(r_1, r_2)$ drops rank.
+  \item \textbf{Wall~3C: The Echo Wall (Section~\ref{sec:prime-backlog}).} Archiving earlier packet-tree levels $0, \ldots, m^* - 1$ leaves an ``old-slot echo'' at any single auxiliary prime~$p$. \emph{Breakthrough:} \textbf{prime averaging} across $p \le X$ via the classical Prime Number Theorem (de la Vall\'ee Poussin, 1899—no Riemann Hypothesis) and Mertens's sums, washing out the glacial harmonic echo ($\log\log X$) against the logarithmic prime mass ($\log X$) like white noise.
 \end{enumerate}
 
 \begin{bigpicture}[Every hypothesis of Theorem~\ref{thm:spectral} pays its rent]
@@ -124,6 +124,26 @@ for every $0 \le m < M$. Then for any $\varepsilon > 0$ and $M > A_0 / \varepsil
 \begin{proof}
 Summing over $0 \le m < M$ telescopes the upper bound to $\Phi_M - \Phi_0 \le A_0$. By pigeonhole, some level~$m^*$ has combined discrepancy at most $A_0 / M < \varepsilon$; nonnegativity of each summand gives~\eqref{eq:bottleneck-bound}.
 \end{proof}
+
+\paragraph{Worked toy: a $4$-level packet tree.}
+Take $M = 4$ levels with total potential sweep $\Phi_4 - \Phi_0 = 0.80 = A_0$, so Lemma~\ref{lem:packet-tree-bottleneck} guarantees a rung of combined discrepancy at most $A_0 / M = 0.80 / 4 = 0.20$. Suppose the four level jumps $\Phi_{m+1} - \Phi_m$ are $(0.34,\, 0.27,\, 0.11,\, 0.08)$ (summing to $0.34 + 0.27 + 0.11 + 0.08 = 0.80$), split into pure and mixed discrepancies as below:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\footnotesize
+\begin{tabular}{@{}ccccc@{}}
+  \hline
+  $m$ & $\Phi_{m+1} - \Phi_m$ & $\Delta_m^{\mathrm{pure}}$ & $\sum n_v \Delta_{m,v}^{\mathrm{mixed}}$ & Status \\
+  \hline
+  $0$ & $0.34$ & $0.20$ & $0.14$ & Noisy (skip) \\
+  $1$ & $0.27$ & $0.16$ & $0.11$ & Noisy (skip) \\
+  $2$ & $0.11$ & $0.07$ & $0.04$ & Calm \\
+  $3$ & $0.08$ & $0.05$ & $0.03$ & \textbf{Bottleneck $m^*$} \\
+  \hline
+\end{tabular}
+\end{center}
+
+Noisy early rungs $m = 0, 1$ spend $0.34$ and $0.27$ (both above the $0.20$ average). Pigeonholing skips straight past them and locks onto the calm rung $m^* = 3$, where \emph{both} $\Delta_3^{\mathrm{pure}} = 0.05$ and $\sum_{v \in S} n_v \Delta_{3,v}^{\mathrm{mixed}} = 0.03$ sit below $0.08 < 0.20 = A_0 / M$. The price of walking down to $m^* = 3$ is automatic: levels $0, 1, 2$ are archived as the old-slot backlog $\mathcal{B}_3$, waiting for Section~\ref{sec:prime-backlog}'s prime average to wash them away.
 
 \begin{center}
 \setlength{\unitlength}{0.92pt}
@@ -384,6 +404,45 @@ Since $r_1, r_2$ are linearly independent over~$K$, $D_{12} = \det\binom{r_1}{r_
 \end{align*}
 Because Strassen's cold price~$C$ approaches its limiting slope~$\gamma_0$ from below, a cooling perturbation of mass $L_v \le \log|D_{12}|_v^{-1}$ shifts $W_{v,\kappa}(\widetilde{t}_p) - C(\widetilde{t}_p)$ by at most $\kappa\,A_2(\gamma_0 - \gamma_M)\,L_v$. Summing over $v \notin S$ with $A_{\mathrm{rec}} := A_1 A_2$ yields~\eqref{eq:cooling-bound}.
 \end{proof}
+
+\paragraph{Worked toy: two independent rows and an outside cooling prime.}
+To see Lemmas~\ref{lem:two-independent-rows} and~\ref{lem:cooling-recession} on concrete integers, model Anchor~2's four balanced target lines over~$\Z$ on the active prime set $S = \{2, 3, 5, 7\}$. Require a row $r = (u, v) \in \Z^2$ to satisfy
+\begin{align*}
+  5 &\mid u,       & 7 &\mid v, \\
+  3 &\mid (u - v), & 2 &\mid (u + v),
+\end{align*}
+aligning $r$ with $(0, 1)$ mod~$5$, $(1, 0)$ mod~$7$, $(1, 1)$ mod~$3$, and $(1, -1)$ mod~$2$. By the Chinese Remainder Theorem, these four congruences cut out a sublattice $\Lambda \subset \Z^2$ of index $2 \cdot 3 \cdot 5 \cdot 7 = 210$. Because the four lines are balanced, $\Lambda$ produces two short, nearly perpendicular linearly independent rows right at the Minkowski scale $\sqrt{210} \approx 14.5$:
+\[
+  r_1 = (5, -7), \qquad r_2 = (20, 14),
+\]
+with $\|r_1\| = \sqrt{74} \approx 8.60$, $\|r_2\| = \sqrt{596} \approx 24.41$, dot product $r_1 \cdot r_2 = 2$, and determinant
+\[
+  D_{12}
+  = \det\begin{pmatrix} 5 & -7 \\ 20 & 14 \end{pmatrix}
+  = 70 + 140 = 210.
+\]
+(Every congruence checks by hand: $5 \mid 5, 20$; $7 \mid -7, 14$; $3 \mid 12, 6$; and $2 \mid -2, 34$.)
+
+Now watch an outside \emph{cooling prime} emerge. In higher-rank lattices $\OO_K^2 \cong \Z^{2[K:\Q]}$ (or whenever two short rows in~$\Lambda$ do not form a minimal basis), $D_{12}$ generically picks up extra prime factors outside~$S$. Take two primitive rows in the exact same lattice~$\Lambda$:
+\[
+  \tilde{r}_1 = (5, -49), \qquad \tilde{r}_2 = (55, 7).
+\]
+Both still obey all four active congruences ($5 \mid 5, 55$; $7 \mid -49, 7$; $3 \mid 54, 48$; $2 \mid -44, 62$) and stay nearly orthogonal ($\|\tilde{r}_1\| = \sqrt{2426} \approx 49.25$, $\|\tilde{r}_2\| = \sqrt{3074} \approx 55.44$), yet
+\[
+  \begin{aligned}
+    \widetilde{D}_{12}
+    &\;=\; \det\begin{pmatrix} 5 & -49 \\ 55 & 7 \end{pmatrix} \\
+    &\;=\; 35 + 2695 \;=\; 2730 \;=\; 13 \cdot 210.
+  \end{aligned}
+\]
+That surprise factor $13 \notin S$ is a genuine \emph{cooling prime}: modulo~$13$, $\tilde{r}_1 \equiv (5, 3)$ and $\tilde{r}_2 \equiv (3, 7) \equiv -2\,\tilde{r}_1 \pmod{13}$, so the two independent rows accidentally collapse onto one line modulo~$13$. Lemma~\ref{lem:cooling-recession} immediately traps its weight via Hadamard's bound:
+\[
+  \begin{aligned}
+    \log 13 &\;\approx\; 2.565 \;<\; \log 2730 \;\approx\; 7.912 \\
+            &\;\le\; \log\bigl(\|\tilde{r}_1\|\,\|\tilde{r}_2\|\bigr),
+  \end{aligned}
+\]
+and multiplying by the shrinking slope gap $\gamma_0 - \gamma_M \le A_0 / M$ drives its cooling toll to~$0$.
 
 Substituting $(r_1, r_2)$ into Theorem~\ref{thm:window-pf} now transfers the place-by-place mixed taps onto the left-hand side!
 

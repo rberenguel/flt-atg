@@ -2,13 +2,87 @@
 \chapter{Frequency Windows and the Window Product Formula}
 %==============================================================================
 
-Part~II built our information-theoretic machine: Chapter~5 turned placed tensors into planar convex hulls, Chapter~6 built simultaneous local functionals $(v, P_\lambda)$ across every prime and scale (Theorem~\ref{thm:simultaneous}), and Chapter~7 translated cone costs on finite sets~$X$ into Shannon entropy, with downward copies free and $p$-adic discounts capped by $\lambda\, h_\infty(b)$ (Proposition~\ref{prop:adelic-cone-cost}). Opening Part~III, we now let~$X$ climb the tower of finite quotient rings $\OO_v / \mathfrak{p}_v^N$ as $N \to \infty$ and pass to a \emph{continuous frequency limit}.
+Part~II built our information-theoretic engine from the ground up: Chapter~5 turned placed tensors into planar convex hulls, Chapter~6 forged simultaneous local functionals $(v, P_\lambda)$ across every prime and scale (Theorem~\ref{thm:simultaneous}), and Chapter~7 translated cone costs on finite sets~$X$ into Shannon entropy, proving that downward copies are free and that total $p$-adic discounts never exceed $\lambda\, h_\infty(b)$ (Proposition~\ref{prop:adelic-cone-cost}). On paper, we already hold a global inequality connecting $p$-adic information drops to archimedean height.
+
+Yet a wide chasm still separates Chapter~7's finite-set entropy from Part~I's Global Spectral Inequality (Theorem~\ref{thm:spectral})—and without a map, Part~III could easily look like three chapters of analytic plumbing. In reality, Part~III is a focused three-stage expedition. Exactly \emph{three concrete walls} stand between us and Theorem~\ref{thm:spectral}, and Chapters~8, 9, and~10 exist to knock them down one by one.
+
+\section*{Route Plan for Part~III}
+
+Before writing a single new lemma, let us stand back and inspect all three walls blocking the road to Theorem~\ref{thm:spectral}, together with the exact breakthrough that brings each wall down.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{Wall~1: The Scale Wall (Chapter~8).}
+  Proposition~\ref{prop:adelic-cone-cost} only accepts \emph{finite} sets~$X$. If we freeze a single finite $p$-adic precision—working inside base-$p$ digit rings of a fixed finite length—discrete rounding errors force astronomically large parameter towers just to keep the arithmetic sharp. \emph{How we break it:} climb the tower of finite quotient rings $\OO_v / \mathfrak{p}_v^N$ and pass to the continuous limit $N \to \infty$ \emph{first}, then average over multiplicative zooms across an octave frequency band $I = [1, q)$. Picture an \emph{audio equalizer} slicing a $p$-adic signal into smooth frequency channels weighted by Haar measure $du / u$. When we calibrate those channels back into algebraic-integer bodies with Gaussian sensors, high-dimensional sphere-volume lattice packing hands back a free $-\frac{1}{2}\log(2\pi e)$ acoustic rebate—turning Chapter~2's constant $\theta(3) \approx -0.7302$ strictly negative and producing the \emph{Window Product Formula} (Theorem~\ref{thm:window-pf}).
+
+  \item \textbf{Wall~2: The Half-Valuation Blind Spot (Chapter~9).}
+  Even after Wall~1 falls, listening to $p$-adic size $|s|_v$ alone acts like a \emph{mono microphone}: it records loudness, never inner structure. A mono microphone hears the simple prime $127$ ($\log 127 \approx 4.844$) and Anchor~1's prime cube $5^3 = 125$ ($3\log 5 \approx 4.828$) as nearly identical signals. That blindness caps every prime power at half its valuation ($\frac{1}{2} c / u$)—the exact level where Pythagorean triples tie and Fermat's Last Theorem stalls forever. \emph{How we break it:} add a second channel—a \emph{stereo microphone} built from two-layer $p$-adic jets via the arithmetic dual numbers~$A_2$. Reading both $s$ and its arithmetic derivative $D(s)$ peels each flag into a $2 \times 2$ Smith matrix, silencing simple primes ($d = 0$) while lifting $n$-th powers from $\frac{1}{2}$ up to $1 - \frac{1}{n}$ and yielding the three-piece local gain integral $\psi_F(I)$ (Theorem~\ref{thm:local-jet-gain}).
+
+  \item \textbf{Wall~3: The Frame-Clash Wall (Chapter~10).}
+  With Wall~2 down, every prime $v \in S$ produces its own local harvest $\psi_{F_v}(I)$, but three global obstructions immediately collide. Different primes demand \emph{incompatible coordinate frames} $M_v \in \SL_2(\Z)$; naive gluing collapses onto whichever line hogs more than $50\%$ of the weight; and older tree levels leave a lingering \emph{echo}. \emph{How we break it:} mount all primes on a shared \emph{packet tree} (bilinear calibration against $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$), deploy \emph{two balanced legs} (neutral substitution powered by the spectral gap $\rho > \operatorname{width}(I)$) to prevent any single line from dominating, and apply \emph{prime averaging} ($\frac{\log\log X}{\log X} \to 0$) to wash out the tree echo—delivering Theorem~\ref{thm:spectral} in full.
+\end{itemize}
+
+\begin{center}
+\setlength{\unitlength}{0.96pt}
+\begin{picture}(270,224)(0,-24)
+  \put(55,192){\makebox(0,0){\scriptsize \textsc{The Wall}}}
+  \put(203,192){\makebox(0,0){\scriptsize \textsc{How We Break It}}}
+  \linethickness{0.7pt}
+  \put(0,148){\framebox(110,36){}}
+  \put(55,172){\makebox(0,0){\footnotesize \textbf{Wall 1: Scale Wall}}}
+  \put(55,158){\makebox(0,0){\scriptsize Fixed $R_N$; exp.\ towers}}
+  \linethickness{0.9pt}
+  \put(110,166){\vector(1,0){26}}
+  \put(123,173){\makebox(0,0){\scriptsize Ch.\,8}}
+  \linethickness{0.7pt}
+  \put(136,148){\framebox(134,36){}}
+  \put(203,172){\makebox(0,0){\footnotesize \textbf{Audio Equalizer}}}
+  \put(203,158){\makebox(0,0){\scriptsize $N\!\to\!\infty$, band $I$, rebate $\theta(q)$}}
+  \linethickness{0.8pt}
+  \put(203,148){\vector(0,-1){16}}
+  \put(208,140){\makebox(0,0)[l]{\scriptsize Window PF}}
+  \linethickness{0.7pt}
+  \put(0,96){\framebox(110,36){}}
+  \put(55,120){\makebox(0,0){\footnotesize \textbf{Wall 2: $1/2$ Blind Spot}}}
+  \put(55,106){\makebox(0,0){\scriptsize Mono $|s|_v$: $127 \approx 5^3$}}
+  \linethickness{0.9pt}
+  \put(110,114){\vector(1,0){26}}
+  \put(123,121){\makebox(0,0){\scriptsize Ch.\,9}}
+  \linethickness{0.7pt}
+  \put(136,96){\framebox(134,36){}}
+  \put(203,120){\makebox(0,0){\footnotesize \textbf{Stereo $A_2$ Jets}}}
+  \put(203,106){\makebox(0,0){\scriptsize $(s, D(s))$: peak $1\!-\!1/n$, $\psi_F$}}
+  \linethickness{0.8pt}
+  \put(203,96){\vector(0,-1){16}}
+  \put(208,88){\makebox(0,0)[l]{\scriptsize local gain $\psi_F$}}
+  \linethickness{0.7pt}
+  \put(0,44){\framebox(110,36){}}
+  \put(55,68){\makebox(0,0){\footnotesize \textbf{Wall 3: Frame Clash}}}
+  \put(55,54){\makebox(0,0){\scriptsize Rival $M_v$, $>50\%$, echo}}
+  \linethickness{0.9pt}
+  \put(110,62){\vector(1,0){26}}
+  \put(123,69){\makebox(0,0){\scriptsize Ch.\,10}}
+  \linethickness{0.7pt}
+  \put(136,44){\framebox(134,36){}}
+  \put(203,68){\makebox(0,0){\footnotesize \textbf{Tree, Balance \& Avg.}}}
+  \put(203,54){\makebox(0,0){\scriptsize Packet tree, 2 legs, prime avg.}}
+  \linethickness{0.8pt}
+  \put(203,44){\vector(0,-1){16}}
+  \put(208,36){\makebox(0,0)[l]{\scriptsize global glue}}
+  \linethickness{1.1pt}
+  \put(10,6){\framebox(250,22){}}
+  \put(135,17){\makebox(0,0){\footnotesize \textbf{Theorem~\ref{thm:spectral}}: Spectral Inequality $\Rightarrow$ FLT}}
+  \put(135,-7){\makebox(0,0){\footnotesize \textit{Part~III Route Map: three walls from finite-set entropy}}}
+  \put(135,-18){\makebox(0,0){\footnotesize \textit{to Theorem~\ref{thm:spectral}, broken across Chapters~8--10}}}
+\end{picture}
+\end{center}
+
+Now we turn to \textbf{Wall~1}—the Scale Wall. Letting~$X$ climb the tower of finite quotient rings $\OO_v / \mathfrak{p}_v^N$ as $N \to \infty$, we pass immediately to a \emph{continuous frequency limit}.
 
 \begin{bigpicture}[Why the continuous limit kills all exponential towers]
 Earlier discrete arguments worked inside finite-precision base-$p$ digit rings (known in algebra as \emph{Witt vectors}) of an enormous fixed length $s \ge 10^{10}$, encoding integers into $k \ge \exp(s^{300})$ digits just to keep discrete rounding errors small. Passing to the limit $N \to \infty$ of finite rings \emph{first} smooths those discrete digit counts into a continuous frequency variable $u \in (0, \infty)$. All exponential towers vanish, and a single fixed band $[1, 3)$ suffices for Fermat's Last Theorem.
 \end{bigpicture}
 
-We cross into Part~III in four steps: climbing the finite-ring tower with $p$-adic scores, extracting the \emph{radial Bose measure} and Haar momentum law from convex cone-cost potentials, calibrating \emph{Gaussian sensors} via Euclidean sphere-volume lattice packing to recover~$\theta(q)$, and assembling the \emph{Window Product Formula} for pure and covered tests.
+We break Wall~1 in four steps: climbing the finite-ring tower with $p$-adic scores, extracting the \emph{radial Bose measure} and Haar audio-equalizer law from convex cone-cost potentials, calibrating \emph{Gaussian sensors} via Euclidean sphere-volume lattice packing to collect the $-\frac{1}{2}\log(2\pi e)$ acoustic rebate and recover~$\theta(q)$, and assembling the \emph{Window Product Formula} for pure and covered tests.
 
 %------------------------------------------------------------------------------
 \section{Climbing the Finite-Ring Tower: Score and Precision}
@@ -174,7 +248,7 @@ Combining Lemma~\ref{lem:finite-ring-tower} with Proposition~\ref{prop:haar-zoom
   \end{equation}
 \end{enumerate}
 
-On Chapter~3's band $I = [1, 3)$ ($\operatorname{width}(I) = \frac{2}{3}$), our $1 \times 1$ scalar $c = 125$ ($k_5 = 3\log 5$) integrates to $\frac{2}{3}\cdot 3\log 5 = 2\log 5 \approx 3.2189$, while Anchor~1 ($\operatorname{diag}(1, 125)$) saves~$0$ and $2\log 5$ on its two coordinates—averaging $\log 5 \approx 1.6094$ per coordinate.
+In audio-equalizer terms, our Haar-weighted band $I = [1, q)$ now reads every scalar drop~$k_v$ cleanly as $k_v\,\operatorname{width}(I)$ with zero discrete rounding error. On Chapter~3's band $I = [1, 3)$ ($\operatorname{width}(I) = \frac{2}{3}$), our $1 \times 1$ scalar $c = 125$ ($k_5 = 3\log 5$) integrates to $\frac{2}{3}\cdot 3\log 5 = 2\log 5 \approx 3.2189$, while Anchor~1 ($\operatorname{diag}(1, 125)$) saves~$0$ and $2\log 5$ on its two coordinates—averaging $\log 5 \approx 1.6094$ per coordinate.
 
 \begin{center}
 \setlength{\unitlength}{0.76pt}
@@ -435,7 +509,7 @@ Check the numbers across band ratios~$q > 1$ (using $-\frac{1}{2}\log(2\pi e) \a
 \end{tabular}
 \end{center}
 
-As $q \to 1^+$, $-\log(q - 1) \to +\infty$ makes an infinitely narrow band infinitely expensive; as $q \to \infty$, $\theta(q) \to -\frac{1}{2}(\gamma + \log(2\pi)) \approx -1.2075$. At Chapter~3's band $q = 3$, $\theta_{\mathrm{gauss}}(3) \approx +0.6888$ combines with $-1.4189$ to give $\theta(3) \approx -0.7302$, matching Part~I to four decimal places!
+As $q \to 1^+$, $-\log(q - 1) \to +\infty$ makes an infinitely narrow equalizer band infinitely expensive; as $q \to \infty$, $\theta(q) \to -\frac{1}{2}(\gamma + \log(2\pi)) \approx -1.2075$. At Chapter~3's band $q = 3$, the sensor fee $\theta_{\mathrm{gauss}}(3) \approx +0.6888$ is more than repaid by our $-\frac{1}{2}\log(2\pi e) \approx -1.4189$ sphere-packing acoustic rebate, leaving $\theta(3) \approx -0.7302$—matching Part~I to four decimal places!
 
 \begin{eyeon}[Why $\theta(3) \approx -0.7302$ is strictly negative]
 Every frequency-window test pays a Gaussian sensor overhead $\theta_{\mathrm{gauss}}(3) \approx +0.6888$, yet Euclidean sphere-volume lattice packing refunds $-\frac{1}{2}\log(2\pi e) \approx -1.4189$—more than twice as large. That net negative constant $\theta(3) \approx -0.7302$ is the exact source of the favorable cushion in Theorem~\ref{thm:spectral}.
@@ -560,4 +634,4 @@ Check all three behaviors over $K = \Q$ ($n_p = 1$) on $I = [1, 3)$ ($\operatorn
   \item \emph{Covered denominator test ($x \mapsto x$ with $d = 5$, $\tau = 0$, and optional $\tau > 0$):} Any valid cover~$S$ must contain $p = 5$. Because $-\log|5|_5 = \log 5 > 0$ lifts the warm top at $p = 5$, the local difference flips sign to $C(t) - W_{5,\kappa}(t) < 0$ (illustrating why domination holds only for pure tests), while dividing by~$5$ shrinks $\mathrm{fee}(t)$ at the infinite place. Turning on $\tau > 0$ independently purchases the cold-price credit $C(\mathrm{discount}_\kappa(t)) - C(t) \le 0$ (shifting $h \mapsto h - \frac{\kappa\tau}{3}$) at the cost of the $e^{2\tau}$ factor inside $\operatorname{rms}$.
 \end{enumerate}
 
-Notice the clean separation of variables in~\eqref{eq:window-pf}: every place $v \in S$ contributes a purely \emph{local} discount $C(t) - W_{v,\kappa}(t)$ on the left, while all global archimedean data sits on the right. How do we build a local frequency-window model at~$v$ for a unimodular flag~$F$ and $v$-adic slope~$s$ satisfying $|s|_v \le e^{-c}$ and $|D(s)|_v \le e^{-d}$ so that $C(t) - W_{v,\kappa}(t)$ extracts the exact profile $\psi_F(I) = \int_I \min(w, 2c/u - w, d/u)\, du / u$? We turn to \emph{two-layer $p$-adic jets} in Chapter~9.
+Wall~1—the Scale Wall—is now down. No exponential digit towers remain, our equalizer rebate has locked in $\theta(3) \approx -0.7302$, and~\eqref{eq:window-pf} cleanly separates every purely \emph{local} $p$-adic discount $C(t) - W_{v,\kappa}(t)$ on the left from global archimedean fees on the right. Immediately ahead stands \textbf{Wall~2}: the half-valuation blind spot. Listening to $v$-adic size $|s|_v \le e^{-c}$ alone cannot distinguish a simple prime from an $n$-th power and stalls at $\frac{1}{2} c / u$. To break past~$\frac{1}{2}$ and extract the full three-piece profile $\psi_F(I) = \int_I \min(w, 2c/u - w, d/u)\, du / u$, we upgrade from mono to stereo in Chapter~9 via \emph{two-layer $p$-adic jets}.

@@ -2,16 +2,16 @@
 \chapter{Two-Layer \texorpdfstring{$p$}{p}-Adic Jets and the Local Gain Integral}
 %==============================================================================
 
-Chapter~8's Window Product Formula (Theorem~\ref{thm:window-pf}) separated global archimedean fees on the right of~\eqref{eq:window-pf} from purely local $p$-adic discounts $C(t) - W_{v,\kappa}(t)$ on the left. Its radial Bose calculus showed that multiplying one coordinate by a $v$-adic integer~$s$ of size $|s|_v = e^{-c}$ saves depth $c / u$ at frequency~$u$, integrating across a band $I = [\mathrm{lo}, \mathrm{hi})$ to $c\,\operatorname{width}(I)$.
+Wall~1 is down: Chapter~8's frequency equalizer turned finite quotient rings into the Window Product Formula (Theorem~\ref{thm:window-pf}), cleanly separating global archimedean fees on the right of~\eqref{eq:window-pf} from purely local $p$-adic discounts $C(t) - W_{v,\kappa}(t)$ on the left. Its radial Bose calculus showed that multiplying one coordinate by a $v$-adic integer~$s$ of size $|s|_v = e^{-c}$ saves depth $c / u$ at frequency~$u$, integrating across a band $I = [\mathrm{lo}, \mathrm{hi})$ to $c\,\operatorname{width}(I)$.
 
-Yet Theorem~\ref{thm:spectral} in Chapter~2 does not feed on a single valuation~$c$. It harvests the three-piece local gain integral
+Now we face \textbf{Wall~2} of our Part~III Route Plan: the \emph{half-valuation blind spot}. Feeding only $|s|_v = e^{-c}$ into our equalizer is like listening through a \emph{mono microphone}—it records loudness, never internal structure. To a mono microphone, the simple prime $127$ ($\log 127 \approx 4.844$) and Anchor~1's prime cube $5^3 = 125$ ($3\log 5 \approx 4.828$) sound practically identical, capping every prime power at half its valuation. To break Wall~2 we add a second audio channel—a \emph{stereo microphone} recording both~$s$ and its $p$-adic derivative $D(s)$—to harvest Theorem~\ref{thm:spectral}'s three-piece local gain integral
 \[
   \psi_F(I)
   \;=\; \int_{\mathrm{lo}}^{\mathrm{hi}}
         \min\!\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)
         \frac{du}{u},
 \]
-whose middle cap $d / u$ silences simple primes ($d = 0$) and opens wide on $n$-th powers ($d = (1 - 1/n)c$). In four steps we expose why $1$-layer models stall at Roth's barrier, build arithmetic differentiation via dual numbers, Fermat quotients, and the arithmetic dual numbers~$A_2$, peel a unimodular flag into a $2 \times 2$ Smith matrix with shifts $(d,\, 2c - d)$, and establish the local warm-vs.-cold bound bridging into Chapter~10.
+whose middle cap $d / u$ silences simple primes ($d = 0$) and opens wide on $n$-th powers ($d = (1 - 1/n)c$). In four steps we expose why mono $1$-layer models stall at Roth's $\frac{1}{2}$-barrier, build our second channel via Fermat quotients and the arithmetic dual numbers~$A_2$, peel a unimodular flag into a $2 \times 2$ Smith matrix with shifts $(d,\, 2c - d)$, and prove the local warm-vs.-cold bound bridging into Chapter~10.
 
 %------------------------------------------------------------------------------
 \section{Why One Layer Goes Blind to \texorpdfstring{$n$}{n}-th Powers}
@@ -26,7 +26,7 @@ Fix a finite place $v \mid p$ of a number field~$K$ and an integral vector $x = 
 \end{gather*}
 with $\operatorname{pivot}_F(x) \ne 0$ and $|s|_v \le e^{-c}$ ($c \ge 0$).
 
-Suppose we discard jets and feed only this \emph{first-layer} valuation $|s|_v \le e^{-c}$ into Chapter~8's frequency windows. On $\PP^1$ (two coordinates: pivot and cross), a balanced flag of reading weight $w \ge 0$ allocates a reading window of capacity~$w$ to the shrunk cross coordinate while paying a neutral projective baseline of $w / 2$ per unit of $du / u$ (matching the $\pm w / 2$ split in~\eqref{eq:balance}). By Lemma~\ref{lem:finite-ring-tower}(b) and~\eqref{eq:depth-to-width}, $|s|_v \le e^{-c}$ saves depth $c / u$ at frequency~$u$, capped at~$w$. Subtracting the baseline $w / 2$ leaves the $1$-layer gain density
+Suppose we stay on our mono microphone: we discard jets and feed only this \emph{first-layer} loudness $|s|_v \le e^{-c}$ into Chapter~8's frequency windows. On $\PP^1$ (two coordinates: pivot and cross), a balanced flag of reading weight $w \ge 0$ allocates a reading window of capacity~$w$ to the shrunk cross coordinate while paying a neutral projective baseline of $w / 2$ per unit of $du / u$ (matching the $\pm w / 2$ split in~\eqref{eq:balance}). By Lemma~\ref{lem:finite-ring-tower}(b) and~\eqref{eq:depth-to-width}, $|s|_v \le e^{-c}$ saves depth $c / u$ at frequency~$u$, capped at~$w$. Subtracting the baseline $w / 2$ leaves the $1$-layer gain density
 \begin{equation}\label{eq:layer1-integrand}
   \begin{aligned}
     I_1(u)
@@ -70,7 +70,7 @@ By the arithmetic--geometric mean inequality, $\sqrt{a^n b^n} \le \frac{1}{2}(a^
   \;\le\; \log(b^n c^n) - \frac{1}{2}\log 2
   \;<\; j!
 \end{equation}
-Even for $n = 10^{100}$, any $1$-layer bound stalls strictly below~$j$—the exact blind spot of Roth's theorem and Schmidt's Subspace Theorem, which cannot tell the prime $127$ ($\log 127 \approx 4.844$) apart from Anchor~1's prime cube $125 = 5^3$ ($3\log 5 \approx 4.828$).
+Even for $n = 10^{100}$, any mono $1$-layer bound stalls strictly below~$j$—the exact blind spot of Roth's theorem and Schmidt's Subspace Theorem. Listening through a single channel of $p$-adic loudness cannot tell the simple prime $127$ ($\log 127 \approx 4.844$) apart from Anchor~1's prime cube $125 = 5^3$ ($3\log 5 \approx 4.828$). Adding our second channel $D(s)$ gives stereo depth, separating simple primes from $n$-th powers on the spot.
 
 Now compare the $1$-layer ceiling $\frac{c}{2u}$ with the $2$-layer peak $\frac{d}{u}$ on a prime power~$p^n$ ($c = n\log p$, $d = (n - 1)\log p$):
 
@@ -545,10 +545,12 @@ Test~\eqref{eq:layer2-integrand} and~\eqref{eq:local-jet-gain} directly on Ancho
 At the sweet spot $w = \frac{1}{2}\log 3 = d / \mathrm{lo}$, $I_2(u)$ rides the pure jet cap across $[1, 3)$ to harvest $\psi_F([1, 3)) = \frac{1}{3}\log 3 \approx +0.3662$ (plus the refund $2\log 3 \approx +2.1972$, totaling $\frac{7}{3}\log 3 \approx +2.5634$ per unit of~$\kappa$). Too small a weight clips the plateau ($+0.2819$), while pushing $w$ too high lets $2c / u - w$ drag the integral negative ($-0.2757$).
 
 \paragraph{The bridge to Chapter~10.}
-Assembling the flags $\{F_v\}_{v \in S}$ into a single global multi-place test~$t$ and summing~\eqref{eq:local-jet-gain} across $v \in S$ inside Chapter~8's Window Product Formula~\eqref{eq:window-pf} yields
+Wall~2—the half-valuation blind spot—is down. By upgrading from a mono valuation to stereo $A_2$ jets, we shattered the $\frac{1}{2}$-ceiling and pushed $n$-th powers all the way to $1 - \frac{1}{n}$. Assembling the local flags $\{F_v\}_{v \in S}$ into a single global multi-place test~$t$ and summing~\eqref{eq:local-jet-gain} across $v \in S$ inside Chapter~8's Window Product Formula~\eqref{eq:window-pf} yields
 \begin{align*}
   &\kappa\sum_{v \in S} n_v\Bigl(\psi_{F_v}(I) + 2\operatorname{width}(I)\,\delta_v\Bigr) \\
   &\qquad \;\le\; C\bigl(\mathrm{discount}_\kappa(t)\bigr) - C(t)
                  + \kappa\,\mathrm{fee}(t),
 \end{align*}
-placing the entire $p$-adic harvest of~\eqref{eq:spectral} on the left. Chapter~10 finishes the proof of Theorem~\ref{thm:spectral}—and of Fermat's Last Theorem—by calibrating $\mathrm{fee}(t)$ against $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$ and using balance~\eqref{eq:balance} to eliminate $C(\mathrm{discount}_\kappa(t)) - C(t)$.
+placing the entire $p$-adic harvest of~\eqref{eq:spectral} on the left.
+
+Only \textbf{Wall~3}—the \emph{Frame-Clash Wall}—now stands between us and the summit. Different primes $v \in S$ demand incompatible coordinate frames $M_v \in \SL_2(\Z)$; gluing them naively collapses onto whichever line hogs more than $50\%$ of the weight; and stacking tests across a tree leaves a lingering echo from earlier levels. Chapter~10 breaks this final wall—combining a shared \emph{packet tree} calibrated against $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$, \emph{two balanced legs} powered by~\eqref{eq:balance} to eliminate $C(\mathrm{discount}_\kappa(t)) - C(t)$, and \emph{prime averaging} ($\frac{\log\log X}{\log X} \to 0$) to silence the tree echo—finishing the proof of Theorem~\ref{thm:spectral} and of Fermat's Last Theorem.
