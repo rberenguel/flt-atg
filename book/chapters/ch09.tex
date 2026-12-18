@@ -11,7 +11,7 @@ Yet Theorem~\ref{thm:spectral} in Chapter~2 does not feed on a single valuation~
         \min\!\left(w,\; \frac{2c}{u} - w,\; \frac{d}{u}\right)
         \frac{du}{u},
 \]
-whose middle cap $d / u$ silences simple primes ($d = 0$) and opens wide on $n$-th powers ($d = (1 - 1/n)c$). In four steps we expose why $1$-layer models stall at Roth's barrier, build arithmetic differentiation via dual numbers, Fermat quotients, and Fontaine's period ring $A_{\mathrm{inf}} / (\xi^2)$, peel a unimodular flag into a $2 \times 2$ Smith matrix with shifts $(d,\, 2c - d)$, and establish the local warm-vs.-cold bound bridging into Chapter~10.
+whose middle cap $d / u$ silences simple primes ($d = 0$) and opens wide on $n$-th powers ($d = (1 - 1/n)c$). In four steps we expose why $1$-layer models stall at Roth's barrier, build arithmetic differentiation via dual numbers, Fermat quotients, and the arithmetic dual numbers~$A_2$, peel a unimodular flag into a $2 \times 2$ Smith matrix with shifts $(d,\, 2c - d)$, and establish the local warm-vs.-cold bound bridging into Chapter~10.
 
 %------------------------------------------------------------------------------
 \section{Why One Layer Goes Blind to \texorpdfstring{$n$}{n}-th Powers}
@@ -140,7 +140,7 @@ A $1$-layer model sees only~$c$ and harvests at most $\frac{1}{2} c / u$, stalli
 \end{bigpicture}
 
 %------------------------------------------------------------------------------
-\section{Differentiating with Respect to \texorpdfstring{$p$}{p}: Dual Numbers, Fermat Quotients, and \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)}}
+\section{Differentiating with Respect to \texorpdfstring{$p$}{p}: Fermat Quotients and Arithmetic Dual Numbers \texorpdfstring{$A_2$}{A\_2}}
 %------------------------------------------------------------------------------
 
 How do we construct a map $D \colon \Qpbar \to \Cp$ obeying Chapter~2's approximate derivation axioms~\eqref{eq:jet-add}--\eqref{eq:jet-mul} with $|D(p)|_p = 1$?
@@ -164,7 +164,7 @@ We can watch this work right now on $\Z_p$ via the \emph{Fermat quotient}. Becau
   \delta_p(x) \;:=\; \frac{x - x^p}{p}
   \qquad (x \in \Z_p)
 \end{equation}
-lands in~$\Z_p$. In length-$2$ Witt vectors $W_2(\mathbb{F}_p) \cong \Z / p^2\Z$,~\eqref{eq:fermat-quot} compares the ring element~$x$ with the multiplicative Frobenius lift $\tau(x) = x^p$ to extract the second Witt (Teichm\"uller) coordinate.
+lands in~$\Z_p$. Think of~\eqref{eq:fermat-quot} as comparing the ring element~$x$ with its multiplicative $p$-th power $x^p$ to read off the second base-$p$ digit (the carry coordinate).
 
 \begin{lemma}[Fermat quotients: additive carry and prime powers]\label{lem:fermat-quotient}
 For every prime~$p$ and all $x, y \in \Z_p$:
@@ -200,22 +200,24 @@ Yet $\delta_p$ breaks on two fronts needed for Fermat's Last Theorem:
 \end{enumerate}
 Both defects share one cure: replace $x^p$ by a multiplicative lift that \emph{preserves valuations} on all of~$\Qpbar$.
 
-\subsection{Fontaine's \texorpdfstring{$A_{\mathrm{inf}}/(\xi^2)$}{A\_inf/(xi\^{}2)} as a black box}
+\subsection{Arithmetic dual numbers \texorpdfstring{$A_2$}{A\_2} as a black box}
 
-Write $\OO_{\Cp} := \{z \in \Cp : |z|_p \le 1\}$ for the ring of integers of~$\Cp$. Constructing Fontaine's period ring $A_{\mathrm{inf}} = W(\OO_{\Cp}^\flat)$ from scratch—via the characteristic-$p$ tilt $\OO_{\Cp}^\flat := \varprojlim_{x \mapsto x^p} \OO_{\Cp}$ of compatible $p$-power root sequences and its Witt vectors—would fill fifty pages of $p$-adic Hodge theory. We take its three algebraic properties modulo~$\xi^2$ as a transparent black box, then prove Chapter~2's jet axioms directly from them.
+Write $\OO_{\Cp} := \{z \in \Cp : |z|_p \le 1\}$ for the ring of integers of~$\Cp$. Instead of raising~$x$ to the $p$-th power, we attach to each $x \in \OO_{\Cp}$ a \emph{compatible $p$-th root tower}—a sequence $x^\flat = (x^{(0)}, x^{(1)}, \ldots)$ in~$\OO_{\Cp}$ starting at $x^{(0)} = x$ where each entry is a $p$-th root of the previous one, $(x^{(k+1)})^p = x^{(k)}$. Multiplying two root towers term-by-term gives a root tower for $x^{(0)} y^{(0)}$, forming a multiplicative collection $\OO_{\Cp}^\flat$ of compatible $p$-th root towers.
 
-\begin{theorem}[Fontaine's period ring $A_{\mathrm{inf}} / (\xi^2)$ (black box)]\label{thm:ainf-blackbox}
-Fix a prime~$p$, and define the multiplicative tilt monoid
+How do we turn these root towers into a ring? Think of ordinary $p$-adic integers~$\Z_p$: they are base-$p$ digit sequences with carries, and when we use multiplicative digits, adding two digits produces the exact Fermat-quotient carry polynomial from Lemma~\ref{lem:fermat-quotient}(a). \emph{Witt vectors} run that exact same base-$p$ carry algorithm with digits taken from compatible $p$-th root towers in~$\OO_{\Cp}^\flat$ instead of $\{0, \ldots, p - 1\}$. Conceptually this is undergraduate base-$p$ arithmetic with carries; checking that the carry polynomials are associative and distributive takes a few pages of mechanical polynomial bookkeeping, so we take its three resulting ring axioms~(A1)--(A3) as a clean black box and prove Chapter~2's jet axioms directly from them. (In $p$-adic geometry, this ring is the first-order truncation $A_{\mathrm{inf}} / (\xi^2)$ of Fontaine's ring, and the collection $\OO_{\Cp}^\flat$ of root towers is called the \emph{tilt}.)
+
+\begin{theorem}[Arithmetic dual numbers $A_2$ (black box)]\label{thm:ainf-blackbox}
+Fix a prime~$p$, and let
 \begin{align*}
   \OO_{\Cp}^\flat
   \;:=\; \bigl\{&x^\flat = (x^{(0)}, x^{(1)}, \ldots) \in \OO_{\Cp}^{\Z_{\ge 0}} \\
                 &: \bigl(x^{(k+1)}\bigr)^p = x^{(k)}\bigr\}
 \end{align*}
-with componentwise multiplication. There exist a commutative $\Z_p$-algebra $A_2 := A_{\mathrm{inf}} / (\xi^2)$, a distinguished element $\xi \in A_2$, a surjective $\Z_p$-algebra homomorphism $\theta \colon A_2 \to \OO_{\Cp}$, and a Teichm\"uller map $[\,\cdot\,] \colon \OO_{\Cp}^\flat \to A_2$ obeying:
+be the collection of compatible $p$-th root towers in~$\OO_{\Cp}$ under term-by-term multiplication. There exist a commutative $\Z_p$-algebra~$A_2$, a distinguished element $\xi \in A_2$, a surjective $\Z_p$-algebra homomorphism $\theta \colon A_2 \to \OO_{\Cp}$, and a \emph{root-tower lift} (classically, the \emph{Teichm\"uller lift}) $[\,\cdot\,] \colon \OO_{\Cp}^\flat \to A_2$ obeying:
 \begin{enumerate}[label=\textup{(A\arabic*)},leftmargin=2.4em,itemsep=1pt]
-  \item \emph{Square-zero kernel:} $\ker(\theta) = \xi A_2$ with $\xi^2 = 0$, $p$ is a non-zerodivisor in~$A_2$, and $a \mapsto \xi\tilde{a}$ (for any lift $\tilde{a} \in A_2$ of~$a$) gives an isomorphism $\OO_{\Cp} \xrightarrow{\sim} \xi A_2$.
-  \item \emph{Multiplicative Teichm\"uller lift:} $[0^\flat] = 0$, $[1^\flat] = 1$, $[x^\flat y^\flat] = [x^\flat][y^\flat]$, and $\theta([x^\flat]) = x^{(0)}$.
-  \item \emph{Prime-generator identity:} Fixing a compatible root sequence $p^\flat = (p, p^{1/p}, p^{1/p^2}, \ldots) \in \OO_{\Cp}^\flat$, we have
+  \item \emph{Square-zero kernel:} $\ker(\theta) = \xi A_2$ with $\xi^2 = 0$, $p$ cancels freely in~$A_2$ ($p a = 0 \implies a = 0$), and $a \mapsto \xi\tilde{a}$ (for any lift $\tilde{a} \in A_2$ of~$a$) gives an isomorphism $\OO_{\Cp} \xrightarrow{\sim} \xi A_2$.
+  \item \emph{Multiplicative root-tower lift:} $[0^\flat] = 0$, $[1^\flat] = 1$, $[x^\flat y^\flat] = [x^\flat][y^\flat]$, and $\theta([x^\flat]) = x^{(0)}$.
+  \item \emph{Prime-generator identity:} Fixing a compatible $p$-th root tower $p^\flat = (p, p^{1/p}, p^{1/p^2}, \ldots) \in \OO_{\Cp}^\flat$, we have
   \begin{equation}\label{eq:xi-def}
     \xi \;=\; p - [p^\flat] \qquad\text{in } A_2.
   \end{equation}
@@ -228,7 +230,7 @@ Inverting~$p$ produces the $\Qp$-algebra $B_2 := A_2[1 / p]$, containing~$A_2$ b
 \end{equation}
 (since $A_2 \cap \ker(\theta) = \xi A_2 \cong \OO_{\Cp}$). Finally, $[p^\flat] = p(1 - \xi / p)$ is invertible in~$B_2$, with inverse $[p^\flat]^{-1} = p^{-1}(1 + \xi / p)$ because $\xi^2 = 0$.
 
-\subsection{The Fontaine \texorpdfstring{$p$}{p}-adic jet}
+\subsection{Constructing the \texorpdfstring{$p$}{p}-adic jet from \texorpdfstring{$A_2$}{A\_2}}
 
 First we lift $\Qpbar$ canonically as a $\Qp$-algebra into~$B_2$ by one-step Taylor expansion.
 
@@ -253,13 +255,13 @@ Test Lemma~\ref{lem:canonical-lift} on $\alpha = \sqrt{p}$ ($f(T) = T^2 - p$, $f
 \]
 Its $\xi$-coefficient $D(\sqrt{p}) = \frac{1}{2\sqrt{p}}$ has size $p^{1/2 + v_p(2)}$, reproducing Chapter~2's Lemma~\ref{lem:jet-sqrt} and its exact $p = 2$ tax!
 
-Now write $\OO_{\Qpbar} := \Qpbar \cap \OO_{\Cp}$ and build a Teichm\"uller section $\sigma \colon \Qpbar \to B_2$: set $\sigma(0) := 0$, and for $x \in \Qpbar \setminus \{0\}$, pick an integer $m \ge 0$ with $p^m x \in \OO_{\Qpbar}$ (taking $m = 0$ if $|x|_p \le 1$, and choosing $p^\flat$ itself for $x = p$), pick any compatible $p$-power root sequence $(p^m x)^\flat \in \OO_{\Cp}^\flat$, and set
+Now write $\OO_{\Qpbar} := \Qpbar \cap \OO_{\Cp}$ and build a root-tower lift $\sigma \colon \Qpbar \to B_2$: set $\sigma(0) := 0$, and for $x \in \Qpbar \setminus \{0\}$, pick an integer $m \ge 0$ with $p^m x \in \OO_{\Qpbar}$ (taking $m = 0$ if $|x|_p \le 1$, and choosing $p^\flat$ itself for $x = p$), pick any compatible $p$-th root tower $(p^m x)^\flat \in \OO_{\Cp}^\flat$, and set
 \begin{equation}\label{eq:sigma-def}
   \sigma(x) \;:=\; [p^\flat]^{-m}\bigl[(p^m x)^\flat\bigr] \;\in\; B_2.
 \end{equation}
-Because compatible $p$-power roots are unique only up to $p$-power roots of unity, $\sigma$ is non-canonical and fails to be strictly multiplicative by a root-of-unity factor—generating~\eqref{eq:jet-mul} on the nose!
+Because compatible $p$-th root towers are unique only up to $p$-power roots of unity, $\sigma$ is non-canonical and fails to be strictly multiplicative by a root-of-unity factor—generating~\eqref{eq:jet-mul} on the nose!
 
-\begin{proposition}[The Fontaine jet satisfies Chapter~2's axioms]\label{prop:ainf-jet}
+\begin{proposition}[The $A_2$ jet satisfies Chapter~2's axioms]\label{prop:ainf-jet}
 Define $D \colon \Qpbar \to \Cp$ by $\iota(x) - \sigma(x) = \xi\,D(x)$ in $\xi B_2 \cong \Cp$. Then:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
   \item $D$ is a $p$-adic jet (Definition~\ref{def:jet}), obeying~\eqref{eq:jet-add} and~\eqref{eq:jet-mul} for all $x, y \in \Qpbar$.
@@ -268,7 +270,7 @@ Define $D \colon \Qpbar \to \Cp$ by $\iota(x) - \sigma(x) = \xi\,D(x)$ in $\xi B
 \end{proposition}
 
 \begin{proof}
-\emph{Game plan.} Show that $\sigma(xy)$ differs from $\sigma(x)\sigma(y)$ by a root-of-unity sequence in $\OO_{\Cp}^\flat$ to prove~\eqref{eq:jet-mul}, then factor out $\max(|x|_p, |y|_p)$ and combine that defect with the integral carry in~$\xi A_2$ to prove~\eqref{eq:jet-add}.
+\emph{Game plan.} Show that $\sigma(xy)$ differs from $\sigma(x)\sigma(y)$ by a root-of-unity tower in $\OO_{\Cp}^\flat$ to prove~\eqref{eq:jet-mul}, then factor out $\max(|x|_p, |y|_p)$ and combine that defect with the integral carry in~$\xi A_2$ to prove~\eqref{eq:jet-add}.
 
 Since $\theta(\iota(x)) = x = \theta(\sigma(x))$, $D(x) \in \Cp$ is well-defined with $D(0) = 0$.
 
@@ -308,28 +310,28 @@ Since $1 + \sigma(u) - \sigma(1 + u) \in \xi A_2$,~\eqref{eq:a2-saturation} boun
   \linethickness{0.8pt}
   \put(4,34){\framebox(52,24){$\Qpbar$}}
   \put(114,66){\framebox(156,32){}}
-  \put(192,88){\makebox(0,0){\footnotesize $B_2 = A_{\mathrm{inf}}[1/p] / (\xi^2)$}}
+  \put(192,88){\makebox(0,0){\footnotesize $B_2 = A_2[1/p]$}}
   \put(192,75){\makebox(0,0){\scriptsize $\iota(x) - \sigma(x) = \xi\,D(x)$}}
   \put(158,6){\framebox(68,24){$\Cp$}}
   \linethickness{0.9pt}
   \put(56,54){\vector(3,2){57}}
   \put(78,79){\makebox(0,0){\scriptsize $\Qp$-lift $\iota$}}
   \put(56,44){\vector(2,1){57}}
-  \put(92,48){\makebox(0,0){\scriptsize Teich.\ $\sigma$}}
+  \put(112,48){\makebox(0,0){\scriptsize root-tower lift $\sigma$}}
   \put(56,38){\vector(4,-1){101}}
   \put(92,18){\makebox(0,0){\scriptsize inclusion}}
   \put(192,66){\vector(0,-1){36}}
   \put(198,54){\makebox(0,0)[l]{\scriptsize $\theta$}}
   \put(198,42){\makebox(0,0)[l]{\scriptsize $\ker\theta = \xi B_2$}}
-  \put(138,-5){\makebox(0,0){\footnotesize \textit{Two lifts of $\Qpbar$ into $B_2$: $\iota$ is a $\Qp$-algebra map,}}}
+  \put(138,-5){\makebox(0,0){\footnotesize \textit{Two lifts into $B_2 = A_2[1/p]$: $\Qp$-algebra map $\iota$ and root-tower lift $\sigma$;}}}
   \put(138,-16){\makebox(0,0){\footnotesize \textit{$\sigma$ is nearly multiplicative, and $\iota - \sigma = \xi\,D$ differentiates~$p$}}}
 \end{picture}
 \end{center}
 
-On Anchor~1 ($p = 5$), Proposition~\ref{prop:ainf-jet}(b) gives $D(5) = 1$ ($|D(5)|_5 = 1$, $d = 0$) and $D(125) = 75 - 125\eta$ ($|D(125)|_5 = 5^{-2}$, $d = 2\log 5$), independent of which root sequence $\sigma$ was chosen. That non-canonicity is why Definition~\ref{def:jet} quantifies $J(s;\, c / \log p,\allowbreak\, d / \log p)$ over \emph{all} jets~$D$: any bound deduced from~\eqref{eq:jet-add}--\eqref{eq:jet-mul} controls every Fontaine lift automatically.
+On Anchor~1 ($p = 5$), Proposition~\ref{prop:ainf-jet}(b) gives $D(5) = 1$ ($|D(5)|_5 = 1$, $d = 0$) and $D(125) = 75 - 125\eta$ ($|D(125)|_5 = 5^{-2}$, $d = 2\log 5$), independent of which root-tower lift $\sigma$ was chosen. That non-canonicity is why Definition~\ref{def:jet} quantifies $J(s;\, c / \log p,\allowbreak\, d / \log p)$ over \emph{all} jets~$D$: any bound deduced from~\eqref{eq:jet-add}--\eqref{eq:jet-mul} controls every such lift automatically.
 
-\begin{intuition}[Why $A_{\mathrm{inf}}/(\xi^2)$ is the arithmetic dual numbers]
-Ordinary dual numbers $R[\varepsilon]/(\varepsilon^2)$ carry a canonical additive section, forcing $\partial(\Z) = 0$. Replacing~$\varepsilon$ by $\xi = p - [p^\flat]$ ($\xi^2 = 0$) splits $\Qpbar$ into two distinct lifts—ring lift~$\iota$ and Teichm\"uller lift~$\sigma$—whose difference $\xi\,D(x)$ differentiates~$p$ while keeping exact valuation control even on ramified roots like $\sqrt{p}$.
+\begin{intuition}[Why $A_2$ acts as the arithmetic dual numbers]
+Ordinary dual numbers $R[\varepsilon]/(\varepsilon^2)$ carry a canonical additive section, forcing $\partial(\Z) = 0$. Replacing~$\varepsilon$ by $\xi = p - [p^\flat]$ ($\xi^2 = 0$) splits $\Qpbar$ into two distinct lifts—ring lift~$\iota$ and root-tower lift~$\sigma$—whose difference $\xi\,D(x)$ differentiates~$p$ while keeping exact valuation control even on ramified roots like $\sqrt{p}$.
 \end{intuition}
 
 %------------------------------------------------------------------------------
@@ -347,7 +349,7 @@ Fix a finite place $v \mid p$, a nonzero $x = (x_0, x_1) \in \OO_K^2$, and a fla
     \bigl(\operatorname{pivot}_F(x),\; \operatorname{cross}_F(x)\bigr)
     \;=\; \operatorname{pivot}_F(x)\cdot\bigl(1,\; s\bigr),
   \end{equation}
-  where $s = \operatorname{slope}_F(x) \in \OO_v$ obeys $|\iota_v(s)|_p \le e^{-c}$ and $|D(\iota_v(s))|_p \le e^{-d}$ for our Fontaine jet~$D$.
+  where $s = \operatorname{slope}_F(x) \in \OO_v$ obeys $|\iota_v(s)|_p \le e^{-c}$ and $|D(\iota_v(s))|_p \le e^{-d}$ for our two-layer jet~$D$.
 \end{enumerate}
 \end{lemma}
 
@@ -362,7 +364,7 @@ Now lift $s_v := \iota_v(s)$ into $B_2$: $\iota(s_v) = \sigma(s_v) + \xi\,D(s_v)
   &\iota(s_v)(a_0 + \xi a_1) \\
   &\qquad \;=\; \sigma(s_v) a_0 + \xi\bigl(D(s_v)\,\theta(a_0) + s_v a_1\bigr).
 \end{align*}
-On the two $\Cp$-layers $(\theta(a_0),\, a_1)^T$ (noting that in Teichm\"uller coordinates $a_0 = \sigma(x_0)$, the multiplicative defect $-\eta_{s_v, x_0} s_v$ from~\eqref{eq:sigma-mul-defect} shifts the lower-left entry by at most $|s_v|_p \le e^{-c} \le e^{-d}$, preserving the bound $|b|_p \le e^{-d}$ below), multiplication by $\iota(s_v)$ is governed by the $2 \times 2$ lower-triangular \emph{two-layer jet matrix}
+On the two $\Cp$-layers $(\theta(a_0),\, a_1)^T$ (noting that in root-tower coordinates $a_0 = \sigma(x_0)$, the multiplicative defect $-\eta_{s_v, x_0} s_v$ from~\eqref{eq:sigma-mul-defect} shifts the lower-left entry by at most $|s_v|_p \le e^{-c} \le e^{-d}$, preserving the bound $|b|_p \le e^{-d}$ below), multiplication by $\iota(s_v)$ is governed by the $2 \times 2$ lower-triangular \emph{two-layer jet matrix}
 \begin{equation}\label{eq:two-layer-matrix}
   T_s \;:=\; \begin{pmatrix} s_v & 0 \\ D(s_v) & s_v \end{pmatrix}.
 \end{equation}
@@ -407,14 +409,14 @@ Notice that Lemma~\ref{lem:smith-two-layer} still works when $d < 0$ (as at $p =
 Meanwhile, restoring the peeled common factor $\operatorname{pivot}_F(x)$ from~\eqref{eq:flag-peel} multiplies \emph{both} layers by its $2 \times 2$ matrix $T_{\mathrm{piv}}$, whose determinant is $\operatorname{pivot}_F(x)^2$. By Lemma~\ref{lem:unimodular-peeling}(b), $-\log|\det T_{\mathrm{piv}}|_v = 2\delta_v$—producing the exact factor of~$2$ in $+2\operatorname{width}(I)\,\delta_v$!
 
 \begin{intuition}[How a $2 \times 2$ Smith matrix creates shifts $(d,\; 2c - d)$]
-Lifting~$s$ to $A_{\mathrm{inf}}/(\xi^2)$ replaces the $1 \times 1$ scalar~$s$ by $T_s = \bigl(\begin{smallmatrix} s & 0 \\ D(s) & s \end{smallmatrix}\bigr)$, whose determinant~$s^2$ splits total valuation~$2c$ into two Smith shifts $k_1 \ge d$ and $k_2 = 2c - k_1$. A simple prime ($d = 0$) puts a unit in the lower-left corner and zeroes out Layer~1 ($k_1 = 0$); an $n$-th power contracts both layers strongly.
+Lifting~$s$ to~$A_2$ replaces the $1 \times 1$ scalar~$s$ by $T_s = \bigl(\begin{smallmatrix} s & 0 \\ D(s) & s \end{smallmatrix}\bigr)$, whose determinant~$s^2$ splits total valuation~$2c$ into two Smith shifts $k_1 \ge d$ and $k_2 = 2c - k_1$. A simple prime ($d = 0$) puts a unit in the lower-left corner and zeroes out Layer~1 ($k_1 = 0$); an $n$-th power contracts both layers strongly.
 \end{intuition}
 
 %------------------------------------------------------------------------------
 \section{The Three-Piece Gain Integral \texorpdfstring{$\psi_F(I)$}{psi\_F(I)} and Local Transfer}
 %------------------------------------------------------------------------------
 
-Now read our two Smith-diagonalized layers $\operatorname{diag}(\lambda_1, \lambda_2)$ through Chapter~8's frequency window of weight~$w$. On one layer,~\eqref{eq:layer1-integrand} saved $\min(w, k / u)$ against the projective baseline $w / 2$. Replicating the same window across \emph{both} layers of $A_{\mathrm{inf}} / (\xi^2)$ saves $\min(w, k_1 / u)$ on Layer~1 and $\min(w, k_2 / u)$ on Layer~2 against the doubled baseline $2(w / 2) = w$—and a three-line identity turns their difference into~\eqref{eq:psi}!
+Now read our two Smith-diagonalized layers $\operatorname{diag}(\lambda_1, \lambda_2)$ through Chapter~8's frequency window of weight~$w$. On one layer,~\eqref{eq:layer1-integrand} saved $\min(w, k / u)$ against the projective baseline $w / 2$. Replicating the same window across \emph{both} layers of~$A_2$ saves $\min(w, k_1 / u)$ on Layer~1 and $\min(w, k_2 / u)$ on Layer~2 against the doubled baseline $2(w / 2) = w$—and a three-line identity turns their difference into~\eqref{eq:psi}!
 
 \begin{lemma}[From two Smith shifts to the three-piece integrand]\label{lem:three-piece-identity}
 For all $w, k_1, k_2 \in \R$ with $k_1 \le k_2$ and every $u > 0$,

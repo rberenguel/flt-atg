@@ -6,7 +6,7 @@ Working directly with raw placed tensors feels like writing assembly code. Chapt
 
 Why do we need this upgrade before Part~III? In Diophantine approximation, $p$-adic observables form a precision tower modulo $p, p^2, p^3, \ldots$: knowing a residue modulo~$p^m$ determines every coarser residue modulo~$p^k$ ($k \le m$). Yet Chapter~5's full-plane wire $D_{\{x, y\}}(q)$ is symmetric—copying between $x$ and~$y$ costs $\|x - y\|_2 \log q$ either way. We want a planar geometry where copying \emph{downward} (to lower precision) costs \emph{zero}, while copying \emph{upward} carries a clean linear price.
 
-We cross this bridge in four steps: angular sectors and polar-cone backing, separating bodies and cone costs, the four cone-cost and information-theoretic laws via $\operatorname{soft}_W$ thermodynamics, and multinomial tensor powers linking Anchor~1 to Shannon entropy and launching Part~III.
+We cross this bridge in four steps: angular sectors and shadow-cone backing, separating bodies and cone costs, the four cone-cost and information-theoretic laws via $\operatorname{soft}_W$ thermodynamics, and multinomial tensor powers linking Anchor~1 to Shannon entropy and launching Part~III.
 
 %------------------------------------------------------------------------------
 \section{Making Downward Copying Free: Angular Sectors}
@@ -16,10 +16,10 @@ On the full plane, Cauchy's formula~\eqref{eq:mean-width} averages $h_S(u) = \ma
 
 To make downward moves free without leaving~$\R^2$, we place a backing pair far below the origin so that every downward direction is saturated at infinity and only a chosen upper arc~$I$ still registers finite moves.
 
-\begin{definition}[Angular sector, polar cone, and sector width]\label{def:angular-sector}
+\begin{definition}[Angular sector, shadow cone, and sector width]\label{def:angular-sector}
 Fix $e = (0, 1)$. An \emph{angular sector} is a closed arc $I = [\alpha, \beta]$ of positive length ($0 < \alpha < \beta < \pi$) inside the open upper semicircle $\{u = (\cos\theta, \sin\theta) \in S^1 : u \cdot e > 0\}$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
-  \item Its \emph{polar cone} is $I^\circ := \{w \in \R^2 : u \cdot w \le 0 \text{ for all } u \in I\}$, spanned by the unit rays $w_- = (-\sin\beta, \cos\beta)$ and $w_+ = (\sin\alpha, -\cos\alpha)$. For $r > 0$, set the \emph{backing pair} $K_r(I) := \{r w_-, r w_+\}$.
+  \item Its \emph{shadow cone} (also called the \emph{polar cone}) $I^\circ := \{w \in \R^2 : u \cdot w \le 0 \text{ for all } u \in I\}$ consists of all directions pointing away from every ray in~$I$, spanned by the unit rays $w_- = (-\sin\beta, \cos\beta)$ and $w_+ = (\sin\alpha, -\cos\alpha)$. For $r > 0$, set the \emph{backing pair} $K_r(I) := \{r w_-, r w_+\}$.
   \item For every finite \emph{nonempty} $S \subset \R^2$, its \emph{sector-restricted width} is
   \begin{equation}\label{eq:sector-width}
     W_I(S) \;:=\; \frac{1}{2}\int_I h_S(\cos\theta, \sin\theta)\, d\theta,
@@ -46,7 +46,7 @@ Let $I = [\alpha, \beta] \subset (0, \pi)$ and let $S \subset \R^2$ be finite an
 
 Write $v = (\cos\phi, \sin\phi)$ and $M = \max_{x \in S}\|x\|_2$. Since $|\max(a, b) - \max(a, c)| \le |b - c|$, we have $|\delta_r(v)| \le |h_S(v)| \le M$. Also $v \cdot w_- = \sin(\phi - \beta)$ and $v \cdot w_+ = \sin(\alpha - \phi)$; set $m(v) := \max(v \cdot w_-, v \cdot w_+)$, so $h_{K_r(I)}(v) = r m(v)$.
 
-If $\phi \in (\alpha, \beta)$, both $\phi - \beta$ and $\alpha - \phi$ lie in $(-\pi, 0)$ (as $\beta - \alpha < \pi$), so $m(v) < 0$. Then $h_{K_r(I) \cup \{0\}}(v) = 0$, while $h_{K_r(I) \cup S}(v) = \max(r m(v), h_S(v))$ is nonincreasing in~$r$ and equals $h_S(v)$ for all $r \ge M / |m(v)|$. If $\phi \notin [\alpha, \beta] \pmod{2\pi}$, the arcs $(\beta, \beta + \pi)$ and $(\alpha + \pi, \alpha + 2\pi)$ overlap and cover $S^1 \setminus [\alpha, \beta]$ (as $\alpha < \beta$), so $m(v) > 0$. Then $h_{K_r(I) \cup \{0\}}(v) = r m(v)$ and $\delta_r(v) = \max(0, h_S(v) - r m(v))$ is nonincreasing in~$r$ and equals~$0$ for all $r \ge M / m(v)$. At the two boundary angles $\phi \in \{\alpha, \beta\}$ (measure~$0$), $m(v) = 0$ and $\delta_r(v) = \max(0, h_S(v))$ is constant in~$r$. Integrating $\frac{1}{2}\delta_r(v)$ over~$S^1$ and applying dominated convergence gives~\eqref{eq:backing-limit}.
+If $\phi \in (\alpha, \beta)$, both $\phi - \beta$ and $\alpha - \phi$ lie in $(-\pi, 0)$ (as $\beta - \alpha < \pi$), so $m(v) < 0$. Then $h_{K_r(I) \cup \{0\}}(v) = 0$, while $h_{K_r(I) \cup S}(v) = \max(r m(v), h_S(v))$ is nonincreasing in~$r$ and equals $h_S(v)$ for all $r \ge M / |m(v)|$. If $\phi \notin [\alpha, \beta] \pmod{2\pi}$, the arcs $(\beta, \beta + \pi)$ and $(\alpha + \pi, \alpha + 2\pi)$ overlap and cover $S^1 \setminus [\alpha, \beta]$ (as $\alpha < \beta$), so $m(v) > 0$. Then $h_{K_r(I) \cup \{0\}}(v) = r m(v)$ and $\delta_r(v) = \max(0, h_S(v) - r m(v))$ is nonincreasing in~$r$ and equals~$0$ for all $r \ge M / m(v)$. At the two boundary angles $\phi \in \{\alpha, \beta\}$ (measure~$0$), $m(v) = 0$ and $\delta_r(v) = \max(0, h_S(v))$ is constant in~$r$. Integrating $\frac{1}{2}\delta_r(v)$ over~$S^1$ and applying dominated convergence (passing the limit inside the integral under the uniform bound $|\delta_r| \le M$) gives~\eqref{eq:backing-limit}.
 \end{proof}
 
 Why must $S$ be nonempty? When $S = \emptyset$, $K_r(I)$ is just a segment of half-perimeter $2r\cos\frac{\beta-\alpha}{2}$, so subtracting $W(K_r(I) \cup \{0\})$ yields $r(\cos\frac{\beta-\alpha}{2} - 1) \to -\infty$. At least one finite point is needed to anchor the cap against the retreating backing rays.
@@ -55,7 +55,7 @@ Why must $S$ be nonempty? When $S = \emptyset$, $K_r(I)$ is just a segment of ha
 For $I = [\alpha, \beta] \subset (0, \pi)$ and finite nonempty sets $S, T, U \subset \R^2$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
   \item $W_I$ is monotone ($S \subseteq T \implies W_I(S) \le W_I(T)$), positively homogeneous ($W_I(t S) = t\, W_I(S)$ for $t > 0$), additive on adjacent sectors ($W_{I_1 \cup I_2} = W_{I_1} + W_{I_2}$), and shifts linearly: $W_I(S + v) = W_I(S) + \frac{1}{2}\int_I (u \cdot v)\, d\theta$.
-  \item \emph{Submodularity:} Whenever $S \subseteq U$,
+  \item \emph{Diminishing returns (submodularity):} Adding a set~$T$ costs less when you already have a larger base $U \supseteq S$:
   \begin{equation}\label{eq:sector-submod}
     W_I(U \cup T) - W_I(U)
     \;\le\; W_I(S \cup T) - W_I(S).
@@ -74,13 +74,13 @@ For $I = [\alpha, \beta] \subset (0, \pi)$ and finite nonempty sets $S, T, U \su
 \end{lemma}
 
 \begin{proof}
-\emph{Game plan.} Parts~(a) and~(d) integrate $h_S(u)$ directly; part~(b) integrates an elementary inequality for~$\max$; part~(c) combines continuity of~$h_S$ with hyperplane separation.
+\emph{Game plan.} Parts~(a) and~(d) integrate $h_S(u)$ directly; part~(b) integrates an elementary inequality for~$\max$; part~(c) combines continuity of~$h_S$ with a separating line in~$\R^2$.
 
 \textbf{(a), (d)} Every identity follows pointwise on~$I$; for $\{0, h e\}$, $h_{\{0, h e\}}(u) = \max(0, h(u \cdot e))$ vanishes when $h \le 0$ and equals $h(u \cdot e)$ when $h > 0$ since $u \cdot e > 0$ on~$I$.
 
 \textbf{(b)} For reals $a \le b$ and~$c$, checking $c \le a$, $a \le c \le b$, and $b \le c$ gives $\max(b, c) - b \le \max(a, c) - a$. Setting $a = h_S(u) \le b = h_U(u)$, $c = h_T(u)$ and integrating over~$I$ proves~\eqref{eq:sector-submod}.
 
-\textbf{(c)} Any $a = s + w \in \operatorname{conv}(S) + I^\circ$ obeys $u \cdot a \le h_S(u)$ on~$I$. Conversely, $\operatorname{conv}(S) + I^\circ$ is closed and convex; if $a \notin \operatorname{conv}(S) + I^\circ$, hyperplane separation gives $u_0 \in S^1$ with $u_0 \cdot a > \sup_{s \in S, w \in I^\circ}(u_0 \cdot s + u_0 \cdot w)$. Finiteness on the cone~$I^\circ$ forces $u_0 \cdot w \le 0$ for all $w \in I^\circ$, hence $u_0 \in I$ (as $\beta - \alpha < \pi$) and $u_0 \cdot a > h_S(u_0)$. Finally, $h_{S \cup T} - h_S = \max(0, h_T - h_S) \ge 0$ is continuous on~$I$, so its integral vanishes iff $h_T \le h_S$ on~$I$.
+\textbf{(c)} Any $a = s + w \in \operatorname{conv}(S) + I^\circ$ obeys $u \cdot a \le h_S(u)$ on~$I$. Conversely, $\operatorname{conv}(S) + I^\circ$ is closed and convex; if $a \notin \operatorname{conv}(S) + I^\circ$, hyperplane separation (drawing a separating line between a point and a closed convex set in~$\R^2$) gives a unit normal $u_0 \in S^1$ with $u_0 \cdot a > \sup_{s \in S, w \in I^\circ}(u_0 \cdot s + u_0 \cdot w)$. Finiteness on the cone~$I^\circ$ forces $u_0 \cdot w \le 0$ for all $w \in I^\circ$, hence $u_0 \in I$ (as $\beta - \alpha < \pi$) and $u_0 \cdot a > h_S(u_0)$. Finally, $h_{S \cup T} - h_S = \max(0, h_T - h_S) \ge 0$ is continuous on~$I$, so its integral vanishes iff $h_T \le h_S$ on~$I$.
 \end{proof}
 
 \paragraph{Revisiting Anchor~3 inside an angular sector.}
@@ -319,7 +319,7 @@ Let $\Pi$ be any tensor functional over~$k$ ($H$ or $P_\lambda$). For typed envi
 \begin{proof}
 \emph{Game plan.} Collect Lemma~\ref{lem:prod-atom} for~(i)--(ii), combine atomic Shannon tapping with Gibbs's inequality for~(iii), and sandwich~(iv) between Proposition~\ref{prop:workhorse}(4) and zero sector-width increment.
 
-Parts~(i) and~(ii) are Lemma~\ref{lem:prod-atom}. For~(iii) on $b = \mathrm{tap}_S(\mathrm{id})$ in $\mathrm{atom}(I, X)$, Proposition~\ref{prop:atomic-shannon} and Lemma~\ref{lem:gibbs} yield~\eqref{eq:cross-entropy-rule} directly. (For general separating bodies~$b$ and typed products $A = \prod_j \mathrm{atom}(I_j, X_j)$, the polar-cone inclusions $I_j \subseteq I \implies I^\circ \subseteq I_j^\circ$ nest the backing rays of~$I$ inside each coordinate's backing cone, and propagating Kraft--H\"older~\eqref{eq:kraft-holder} across tensor powers yields~\eqref{eq:cross-entropy-rule} in full generality, which we take as an established tool.)
+Parts~(i) and~(ii) are Lemma~\ref{lem:prod-atom}. For~(iii) on $b = \mathrm{tap}_S(\mathrm{id})$ in $\mathrm{atom}(I, X)$, Proposition~\ref{prop:atomic-shannon} and Lemma~\ref{lem:gibbs} yield~\eqref{eq:cross-entropy-rule} directly. (For general separating bodies~$b$ and typed products $A = \prod_j \mathrm{atom}(I_j, X_j)$, the shadow-cone inclusions $I_j \subseteq I \implies I^\circ \subseteq I_j^\circ$ nest the backing rays of~$I$ inside each coordinate's backing cone, and propagating Kraft--H\"older~\eqref{eq:kraft-holder} across tensor powers yields~\eqref{eq:cross-entropy-rule} in full generality, which we take as an established tool.)
 
 For~(iv), Proposition~\ref{prop:workhorse}(4) gives $\Pi(T_r(b + \mathrm{tap}_T(f))) \ge \Pi(T_r(b))$ for every~$r$, hence $\operatorname{cost}_A(b + \mathrm{tap}_T(f)) \ge \operatorname{cost}_A(b)$. Conversely, $T \subseteq \operatorname{hull}_I(S)$ gives $W_I(S \cup T) - W_I(S) = 0$ by Lemma~\ref{lem:sector-width-props}(c), so~\eqref{eq:cross-entropy-rule} with $c(y) = \log|\operatorname{im} f|$ forces the reverse inequality.
 \end{proof}
@@ -550,7 +550,7 @@ Let $b$ be a separating algebraic-integer body on~$A$, let $b' = b + \mathrm{tap
 \begin{proof}
 \emph{Game plan.} Cancel the common baseline~$B_r(A)$ between $H$ and~$P_\lambda$, apply Theorem~\ref{thm:simultaneous} and~\eqref{eq:recording-diff} using $h_\infty(T_r(b')) = h_\infty(T_r(b)) = h_\infty(b)$, and pass along $r = n \to \infty$ via Fatou's lemma.
 
-\textbf{(i)} For every $n \in \mathbb{N}$, $g_n := H(T_n(b)) - P_\lambda(T_n(b)) \ge 0$ pointwise and $\sum_p \mathbb{E}_{\lambda, p}[g_n] \le \lambda h_\infty(b)$ by~\eqref{eq:adelic-comparison}. Canceling the identical baseline $B_n(A)$ gives $g_n \to \operatorname{cost}_A^H(b) - \operatorname{cost}_A^{P_\lambda}(b)$ pointwise as $n \to \infty$; Fatou's lemma yields~\eqref{eq:cone-adelic-comp}.
+\textbf{(i)} For every $n \in \mathbb{N}$, $g_n := H(T_n(b)) - P_\lambda(T_n(b)) \ge 0$ pointwise and $\sum_p \mathbb{E}_{\lambda, p}[g_n] \le \lambda h_\infty(b)$ by~\eqref{eq:adelic-comparison}. Canceling the identical baseline $B_n(A)$ gives $g_n \to \operatorname{cost}_A^H(b) - \operatorname{cost}_A^{P_\lambda}(b)$ pointwise as $n \to \infty$; Fatou's lemma (for nonnegative functions, the sum/average of pointwise limits never exceeds the limit of the averages) yields~\eqref{eq:cone-adelic-comp}.
 
 \textbf{(ii)} At each $n \in \mathbb{N}$, $c_{\Pi, n} := \Pi(T_n(b')) - \Pi(T_n(b)) \to \Delta c_\Pi$ (again canceling $B_n(A)$), and $h_\infty(T_n(b')) = h_\infty(T_n(b)) = h_\infty(b)$. Applying~\eqref{eq:recording-diff} once directly to the pair $(T_n(b), T_n(b'))$ gives $\sum_p \mathbb{E}_{\lambda, p}|c_{P_\lambda, n} - c_{H, n}| \le \lambda(h_\infty(T_n(b)) + h_\infty(T_n(b'))) = 2\lambda h_\infty(b)$, and Fatou's lemma as $n \to \infty$ yields~\eqref{eq:cone-recording-diff}.
 \end{proof}

@@ -21,7 +21,7 @@ Fix the data of Theorem~\ref{thm:spectral}: a finite Galois, totally complex num
 Three obstacles stand between~\eqref{eq:ch10-bridge} and~\eqref{eq:spectral}:
 \begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
   \item \textbf{Calibrating an abstract cold price (Section~\ref{sec:bilinear-calibration}).} Strassen's cold price $C(t)$ (Chapter~7) is known only by axioms, not a closed-form formula. Yet~\eqref{eq:spectral} needs \emph{two} cold-price differences within~$\varepsilon$: a \emph{pure} test vs.\ its $\kappa$-discounted partner must match $\operatorname{width}(I)(j + 2\log q + 4\theta(q))$, while each \emph{mixed} flag-twisted test vs.\ the pure test must match $w_v S_v$. A hierarchical \emph{packet tree} locks both in together, leaving an \emph{old-slot backlog} of archived levels.
-  \item \textbf{Place-by-place flags and eliminating $C(\mathrm{discount}_\kappa(t)) - C(t)$ (Section~\ref{sec:neutral-substitution}).} Theorem~\ref{thm:window-pf} runs on \emph{one} global test~$t$, whereas Theorem~\ref{thm:spectral} aims at a different line $K\alpha_v$ at every $v \in S$. \emph{Neutral substitution} bridges this gap—and \emph{this is the exact place where balance~\eqref{eq:balance} ($\rho > \operatorname{width}(I)$) enters}, forcing height coercivity so two linearly independent $K$-rational auxiliary rows exist while a recession bound tames outside "cooling" primes.
+  \item \textbf{Place-by-place flags and eliminating $C(\mathrm{discount}_\kappa(t)) - C(t)$ (Section~\ref{sec:neutral-substitution}).} Theorem~\ref{thm:window-pf} runs on \emph{one} global test~$t$, whereas Theorem~\ref{thm:spectral} aims at a different line $K\alpha_v$ at every $v \in S$. \emph{Neutral substitution} bridges this gap—and \emph{this is the exact place where balance~\eqref{eq:balance} ($\rho > \operatorname{width}(I)$) enters}, forcing the weighted fee to grow without bound whenever any single line tries to hog all the weight (the convex-optimization property called \emph{coercivity}), so two linearly independent $K$-rational auxiliary rows exist, while a limiting-slope bound tames outside "cooling" primes.
   \item \textbf{Retiring the old-slot backlog (Section~\ref{sec:prime-backlog}).} Averaging neutral substitution across a wide range of auxiliary primes via the classical Prime Number Theorem (de la Vall\'ee Poussin, 1899—no Riemann Hypothesis) and Mertens's sums drives the amortized backlog cost to~$0$.
 \end{enumerate}
 
@@ -42,7 +42,7 @@ Because~$L$ includes two zero rows (putting $I_2$ inside $\Xi_\sigma = I_2 + (\s
 First, let us see why $\Xi_\sigma$ splits the archimedean fee into $\frac{1}{2}\log\det\Xi_\sigma$ (pure) and $\operatorname{fee}_{F_v}(\Xi_\sigma)$ (mixed).
 
 \begin{lemma}[Unimodular fee splitting on $\Xi_\sigma$]\label{lem:pure-mixed-fees}
-Let $\Xi$ be a $2 \times 2$ Hermitian positive-definite matrix and $F = (M, w, c, d)$ a unimodular flag with $M = \binom{\alpha}{\beta} \in \SL_2(\Z)$.
+Let $\Xi$ be a $2 \times 2$ conjugate-symmetric ($\Xi^* = \Xi$, i.e., \emph{Hermitian}) positive-definite matrix and $F = (M, w, c, d)$ a unimodular flag with $M = \binom{\alpha}{\beta} \in \SL_2(\Z)$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
   \item The ellipsoid $\{z \in \C^2 : z\,\Xi\,z^* \le 1\}$ has real $4$-volume $\frac{\pi^2}{2}(\det\Xi)^{-1}$, giving geometric-mean radius $R_{\mathrm{gm}} := (\det\Xi)^{-1/4}$ and two-layer log-volume height $\frac{1}{2}\log\det\Xi$.
   \item Projecting $\{z\,\Xi\,z^* \le 1\}$ onto $z \mapsto \alpha z^T$ produces a complex disk of radius $R_\alpha = \sqrt{\alpha \Xi^{-1} \alpha^T}$, whose log-ratio to $R_{\mathrm{gm}}$ is
@@ -71,7 +71,7 @@ Let $\Xi$ be a $2 \times 2$ Hermitian positive-definite matrix and $F = (M, w, c
 with equality when $z \propto \alpha\Xi^{-1}$. Hence $\max_{z\,\Xi\,z^* \le 1} |\alpha z^T| = \sqrt{\alpha\Xi^{-1}\alpha^T} = R_\alpha$. Taking $\log(R_\alpha / R_{\mathrm{gm}})$ gives~\eqref{eq:fee-ratio}, which omits~$\beta$ and cancels any scalar~$\lambda > 0$.
 \end{proof}
 
-Integrating Lemma~\ref{lem:pure-mixed-fees}(a) across~$I$ against Chapter~8's radial two-layer Gaussian sensor profile—where finite-field Segre saturation on pure tap tests supplies the sphere-volume constant $-\frac{1}{2}\log(2\pi e)$ inside $\theta(q)$ in~\eqref{eq:theta}—gives the pure archimedean fee budget
+Integrating Lemma~\ref{lem:pure-mixed-fees}(a) across~$I$ against Chapter~8's radial two-layer Gaussian sensor profile—where a direct product-of-ranks (tensor-saturation) bound on pure tap tests, known as \emph{Segre saturation}, supplies the sphere-volume constant $-\frac{1}{2}\log(2\pi e)$ inside $\theta(q)$ in~\eqref{eq:theta}—gives the pure archimedean fee budget
 \begin{equation}\label{eq:pure-fee-budget}
   \mathrm{fee}_{\mathrm{pure}}(I;\,\Xi)
   \;=\; \operatorname{width}(I)\,\bigl(j + 2\log q + 4\theta(q)\bigr),
@@ -104,7 +104,7 @@ One padding row shrinks the coordinate fees $S_{(1,0)}, S_{(0,1)}$ below $10^{-6
 
 \subsection{The packet tree and bottleneck selection}
 
-To bind Strassen's abstract cold price $C(\cdot)$ simultaneously to both~\eqref{eq:pure-fee-budget} and $w_v S_v$, we arrange candidate frequency scales into a \emph{packet tree} of depth $M \ge 1$ stepping exponentially per level. At level~$m$, earlier levels $0, \ldots, m - 1$ sit archived inside $P_m$ as an \emph{old-slot backlog} $\mathcal{B}_m$, while the fresh slot records the nonnegative pure discrepancy $\Delta_m^{\mathrm{pure}}$ and mixed discrepancies $\Delta_{m,v}^{\mathrm{mixed}}$ ($v \in S$). Move-cost, polarization, and taper bounds couple consecutive levels into a telescoping potential $\Phi_m$ whose global sweep $\Phi_M - \Phi_0 \le A_0$ is controlled by Segre saturation on pure tap tests.
+To bind Strassen's abstract cold price $C(\cdot)$ simultaneously to both~\eqref{eq:pure-fee-budget} and $w_v S_v$, we arrange candidate frequency scales into a \emph{packet tree} of depth $M \ge 1$ stepping exponentially per level. At level~$m$, earlier levels $0, \ldots, m - 1$ sit archived inside $P_m$ as an \emph{old-slot backlog} $\mathcal{B}_m$, while the fresh slot records the nonnegative pure discrepancy $\Delta_m^{\mathrm{pure}}$ and mixed discrepancies $\Delta_{m,v}^{\mathrm{mixed}}$ ($v \in S$). Move-cost, polarization, and taper bounds couple consecutive levels into a telescoping potential $\Phi_m$ whose total sweep $\Phi_M - \Phi_0 \le A_0$ across all packet-tree levels is capped by that same product-of-ranks tensor-saturation bound on pure tap tests.
 
 \begin{lemma}[Packet-tree bottleneck selection]\label{lem:packet-tree-bottleneck}
 Let $M \ge 1$, $A_0 \ge 0$, and $n_v \ge 0$ ($v \in S$ finite). Suppose $\Phi_0, \ldots, \Phi_M \in \R$ and $\Delta_m^{\mathrm{pure}}, \Delta_{m,v}^{\mathrm{mixed}} \ge 0$ ($0 \le m < M$) obey $\Phi_M - \Phi_0 \le A_0$ and
@@ -168,7 +168,7 @@ Summing over $0 \le m < M$ telescopes the upper bound to $\Phi_M - \Phi_0 \le A_
 \end{picture}
 \end{center}
 
-Taking the move-cost, polarization, taper, and Segre-saturation sweep bounds on~$C$ as a clean black box, Lemma~\ref{lem:packet-tree-bottleneck} delivers our first main engine:
+Taking the move-cost, polarization, taper, and tensor-saturation sweep bounds on~$C$ as a clean black box, Lemma~\ref{lem:packet-tree-bottleneck} delivers our first main engine:
 
 \begin{proposition}[Bilinear calibration with old-slot backlog]\label{prop:bilinear-calibration}
 Under the hypotheses of Theorem~\ref{thm:spectral}, fix $\varepsilon > 0$ and $\kappa > 0$. There exist constants $A_0, B_1 \ge 0$ (independent of tree depth~$M$, tolerance~$\varepsilon$, and prime cutoff~$X$) such that for every depth $M > A_0 / \varepsilon$, there are a calibrated pure packet $t_* = P_{m^*}$ and mixed flag twists $t_{*,v} = Q_{m^*,v}$ ($v \in S$), carrying an archived old-slot backlog $\mathcal{B}(t_*)$ of total weight bounded uniformly in~$M$ and~$\varepsilon$, such that:
@@ -188,7 +188,7 @@ Under the hypotheses of Theorem~\ref{thm:spectral}, fix $\varepsilon > 0$ and $\
       &\qquad \;\le\; \kappa\sum_{v \in S} n_v w_v S_v + \kappa\,\varepsilon.
     \end{aligned}
   \end{equation}
-  \item \emph{(Slope convergence)} The calibrated cold-price slope $\gamma_M$ on~$t_*$ approaches the asymptotic recession slope~$\gamma_0$ with $0 \le \gamma_0 - \gamma_M \le A_0 / M$.
+  \item \emph{(Slope convergence)} The calibrated cold-price slope $\gamma_M$ on~$t_*$ approaches the limiting large-scale slope~$\gamma_0$ (in convex analysis, the \emph{recession slope}) with $0 \le \gamma_0 - \gamma_M \le A_0 / M$.
   \item \emph{(Prime-level resonance rebate)} Writing $\mathcal{P}(X) := \{p \text{ prime} : p_0 < p \le X,\; p \text{ not lying under } S\}$ (for a fixed threshold $p_0$ depending only on $K, I, L, \{F_v\}$), the prime-$p$ resonance rebate $\mathcal{R}_p(t_*)$ of Proposition~\ref{prop:neutral-substitution} cancels the archived backlog $\mathcal{E}_{\mathrm{back}}(t_*)$ up to an $O(\kappa / \log p)$ per-prime interaction remainder, yielding the uniform bound
   \begin{equation}\label{eq:backlog-prime-decay}
     \begin{aligned}
@@ -231,7 +231,7 @@ Write $W := \sum_{v \in S} n_v w_v$ and $W(\ell) := \sum_{\operatorname{cross}_{
     &\text{for all } \ell \in \PP^1(K).
   \end{aligned}
 \end{equation}
-Stretching $\Xi_\sigma$ along any single line $\ell \in \PP^1(K)$ makes the weighted flag fee grow at slope at least~$\rho$, with a constant \emph{uniform} across all lines~$\ell$.
+Stretching $\Xi_\sigma$ along any single line $\ell \in \PP^1(K)$ makes the weighted flag fee grow without bound at slope at least~$\rho$—the \emph{coercivity} property that pulls rows off every single line—with a constant \emph{uniform} across all lines~$\ell$.
 
 \begin{lemma}[Uniform directional coercivity from balance]\label{lem:balance-coercivity}
 Assume~\eqref{eq:balance-restated} with $\rho > \operatorname{width}(I)$. There exists a constant $B \ge 0$ (depending only on $K, \{\Xi_\sigma\}, \{F_v\}_{v \in S}$, and independent of both~$T$ and~$\ell$) such that for every line $\ell = Kz \in \PP^1(K)$ and every $T \ge 0$, setting $\Xi_\sigma(T) := D_\sigma(T/2)\,\Xi_\sigma\,D_\sigma(T/2)$ (where $D_\sigma(T/2) = \operatorname{diag}(e^{T/2}, e^{-T/2})$ in an orthonormal basis $\{e_1, e_2\}$ of~$\C^2$ with $e_1 \in \sigma(\ell)$, keeping $\det\Xi_\sigma(T) = \det\Xi_\sigma$),
@@ -247,7 +247,7 @@ Picking a discount parameter $\delta_{\mathrm{disc}}$ in the nonempty interval
   \max\bigl(0,\; 2\operatorname{width}(I) - \rho\bigr)
   \;<\; \delta_{\mathrm{disc}} \;<\; \operatorname{width}(I),
 \end{equation}
-the net coercivity margin $\eta := \rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I) > 0$ is strictly positive.
+the net push-off margin $\eta := \rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I) > 0$ (our coercivity margin) is strictly positive.
 \end{lemma}
 
 \begin{proof}
@@ -269,13 +269,13 @@ Summing against $n_v w_v$ at~$\sigma$ yields slope $-\frac{1}{2}W(\ell_{0,\sigma
 Why does $\eta = \rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I) > 0$ prevent rank collapse? On a two-layer window of combined width $2\operatorname{width}(I)$, discounting height by $\delta_{\mathrm{disc}} < \operatorname{width}(I)$ leaves a height pull of $(2\operatorname{width}(I) - \delta_{\mathrm{disc}})\,T$ along any line~$\ell$, while balance pushes the weighted flag cost up by $\rho\,T$. Because $\rho - (2\operatorname{width}(I) - \delta_{\mathrm{disc}}) = \eta > 0$, no single line can trap all low-height admissible rows!
 
 \begin{lemma}[Two linearly independent $K$-rational auxiliary rows]\label{lem:two-independent-rows}
-Assume~\eqref{eq:balance-restated} with $\rho > \operatorname{width}(I)$ and fix~$\delta_{\mathrm{disc}}$ obeying~\eqref{eq:discount-window} ($\eta > 0$). For every sufficiently large rational prime~$p$ not lying under any place in~$S$, there exist \emph{two linearly independent} rows $r_1, r_2 \in \OO_K^2$ ($\det\binom{r_1}{r_2} \ne 0$) satisfying: \textup{(a)} the local flag congruence prescribed by~$F_v$ at scale~$p$ for every $v \in S$; and \textup{(b)} the coercive neutral height bound scaled by $\log p$, keeping the substituted cold-price discount within the calibrated pure budget.
+Assume~\eqref{eq:balance-restated} with $\rho > \operatorname{width}(I)$ and fix~$\delta_{\mathrm{disc}}$ obeying~\eqref{eq:discount-window} ($\eta > 0$). For every sufficiently large rational prime~$p$ not lying under any place in~$S$, there exist \emph{two linearly independent} rows $r_1, r_2 \in \OO_K^2$ ($\det\binom{r_1}{r_2} \ne 0$) satisfying: \textup{(a)} the local flag congruence prescribed by~$F_v$ at scale~$p$ for every $v \in S$; and \textup{(b)} the neutral height bound scaled by $\log p$ (enforced by coercivity), keeping the substituted cold-price discount within the calibrated pure budget.
 \end{lemma}
 
 \begin{proof}
 \emph{Game plan.} Intersect the local flag congruences across~$S$ into a sublattice $\Lambda_p \subset \OO_K^2$, pick a shortest vector $r_1 \in \Lambda_p \setminus \{0\}$, and apply Lemma~\ref{lem:balance-coercivity} (with its uniform constant~$B$) plus Minkowski's second theorem to bound the gap to a second vector outside $K r_1$.
 
-By the Chinese Remainder Theorem across the finite set~$S$, the flag congruences at scale~$p$ cut out a full-rank sublattice $\Lambda_p \subset \OO_K^2$ whose covolume matches the flag weight~$W$ and discount~$\delta_{\mathrm{disc}}$. Pick a nonzero $r_1 \in \Lambda_p$ of minimal weighted archimedean norm and set $\ell_1 := K r_1 \in \PP^1(K)$. If every vector of $\Lambda_p \setminus \ell_1$ had norm larger than~$r_1$ by a factor~$e^T$ ($T \gg 1$), deforming the metric into $\Xi_\sigma(T)$ (Lemma~\ref{lem:balance-coercivity}) and comparing successive minima to covolume via Minkowski's second theorem pits the covolume budget $(2\operatorname{width}(I) - \delta_{\mathrm{disc}})\,T$ against the uniform flag cost~\eqref{eq:coercive-slope}:
+By the Chinese Remainder Theorem across the finite set~$S$, the flag congruences at scale~$p$ cut out a full-rank sublattice $\Lambda_p \subset \OO_K^2$ whose unit-cell volume (its \emph{covolume}) matches the flag weight~$W$ and discount~$\delta_{\mathrm{disc}}$. Pick a nonzero $r_1 \in \Lambda_p$ of minimal weighted archimedean norm and set $\ell_1 := K r_1 \in \PP^1(K)$. If every vector of $\Lambda_p \setminus \ell_1$ had norm larger than~$r_1$ by a factor~$e^T$ ($T \gg 1$), deforming the metric into $\Xi_\sigma(T)$ (Lemma~\ref{lem:balance-coercivity}) and comparing successive minima to the lattice's unit-cell volume via Minkowski's second theorem pits the volume budget $(2\operatorname{width}(I) - \delta_{\mathrm{disc}})\,T$ against the uniform flag cost~\eqref{eq:coercive-slope}:
 \[
   \eta\,T \;=\; \bigl(\rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I)\bigr)\,T \;\le\; B + O(1).
 \]
@@ -289,7 +289,7 @@ Test Lemma~\ref{lem:balance-coercivity} on Anchor~2—$(a, b) = (2, 3)$, $n = 3$
        &\;=\; 3.1215 - 1.7777 \\
        &\;=\; 1.3438 \;>\; 0.6667 \;=\; \operatorname{width}\bigl([1, 3)\bigr),
 \end{align*}
-more than double $\operatorname{width}(I)$! By contrast, if $p \mid c$ is left \emph{unsplit} on a single line $(1, -1)$ against those same quadratic weights $\frac{1}{2}\log(a^n)$ and $\frac{1}{2}\log(b^n)$, the entire $\log 35 \approx 3.5553$ piles onto $(1, -1)$ against $1.0397$ and $1.6479$, grabbing $56.9\% > 50\%$ ($\frac{W}{2} - W((1, -1)) = -0.4339 < 0$). Because $\sqrt{a^n b^n} \le \frac{1}{2}(a^n + b^n) = \frac{1}{2} c^n$, leaving $p \mid c$ unsplit breaks coercivity for \emph{every} triple $(a, b, c)$, trapping all low-cost rows onto $(1, -1)$!
+more than double $\operatorname{width}(I)$! By contrast, if $p \mid c$ is left \emph{unsplit} on a single line $(1, -1)$ against those same quadratic weights $\frac{1}{2}\log(a^n)$ and $\frac{1}{2}\log(b^n)$, the entire $\log 35 \approx 3.5553$ piles onto $(1, -1)$ against $1.0397$ and $1.6479$, grabbing $56.9\% > 50\%$ ($\frac{W}{2} - W((1, -1)) = -0.4339 < 0$). Because $\sqrt{a^n b^n} \le \frac{1}{2}(a^n + b^n) = \frac{1}{2} c^n$, leaving $p \mid c$ unsplit destroys this push-off effect (coercivity) for \emph{every} triple $(a, b, c)$, trapping all low-cost rows onto $(1, -1)$!
 
 \begin{center}
 \setlength{\unitlength}{0.88pt}
@@ -352,14 +352,14 @@ more than double $\operatorname{width}(I)$! By contrast, if $p \mid c$ is left \
 \end{center}
 
 \begin{eyeon}[The exact job of balance~\eqref{eq:balance}]
-Balance $\frac{W}{2} - W(\ell) \ge \rho > \operatorname{width}(I)$ enters \emph{only} here in neutral substitution—never in the final summation. It creates the positive coercivity margin $\eta = \rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I) > 0$, keeping admissible rows off every single line and guaranteeing a $K$-basis $\{r_1, r_2\}$.
+Balance $\frac{W}{2} - W(\ell) \ge \rho > \operatorname{width}(I)$ enters \emph{only} here in neutral substitution—never in the final summation. It creates the positive margin $\eta = \rho + \delta_{\mathrm{disc}} - 2\operatorname{width}(I) > 0$, forcing admissible rows off every single line (coercivity) and guaranteeing a $K$-basis $\{r_1, r_2\}$.
 \end{eyeon}
 
-\subsection{Cooling primes outside \texorpdfstring{$S$}{S} and the recession inequality}
+\subsection{Cooling primes outside \texorpdfstring{$S$}{S} and the limiting-slope bound}
 
-Let $\widetilde{t}_p$ denote the single global test obtained by substituting $(r_1, r_2)$ into the fresh slot of~$t_*$. Because $r_1, r_2 \in \OO_K^2$ are global vectors, they can accidentally drop rank at outside places $v \notin S$ (\emph{cooling primes}), where $C(\widetilde{t}_p) - W_{v,\kappa}(\widetilde{t}_p)$ dips negative. Linear independence ($\det\binom{r_1}{r_2} \ne 0$) plus the product formula over~$K$ bounds the entire outside error via a recession inequality.
+Let $\widetilde{t}_p$ denote the single global test obtained by substituting $(r_1, r_2)$ into the fresh slot of~$t_*$. Because $r_1, r_2 \in \OO_K^2$ are global vectors, they can accidentally drop rank at outside places $v \notin S$ (\emph{cooling primes}), where $C(\widetilde{t}_p) - W_{v,\kappa}(\widetilde{t}_p)$ dips negative. Linear independence ($\det\binom{r_1}{r_2} \ne 0$) plus the product formula over~$K$ bounds the entire outside error via the limiting large-scale slope of~$C$.
 
-\begin{lemma}[Cooling-prime recession bound]\label{lem:cooling-recession}
+\begin{lemma}[Cooling-prime limiting-slope bound]\label{lem:cooling-recession}
 Let $r_1, r_2 \in \OO_K^2$ be the linearly independent rows of Lemma~\ref{lem:two-independent-rows} at a rational prime~$p$ not lying under~$S$, let $\widetilde{t}_p$ be the resulting substituted test on~$t_*$, and let $\gamma_0 - \gamma_M \ge 0$ be the slope gap of Proposition~\ref{prop:bilinear-calibration}(c). Then
 \begin{equation}\label{eq:cooling-bound}
   \begin{aligned}
@@ -373,7 +373,7 @@ for a constant $A_{\mathrm{rec}} > 0$ depending only on $K, I, \delta_{\mathrm{d
 \end{lemma}
 
 \begin{proof}
-\emph{Game plan.} Bound the total outside $v$-adic rank drop using the product formula on $D_{12} := \det\binom{r_1}{r_2} \ne 0$, then apply concavity (recession) of~$C$ to convert that $O(\log p)$ mass into $(\gamma_0 - \gamma_M)\log p$.
+\emph{Game plan.} Bound the total outside $v$-adic rank drop using the product formula on $D_{12} := \det\binom{r_1}{r_2} \ne 0$, then compare~$C$ to its limiting large-scale slope~$\gamma_0$ to convert that $O(\log p)$ mass into $(\gamma_0 - \gamma_M)\log p$.
 
 Since $r_1, r_2$ are linearly independent over~$K$, $D_{12} = \det\binom{r_1}{r_2} \in \OO_K \setminus \{0\}$. A negative excursion at $v \notin S$ requires $(r_1, r_2)$ to drop rank modulo~$v$, forcing $|D_{12}|_v < 1$. By the product formula over~$K$ and Hadamard's inequality applied to Lemma~\ref{lem:two-independent-rows}(b),
 \begin{align*}
@@ -382,7 +382,7 @@ Since $r_1, r_2$ are linearly independent over~$K$, $D_{12} = \det\binom{r_1}{r_
            \sum_{\sigma : K \hookrightarrow \C} \log|\sigma(D_{12})|_{\C} \\
   &\;\le\; A_1 \log p.
 \end{align*}
-Because Strassen's cold price~$C$ approaches its asymptotic recession slope~$\gamma_0$ from below, a cooling perturbation of mass $L_v \le \log|D_{12}|_v^{-1}$ shifts $W_{v,\kappa}(\widetilde{t}_p) - C(\widetilde{t}_p)$ by at most $\kappa\,A_2(\gamma_0 - \gamma_M)\,L_v$. Summing over $v \notin S$ with $A_{\mathrm{rec}} := A_1 A_2$ yields~\eqref{eq:cooling-bound}.
+Because Strassen's cold price~$C$ approaches its limiting slope~$\gamma_0$ from below, a cooling perturbation of mass $L_v \le \log|D_{12}|_v^{-1}$ shifts $W_{v,\kappa}(\widetilde{t}_p) - C(\widetilde{t}_p)$ by at most $\kappa\,A_2(\gamma_0 - \gamma_M)\,L_v$. Summing over $v \notin S$ with $A_{\mathrm{rec}} := A_1 A_2$ yields~\eqref{eq:cooling-bound}.
 \end{proof}
 
 Substituting $(r_1, r_2)$ into Theorem~\ref{thm:window-pf} now transfers the place-by-place mixed taps onto the left-hand side!
@@ -548,10 +548,10 @@ With Theorem~\ref{thm:spectral} established unconditionally, Part~I closes the c
 
 Take a breath and look back down the trail we just climbed. Andrew Wiles's 1995 proof of Fermat's Last Theorem—via Frey curves, Ribet's level-lowering, and modularity of elliptic curves—will forever stand as one of mathematics' grandest cathedrals. Here we walked a completely different route up the same peak: \emph{Arithmetic Tensor Geometry}, needing no elliptic curves, no modular forms, no Galois deformations, and no Riemann Hypothesis. Every load-bearing beam came from four undergraduate-adjacent ideas:
 \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item \textbf{Linear algebra on $\PP^1$:} $\SL_2(\Z)$ flags, $2 \times 2$ Smith normal form, and Hermitian Gram matrices $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$.
+  \item \textbf{Linear algebra on $\PP^1$:} $\SL_2(\Z)$ flags, $2 \times 2$ Smith normal form, and conjugate-symmetric Gram matrices $\Xi_\sigma = I_2 + (\sigma L)^*(\sigma L)$.
   \item \textbf{Planar convex geometry:} moving-leg hulls, Cauchy's mean width, and four balanced targets staying strictly under $50\%$ per line.
   \item \textbf{Entropy and duality:} Shannon entropy, Strassen's spectrum, and radial frequency windows yielding the Window Product Formula.
-  \item \textbf{Two-layer arithmetic calculus:} differentiating~$p$ in $A_{\mathrm{inf}}/(\xi^2)$ so $n$-th powers ($n \ge 3$) smash past the $\frac{1}{2}$ barrier where Pythagorean triples ($n = 2$) tie.
+  \item \textbf{Two-layer arithmetic calculus:} differentiating~$p$ in the arithmetic dual numbers~$A_2$ so $n$-th powers ($n \ge 3$) smash past the $\frac{1}{2}$ barrier where Pythagorean triples ($n = 2$) tie.
 \end{itemize}
 
 \begin{center}
@@ -576,7 +576,7 @@ Take a breath and look back down the trail we just climbed. Andrew Wiles's 1995 
 
   \put(156,74){\framebox(134,28){}}
   \put(223,93){\makebox(0,0){\scriptsize \textbf{Ch.\ 9: Two-Layer Jets}}}
-  \put(223,82){\makebox(0,0){\scriptsize $A_{\mathrm{inf}}/(\xi^2)$ \& local gain $\psi_F(I)$}}
+  \put(223,82){\makebox(0,0){\scriptsize Dual numbers $A_2$ \& gain $\psi_F(I)$}}
 
   \put(138,88){\vector(1,0){18}}
   \put(92,74){\vector(0,-1){12}}
@@ -603,4 +603,4 @@ Remember Chapter~1's opening riddle: why does $3^2 + 4^2 = 5^2$ work while $a^n 
 \itshape
 Every solution splits across four balanced targets on $\PP^1$ over $\Q(\sqrt{-a^n b^n})$; one $p$-adic layer caps prime powers at $\frac{1}{2}$ (where $n = 2$ ties), while two $p$-adic layers lift $n$-th powers to $1 - \frac{1}{n}$, tipping the spectral height balance past breaking the instant $n$ reaches~$3$.
 \end{quote}
-From $\operatorname{diag}(1, p^m)$ and the two-point wire to Fontaine's arithmetic dual numbers and prime-averaged calibration, every piece has locked into place. We have arrived at the summit.
+From $\operatorname{diag}(1, p^m)$ and the two-point wire to the arithmetic dual numbers~$A_2$ and prime-averaged calibration, every piece has locked into place. We have arrived at the summit.

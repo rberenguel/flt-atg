@@ -24,7 +24,7 @@ For placed tensors $U, T$ on~$S$, write $U \le T$ if $U$ is an integral restrict
 \end{equation}
 \end{definition}
 
-Here $m \cdot T = D_S(m) \otimes T$ holds by distributing $\otimes$ over the $m$-fold direct sum $D_S(m) = \bigoplus_{j=1}^m 1$. Both $\le$ and $\lesssim$ are pre-orders (reflexive and transitive) compatible with~$\oplus$ and~$\otimes$: local maps act blockwise on direct sums and tensor on products, while composing $U \lesssim V$ and $V \lesssim T$ multiplies their subexponential factors $m_N r_N$.
+Here $m \cdot T = D_S(m) \otimes T$ holds by distributing $\otimes$ over the $m$-fold direct sum $D_S(m) = \bigoplus_{j=1}^m 1$. Both $\le$ and $\lesssim$ are \emph{pre-orders} (reflexive, transitive comparison relations where distinct objects can tie) compatible with~$\oplus$ and~$\otimes$: local maps act blockwise on direct sums and tensor on products, while composing $U \lesssim V$ and $V \lesssim T$ multiplies their subexponential factors $m_N r_N$.
 
 Whenever a size sequence improves upon combining blocks, its per-copy average converges to a crisp limit via Fekete's lemma.
 
@@ -62,7 +62,7 @@ The single largest layer $k^\star \approx N/126$ already carries at least $\frac
 
 Asymptotic rank captures only one upper statistic. In the 1980s, Volker Strassen proved that the entire asymptotic pre-order~$\lesssim$ is governed by a compact space of real-valued homomorphisms called the \emph{asymptotic spectrum}.
 
-Fix a field~$k$ with the zero valuation and a finite set $S \subset \R^2$ with $|S| \ge 2$ (so $W(S) > 0$). Let $\mathcal{T}_S$ be the commutative semiring of isomorphism classes of placed tensors on~$S$ under~$\oplus$ (with~$0$) and~$\otimes$ (with~$1$), ordered by restriction~$\le$.
+Fix a field~$k$ with the zero valuation and a finite set $S \subset \R^2$ with $|S| \ge 2$ (so $W(S) > 0$). Let $\mathcal{T}_S$ be the commutative \emph{semiring} (an algebra with $+$ and $\times$ like $\Z_{\ge 0}$, without needing subtraction) of isomorphism classes of placed tensors on~$S$ under~$\oplus$ (with~$0$) and~$\otimes$ (with~$1$), ordered by restriction~$\le$.
 
 \begin{definition}[Spectral point and asymptotic spectrum]\label{def:spectral-point}
 A \emph{spectral point} on~$S$ is a map $F \colon \mathcal{T}_S \to \R_{\ge 0}$ such that:
@@ -137,7 +137,7 @@ Let $(A, +, \cdot, \le)$ be a Strassen pre-ordered semiring with asymptotic pre-
 \end{picture}
 \end{center}
 
-We take Theorem~\ref{thm:strassen-duality} as a black box (Strassen, $1988$), yet two pocket heuristics show immediately \emph{why} asymptotic inequalities are detected by real-valued homomorphisms:
+We take Theorem~\ref{thm:strassen-duality} as a black box (Strassen, $1988$)—here \emph{compact Hausdorff} means a separated, closed, bounded space (like $[0,1]^k$ in infinitely many coordinates) where limits cannot escape—yet two pocket heuristics show immediately \emph{why} asymptotic inequalities are detected by real-valued homomorphisms:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Toy 1: positive polynomials.} Order $\R_{\ge 0}[t]$ coefficientwise ($p \le q \iff q - p \in \R_{\ge 0}[t]$) and compare $p(t) = 3t$ against $q(t) = 1 + t + t^2$. At $N = 1$, $p \not\le q$ (coefficient~$3 > 1$ at~$t$), yet $q(t_0) - p(t_0) = (1 - t_0)^2 \ge 0$ for every $t_0 \ge 0$. Raising to the $N$-th power, $(1 + t + t^2)^N$ has $2N + 1$ nonnegative coefficients summing to $3^N$, and by symmetry and unimodality its middle coefficient $T_N$ (on~$t^N$) is the largest, so $T_N \ge 3^N / (2N + 1)$. Hence
   \[
@@ -145,7 +145,7 @@ We take Theorem~\ref{thm:strassen-duality} as a black box (Strassen, $1988$), ye
   \]
   coefficientwise for \emph{every} $N \ge 1$—giving $3t \lesssim 1 + t + t^2$ with $m_N = 2N + 1$. Bump~$3$ to~$3.01$, and evaluating at the single spectral point $t_0 = 1$ gives $(3.01)^N > m_N \cdot 3^N$ for large~$N$, ruling out $3.01\, t \lesssim 1 + t + t^2$.
 
-  \item \textbf{Toy 2: Anchor~1 and Krein--Milman extremality.} Under a valuation assigning weight $t = 125^{-\lambda}$ to the second entry of $\operatorname{diag}(1, 125)$, $(1 \oplus t)^{\otimes N} = \bigoplus_{k=0}^N \binom{N}{k} t^k$ behaves identically to a polynomial! In Strassen's proof, monotone \emph{additive} functionals $F \colon A \to \R_{\ge 0}$ with $F(1) = 1$ form a nonempty compact \emph{convex} set (produced by Hahn--Banach separation), and Krein--Milman extracts an extreme point~$F$. At an extreme point, for any $a \in A$ bounded by $0 < a < r$, writing
+  \item \textbf{Toy 2: Anchor~1 and Krein--Milman extremality.} Under a valuation assigning weight $t = 125^{-\lambda}$ to the second entry of $\operatorname{diag}(1, 125)$, $(1 \oplus t)^{\otimes N} = \bigoplus_{k=0}^N \binom{N}{k} t^k$ behaves identically to a polynomial! In Strassen's proof, monotone \emph{additive} functionals $F \colon A \to \R_{\ge 0}$ with $F(1) = 1$ form a nonempty compact \emph{convex} set—produced by Hahn--Banach separation (separating a point from a convex cone by a hyperplane)—and Krein--Milman extracts a corner (extreme point)~$F$ of that compact convex set. At an extreme point, for any $a \in A$ bounded by $0 < a < r$, writing
   \begin{align*}
     F(x) &\;=\; \frac{F(a)}{r}\cdot\frac{F(ax)}{F(a)} \\
          &\quad + \left(1 - \frac{F(a)}{r}\right)\frac{F\bigl((r - a)x\bigr)}{r - F(a)}
@@ -197,7 +197,7 @@ Tensor additivity of~$P_1$ gives $P_\lambda(T_1 \otimes T_2) = P_\lambda(T_1) + 
 and $\lambda \max_j a_j = \max_j (\lambda a_j)$ when $W(S) = 0$. Finally, by Proposition~\ref{prop:workhorse}(2), moving legs of dimensions~$q_e$ from $x_e / \lambda$ to $x_e / \mu$ shifts~$P_1$ by at most $|\lambda^{-1} - \mu^{-1}| \sum_e \|x_e\|_2 \log q_e$, so $\lambda \mapsto P_\lambda(T; \mathbf{x})$ is continuous.
 \end{proof}
 
-Why does the next theorem output a \emph{probability law} over pairs $(v, P_1)$ at each prime~$p$ instead of one deterministic functional? Even for a $1 \times 1$ scalar $c \in \mathcal{O}_K \setminus \{0\}$, a prime~$p$ splits into places $w \mid p$ weighted by~$n_w$; and for higher-order tensors, convex duality naturally outputs a mixture over local spectral points to cover every direction of $p$-adic collapse at once.
+Why does the next theorem output a \emph{Borel probability law} (a standard probability distribution) over pairs $(v, P_1)$ at each prime~$p$ instead of one deterministic functional? Even for a $1 \times 1$ scalar $c \in \mathcal{O}_K \setminus \{0\}$, a prime~$p$ splits into places $w \mid p$ weighted by~$n_w$; and for higher-order tensors, convex duality naturally outputs a mixture over local spectral points to cover every direction of $p$-adic collapse at once.
 
 \begin{theorem}[Simultaneous adelic comparison]\label{thm:simultaneous}
 There exist a geometric tensor functional~$H$ over~$\Qbar$ and, for each prime~$p$, a Borel probability law on pairs $(v, P_1)$ consisting of a place $v \mid p$ of~$\Qbar$ and a local tensor functional~$P_1$ at~$v$ of scale~$1$ (whose marginal on places $w \mid p$ of any number field~$K$ has weights $n_w = [K_w : \Qp]/[K : \Q]$), such that:
@@ -297,7 +297,7 @@ For every nonzero placed tensor~$T$ over a field~$k$, $\Phi_{\mathrm{cut}}(T)$ i
 \end{lemma}
 
 \begin{proof}
-\emph{Game plan.} Across any line avoiding the legs, flattening rank is multiplicative on Kronecker products and nonincreasing under local maps; on $D_S(q)$, the rank jumps from~$1$ to~$q$ precisely on the shadow interval $(-h_S(-u), h_S(u))$, whose integrated length recovers $W(S)$.
+\emph{Game plan.} Across any line avoiding the legs, flattening rank is multiplicative on Kronecker products (the blockwise matrix product $A \otimes B$) and nonincreasing under local maps; on $D_S(q)$, the rank jumps from~$1$ to~$q$ precisely on the shadow interval $(-h_S(-u), h_S(u))$, whose integrated length recovers $W(S)$.
 
 If $L(u, t)$ leaves all legs on one side, the flattening is a single nonzero vector of rank~$1$ ($\log 1 = 0$), so the integrand has compact support in~$t$ and $\Phi_{\mathrm{cut}}(T)$ is finite.
 
@@ -347,10 +347,10 @@ Fix a number field~$K$ and a place $w \mid p$ of~$K$. The space $\mathcal{F}_w$ 
 \end{lemma}
 
 \begin{proof}
-For each nonzero tensor~$T$ over~$K$ on~$S$ with $N \ge 1$ nonzero entries $c_1, \ldots, c_N$, set $a_T = \max_j \log |c_j|_w$ and $b_T = a_T + W(S)\log N$. By Proposition~\ref{prop:workhorse}(3), $a_T \le P_1(T) \le b_T$ for every $P_1 \in \mathcal{F}_w$, embedding $\mathcal{F}_w$ into the Tychonoff compact Hausdorff product $\prod_T [a_T, b_T]$. Each axiom of Definition~\ref{def:tensor-functional} (additivity, scalar normalization, monotonicity, and the $\operatorname{soft}_{W(S)}$ law) is a closed condition involving finitely many coordinates, so $\mathcal{F}_w$ is a closed—hence compact Hausdorff—subset.
+For each nonzero tensor~$T$ over~$K$ on~$S$ with $N \ge 1$ nonzero entries $c_1, \ldots, c_N$, set $a_T = \max_j \log |c_j|_w$ and $b_T = a_T + W(S)\log N$. By Proposition~\ref{prop:workhorse}(3), $a_T \le P_1(T) \le b_T$ for every $P_1 \in \mathcal{F}_w$, embedding $\mathcal{F}_w$ into the product box $\prod_T [a_T, b_T]$, which is compact Hausdorff by Tychonoff's theorem (a closed, bounded product box—like $[0,1]^k$ in infinitely many coordinates—where every sequence has a convergent subsequence on any countable list). Each axiom of Definition~\ref{def:tensor-functional} (additivity, scalar normalization, monotonicity, and the $\operatorname{soft}_{W(S)}$ law) is a closed condition involving finitely many coordinates, so $\mathcal{F}_w$ is a closed—hence compact Hausdorff—subset.
 \end{proof}
 
-By weak-$*$ compactness of Borel probability measures on compact spaces, letting the finite list $\{T_1, \ldots, T_r\}$ exhaust all nonzero $\mathcal{O}_K$-tensors yields a cluster point working for \emph{all} $\mathcal{O}_K$-tensors at once. Climbing the tower of finite extensions $L / K$ inside~$\Qbar$, the local weights obey $\sum_{w' \mid w} n_{w'} = n_w$ (since $\sum_{w' \mid w} [L_{w'} : K_w] = [L : K]$), so Kolmogorov extension on the compact inverse limit assembles a single universal law on pairs $(v, P_1)$ over~$\Qbar$ at $\lambda = 1$.
+By weak-$*$ compactness of Borel probability measures on compact spaces (the probability-measure version of Bolzano--Weierstrass: every sequence of distributions on a compact box has a convergent subsequence, and every net a cluster point), letting the finite list $\{T_1, \ldots, T_r\}$ exhaust all nonzero $\mathcal{O}_K$-tensors yields a cluster point working for \emph{all} $\mathcal{O}_K$-tensors at once. Climbing the tower of finite extensions $L / K$ inside~$\Qbar$, the local weights obey $\sum_{w' \mid w} n_{w'} = n_w$ (since $\sum_{w' \mid w} [L_{w'} : K_w] = [L : K]$), so Kolmogorov extension on the compact inverse limit—gluing compatible probability laws across every finite number field into a single consistent law on all of~$\Qbar$—assembles our universal law on pairs $(v, P_1)$ at $\lambda = 1$.
 
 Finally, once scale $\lambda = 1$ holds for \emph{all} leg placements~$\mathbf{x}$, every scale $\lambda > 0$ follows in three lines!
 

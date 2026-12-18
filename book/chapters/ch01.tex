@@ -71,7 +71,7 @@ First, the primes dividing $a, b, c$ move with the unknown solution. Second—an
 \end{itemize}
 Both have $\sum_p \log |M|_p^{-1} \approx 230$. Any bound listening only to ordinary $p$-adic valuations cannot tell $p$ apart from $p^n$!
 
-For Fermat's Last Theorem, multiplicity is everything: coprime solutions to $A + B = C$ abound ($3 + 5 = 8$, $7 + 11 = 18$), whereas $a^n + b^n = c^n$ forces every prime factor to enter with exponent at least~$n$. To hear that exponent, we need a \emph{second $p$-adic layer}—a $p$-adic approximate derivative $D$ (built in Chapter~9 via Fontaine's ring $A_{\mathrm{inf}}/(\xi^2)$). On a simple prime $p^1$, differentiating drops $p^1$ to $p^0 = 1$, leaving zero second-layer saving. On an $n$-th power $p^n$, the rule $D(p^n) \approx n p^{n-1} D(p)$ leaves $p^{n-1}$ intact—retaining a $(1 - 1/n)$ fraction of the valuation. That contrast between $0$ and $1 - 1/n$ is the signal ATG detects.
+For Fermat's Last Theorem, multiplicity is everything: coprime solutions to $A + B = C$ abound ($3 + 5 = 8$, $7 + 11 = 18$), whereas $a^n + b^n = c^n$ forces every prime factor to enter with exponent at least~$n$. To hear that exponent, we need a \emph{second $p$-adic layer}—a $p$-adic approximate derivative $D$ built in Chapter~9 from \emph{arithmetic dual numbers} (a $p$-adic analogue of $a + b\varepsilon$ with $\varepsilon^2 = 0$, known to specialists as Fontaine's $A_{\mathrm{inf}}/(\xi^2)$). On a simple prime $p^1$, differentiating drops $p^1$ to $p^0 = 1$, leaving zero second-layer saving. On an $n$-th power $p^n$, the rule $D(p^n) \approx n p^{n-1} D(p)$ leaves $p^{n-1}$ intact—retaining a $(1 - 1/n)$ fraction of the valuation. That contrast between $0$ and $1 - 1/n$ is the signal ATG detects.
 
 \subsection{Why generic \emph{abc} towers aren't enough}
 
@@ -80,7 +80,7 @@ Recall that the \emph{radical} $\operatorname{rad}(N)$ of a positive integer $N$
 Why, then, do we \emph{not} pass through a generic effective \emph{abc} theorem? Because generic effective \emph{abc} bounds suffer two crushing penalties that inflate $N_0$ into astronomical exponential towers:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Unbalanced triples.} A generic \emph{abc} bound must handle triples like $A = 1$, $B = c^n - 1$, $C = c^n$, where $\log A = 0$ starves you of primes.
-  \item \textbf{Discrete precision towers.} Earlier discrete Witt-vector constructions (which lift arithmetic modulo~$p$ to finite $p$-adic digit strings) had to pick an enormous finite precision length~$s$ and pack integers into exponentially many digits to keep rounding errors tiny, creating exponential towers for $N_0$ far beyond any computer check.
+  \item \textbf{Discrete precision towers.} Earlier discrete Witt-vector constructions (base-$p$ arithmetic with carries, lifting arithmetic modulo~$p$ to finite $p$-adic digit strings) had to pick an enormous finite precision length~$s$ and pack integers into exponentially many digits to keep rounding errors tiny, creating exponential towers for $N_0$ far beyond any computer check.
 \end{enumerate}
 
 Our proof escapes both traps. First, Part~III passes to the \emph{continuous frequency limit} over finite rings before making any global comparison, turning discrete precision levels into a continuous frequency $u \in (0, \infty)$ so a single modest band $[1, 3)$ suffices. Second, we specialize Theorem~\ref{thm:spectral} directly to $a^n + b^n = c^n$ ($1 \le a < b < c$). Because $c$ and $b$ are integers with $c > b$, we have $c \ge b + 1$, and the binomial expansion gives in one line
@@ -231,7 +231,7 @@ We present the proof \emph{punchline first}, so you watch Fermat's Last Theorem 
 \paragraph{Part~III: Frequency Windows, Two-Layer Jets, and the Spectral Inequality (Chapters~8--10).}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Chapter~8} takes the continuous frequency limit over finite quotient rings (generalizing $\Z/p^N\Z$ as $N \to \infty$), builds the radial Bose measure, and proves the \emph{Window Product Formula} (Theorem~\ref{thm:window-pf}), banishing exponential towers.
-  \item \textbf{Chapter~9} lifts from one $p$-adic layer to two via Fontaine's infinitesimal period ring $A_{\mathrm{inf}}/(\xi^2)$, deriving the three-piece local gain integral $\psi_F(I)$.
+  \item \textbf{Chapter~9} lifts from one $p$-adic layer to two via arithmetic dual numbers, deriving the three-piece local gain integral $\psi_F(I)$.
   \item \textbf{Chapter~10} clears the last two hurdles: \emph{bilinear calibration} (taming an abstract Strassen cold price via packet trees) and \emph{neutral substitution} (moving local flags at each prime to the left-hand side, where balance enters via the classical prime number theorem with de la Vall\'ee Poussin's zero-free region), completing the proof of Theorem~\ref{thm:spectral}.
 \end{itemize}
 
