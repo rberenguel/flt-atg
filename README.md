@@ -1,5 +1,8 @@
 # Fermat's Last Theorem via Arithmetic Tensor Geometry
 
+> [!NOTE]
+> **Work in Progress:** The book exposition (`book/`) is an active draft and still needs a full end-to-end prose and mathematical review. Expect edits, clarifications, and typographic polish.
+
 A self-contained, modularity-free book exposition and machine-checked Lean 4 proof of **Fermat's Last Theorem** for all $n \ge 3$—with zero elliptic curves, zero modular forms, and zero computer search.
 
 Building on the *Arithmetic Tensor Geometry* (ATG) formalism released by OpenAI in December 2026, this repository pairs a readable 10-chapter pocket book with a standalone Lean 4 formalization of the exact route presented in the text.
