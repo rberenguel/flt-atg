@@ -1,0 +1,30 @@
+Fermat's Last Theorem via Arithmetic Tensor Geometry
+Copyright 2026 Ruben Berenguel
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+Third-Party Components & Attribution
+--------------------------------------------------------------------------------
+
+1. OpenAI Math Release (lean/OAI/ and underlying ATG formalism)
+   Source: https://github.com/openai/math
+   License: Apache License, Version 2.0
+   Attribution:
+     - OpenAI, "Arithmetic tensor geometry" (December 11, 2026 edition),
+       OpenAI Math Release.
+     - OpenAI, "Adelic comparison for tensors and Hodge filtrations"
+       (December 11, 2026 edition), OpenAI Math Release.
+   The directory `lean/OAI/` vendors Lean 4 modules from `github.com/openai/math`
+   under the Apache License 2.0. The book exposition (`book/`) and standalone
+   proof (`lean/FLTBook/`) build directly on this formalism.
+
+2. Mathlib4 (dependency via lean/lakefile.toml)
+   Source: https://github.com/leanprover-community/mathlib4
+   License: Apache License, Version 2.0
+   Used for standard mathematical definitions, the `FermatLastTheorem`
+   statement, and classical small-exponent proofs (`n = 3, 4`).
